@@ -1,4 +1,4 @@
-<!-- Overview › Model Structure, for forecast ef581f3a-e158-5e04-b11d-7758d88cce56; the page: https://mitdbg.github.io/model-2-nowcasting/forecast_model.html?set=ef581f3a-e158-5e04-b11d-7758d88cce56; inputs 45b32886fac97233 -->
+<!-- Overview › Model Structure, for forecast ef581f3a-e158-5e04-b11d-7758d88cce56; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_model.html?set=ef581f3a-e158-5e04-b11d-7758d88cce56; inputs ff1a322890390a4e -->
 
 # Model Structure
 

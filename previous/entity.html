@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="m2-data" content="../"><meta name="m2-main" content="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entities · Model 2</title>
+<link rel="stylesheet" href="assets/site.css?v=3183418-1795959346">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<style>
+  .gchips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; align-items: center; font-size: 12.5px; }
+  .gchips .gk { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 2px; }
+  .gchip { border: 1px solid var(--line); border-radius: 12px; padding: 0 8px; background: var(--panel); color: var(--fg); white-space: nowrap; }
+  .gchip:hover { border-color: var(--accent); text-decoration: none; }
+  .gchip .gkind { color: var(--muted); font-size: 11px; }
+  .gchip .gn { color: var(--accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <div class="layout fx">
+    <aside class="side" id="fnav"></aside>
+    <div>
+      <div class="ehead">
+        <h1 id="title">Entity</h1>
+        <p class="sub" id="sub"></p>
+        <div class="gchips" id="gchips"></div>
+      </div>
+
+      <h2>Hidden states</h2>
+      <p class="sub">Hidden states are the quantities Model 2 estimates for this entity each month: capacity, output,
+      order book, price and the rest. The model never sees their true values. Observations measure them only
+      indirectly or imperfectly: with noise, weeks or months late, for some months only, and often summed over all of a
+      company's entities. Some states, such as finished inventory, have no observation at all, and the model's
+      dynamics alone carry them. The ensemble filter combines the dynamics with whatever observations exist into an
+      estimate with a 90% band.</p>
+      <p class="sub">Each chart shows the median and unwidened 90% band of that estimate, with the truth (dashed), which
+      only the synthetic world knows. Shading marks nowcast and forecast months. The ⓘ button defines each quantity.</p>
+      <div id="leg1"></div>
+      <div class="grid" id="states"></div>
+
+      <h2>Observations against the model</h2>
+      <p class="sub">Observations are the opposite of hidden states: the model never sees the states, but it sees every
+      observation exactly as published. Each observation is a number from an outside source (a company filing, a
+      satellite reading, a Census count) that depends on hidden states. Model 2 predicts each observation from its state
+      estimates, and the gap between prediction and observation is how the data correct the states. A model that tracks
+      the states well predicts its observations well, so these charts test the model against what it can see, while the
+      truth lines above test it against what it cannot.</p>
+      <p class="sub">Each chart compares one type of observation with the model's prediction of it. Dots: observed values.
+      Line: predicted value. Band: prediction plus the observation's own noise, which should hold about 90% of the dots;
+      red dots fall outside it. An observation about a grouping covers several entities, so the model predicts it
+      from their combined states.</p>
+      <div id="leg2"></div>
+      <div class="grid" id="obs"></div>
+
+      <h2>Fitted parameters</h2>
+      <p class="sub">Each row shows one free parameter of this entity. Bar: the prior's 90% interval (gray), the fit's
+      90% interval (outlined), the fitted value and the truth (orange tick). Sd ratio: the fit's sd over the prior's; near
+      1, the data taught little. Offsets such as õ and α count from window constants (D̄, x̄, log K₀) that the fit sets
+      from its own window, so fit and truth can differ by convention as well as by error.</p>
+      <p class="sub">A parameter is a number in the model, not something a firm reports. The truth exists only
+      because the synthetic world is generated from the model's own equations: the simulation draws each entity's
+      parameters, then runs the dynamics with them. Recovering them shows that the fitting works when the model is
+      right; it does not show that the model is right. On real data there is no truth column.</p>
+      <div class="tablewrap"><table id="params"></table></div>
+    </div>
+  </div>
+</main>
+<script src="assets/site.js?v=3183418-1795959346"></script>
+<script>
+const toT = (tr, v) => (tr === "log" ? Math.log(v) : tr === "logit" ? Math.log(v / (1 - v)) : v);
+(async () => {
+  try {
+    const [meta, ents] = await Promise.all([M2.load("meta.json"), M2.load("entities.json")]);
+    M2.header(meta, "entity.html");
+    const id = M2.param("e");
+    if (!id) { location.replace("sector.html" + location.search); return; }   // nothing chosen: the empty Forecasts page
+    const short = Object.fromEntries(meta.sectors.map((s) => [s.code, s.short]));
+    M2.forecastNav(document.getElementById("fnav"), meta, ents, { id, sector: ents.find((x) => x.id === id)?.sector });
+    const d = await M2.load(`entities/${encodeURIComponent(id)}.json`);
+    const sec = await M2.load(`sectors/${d.sector}.json`);
+    const vunit = Object.fromEntries(sec.variables.map((x) => [x.variable, x.unit]));
+    const stateLabel = (v) => { const n = (M2.SHORT_VAR[v] || v).replace(/ \(.*\)$/, ""); const u = M2.isShare(v) ? "%" : vunit[v]; return u ? `${n} (${u})` : n; };
+    const obsLabel = (ot) => (M2.OBS[ot]?.[1] || ot).replace("{cap}", vunit.capacity || sec.unit).replaceAll("{u}", sec.unit);
+    document.getElementById("title").textContent = d.name;
+    document.getElementById("sub").innerHTML = `<a href="sector.html?s=${d.sector}">${short[d.sector]}</a> · ${d.kind}${d.operator ? ` · ${M2.esc(d.operator)}` : ""}
+      · ${d.size}, ${d.region}${d.n_establishments > 1 ? ` · stands for ${d.n_establishments} establishments` : ""}
+      · ${d.n_obs} observations · <span class="mono">${M2.esc(d.id)}</span>`;
+
+    // groupings that contain this entity, as compact links (a site holding only this entity is the entity itself)
+    const gk = M2.GROUPING_KINDS, gorder = Object.keys(gk);
+    const gr = (d.groupings || []).filter((g) => !(g.kind === "site" && g.n_members === 1))
+      .sort((a, b) => gorder.indexOf(a.kind) - gorder.indexOf(b.kind));
+    document.getElementById("gchips").innerHTML = gr.length ? `<span class="gk">In</span>` + gr.map((g) =>
+      `<a class="gchip" href="groupings.html?g=${encodeURIComponent(g.id)}" title="${M2.esc(`${(gk[g.kind] || [g.kind])[0]} · weight ${g.weight} (${g.weight_meaning}) · member ${g.first} to ${g.last} · ${g.n_obs} observations about it`)}">` +
+      `<span class="gkind">${(gk[g.kind] || [g.kind])[0]}</span> ${M2.esc(g.name)}${g.n_obs ? ` <span class="gn">${g.n_obs} obs</span>` : ""}</a>`).join("") : "";
+
+    const order = ["capacity", "output", "utilization", "shipments", "backlog", "lead_time", "price", "unit_cost",
+                   "capacity_announced", "capacity_under_construction"];
+    const states = document.getElementById("states");
+    for (const v of order.filter((v) => d.states[v])) {
+      const s = d.states[v];
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `<div class="head"><h3>${M2.SHORT_VAR[v] || v}${M2.info(M2.explain(v, sec.template, d.sector) + " This entity alone.")}</h3></div><div class="ch"></div>`;
+      states.appendChild(el);
+      M2.chart(el.querySelector(".ch"), { bands: [{ ...s, label: v }], truth: s.truth ? { month: s.month, value: s.truth } : null,
+                                          status: s, unit: M2.isShare(v) ? "share" : "", height: 180, yLabel: stateLabel(v),
+                                          fb: { kind: "state", id: `${d.id}/${v}`, label: `${d.name}: ${M2.SHORT_VAR[v] || v}` } });
+    }
+    document.getElementById("leg1").innerHTML = M2.legend([["var(--accent)", "median"], ["var(--band)", "90% band"], ["var(--truth)", "truth", true]]);
+
+    const obs = document.getElementById("obs");
+    const types = Object.keys(d.observations);
+    if (!types.length) obs.innerHTML = `<p class="muted">No observation covers this entity.</p>`;
+    for (const ot of types) {
+      const o = d.observations[ot], nat = (y) => M2.natural(o.noise, y);
+      const bern = o.noise === "bernoulli";
+      const lo = bern ? o.pred_q05 : o.obs_q05, hi = bern ? o.pred_q95 : o.obs_q95;
+      let inside = 0, n = 0;
+      const pts = o.month.map((m, i) => {
+        const out = !bern && (o.y[i] < o.obs_q05[i] || o.y[i] > o.obs_q95[i]);
+        if (!bern) { n++; if (!out) inside++; }
+        return { month: m, y: nat(o.y[i]), out,
+                 label: `observed ${M2.fmt(nat(o.y[i]))} · ${M2.esc(o.source[i])}${o.subject[i] ? ", about " + M2.esc(o.subject[i]) : ""}${o.scope_size[i] > 1 ? ` (${o.scope_size[i]} entities)` : ""}${o.published[i] ? `, published ${o.published[i]}` : ""}` };
+      });
+      const el = document.createElement("div");
+      el.className = "card";
+      const cov = n ? `<span class="${inside / n >= 0.8 ? "good" : "bad"}">In band: ${M2.pct(inside / n, 0)} of ${n} observations.</span>` : "In band: not scored (yes/no observations).";
+      const subj = [...new Set(o.subject)].filter((x) => x);
+      const scope = (Math.max(...o.scope_size) > 1 ? ` Covers up to ${Math.max(...o.scope_size)} entities.` : "") +
+        (subj.length ? ` About: ${subj.map(M2.esc).join("; ")}.` : "");
+      const ob = M2.OBS[ot] || [ot, ot, "", "", ""];
+      el.innerHTML = `<div class="head"><h3>${ob[0]}${M2.info(`${ob[2]} Informs: ${ob[3]}. Formula: ${o.description}.`)}</h3><span class="chip">${ot} · ${o.noise}</span></div>
+        <p class="desc">${cov}${scope}</p><div class="ch"></div>`;
+      obs.appendChild(el);
+      M2.chart(el.querySelector(".ch"), {
+        bands: [{ month: o.month, q50: o.pred_q50.map(nat), q05: lo.map(nat), q95: hi.map(nat), label: "predicted" }],
+        points: pts, unit: o.noise === "logit" || bern ? "share" : "", height: 180, yLabel: obsLabel(ot),
+        fb: { kind: "observation", id: null, label: `${d.name}: ${ob[0]} observations`, context: { entity: d.id, observation_type: ot } } });
+    }
+    document.getElementById("leg2").innerHTML = M2.legend([["var(--obs)", "observed"], ["var(--bad)", "observed, outside the band"],
+      ["var(--accent)", "predicted"], ["var(--band)", "90% band: prediction plus noise"]]);
+
+    const tab = document.getElementById("params");
+    if (!d.params.length) { tab.outerHTML = `<p class="muted">No free parameters: this entity takes its sector's or group's values.</p>`; return; }
+    const hasTruth = d.params.some((p) => p.truth != null);
+    tab.innerHTML = `<tr><th>parameter</th><th>definition</th><th class="n">prior</th><th class="n">fit [90%]</th>${hasTruth ? `<th class="n">truth</th>` : ""}<th class="n">sd ratio</th><th></th></tr>` +
+      d.params.map((p) => {
+        const vs = [p.prior_lo, p.prior_hi, p.fit_lo, p.fit_hi, p.truth].filter((v) => v != null).map((v) => toT(p.transform, v)).filter(isFinite);
+        const a = Math.min(...vs), b = Math.max(...vs), pos = (v) => (100 * (toT(p.transform, v) - a) / ((b - a) || 1)).toFixed(1) + "%";
+        const w = (x, y) => `left:${pos(x)};width:calc(${pos(y)} - ${pos(x)})`;
+        const bar = `<div class="bar"><div class="pr" style="${w(p.prior_lo, p.prior_hi)}"></div><div class="ft" style="${w(p.fit_lo, p.fit_hi)}"></div>
+          <div class="md" style="left:${pos(p.fit)}"></div>${p.truth != null ? `<div class="tr" style="left:${pos(p.truth)}"></div>` : ""}</div>`;
+        return `<tr><td><b>${M2.esc(p.symbol)}</b> <span class="mono muted">${p.name}</span></td><td class="muted">${M2.esc(M2.PARAM[p.name] || p.description)}</td>
+          <td class="n">${M2.fmt(p.prior)}</td><td class="n">${M2.fmt(p.fit)} <span class="muted">[${M2.fmt(p.fit_lo)}, ${M2.fmt(p.fit_hi)}]</span></td>
+          ${hasTruth ? `<td class="n">${M2.fmt(p.truth)}</td>` : ""}<td class="n ${p.sd_ratio > 0.8 ? "warn" : ""}">${p.sd_ratio ?? "–"}</td><td style="width:200px">${bar}</td></tr>`;
+      }).join("");
+  } catch (e) { M2.fail(e); }
+})();
+</script>
+</body>
+</html>

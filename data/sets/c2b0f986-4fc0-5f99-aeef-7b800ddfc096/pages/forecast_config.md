@@ -1,4 +1,4 @@
-<!-- Inputs › Model Configuration, for forecast c2b0f986-4fc0-5f99-aeef-7b800ddfc096; the page: https://mitdbg.github.io/model-2-nowcasting/forecast_config.html?set=c2b0f986-4fc0-5f99-aeef-7b800ddfc096; inputs e0111ea709e3ddf0 -->
+<!-- Inputs › Model Configuration, for forecast c2b0f986-4fc0-5f99-aeef-7b800ddfc096; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_config.html?set=c2b0f986-4fc0-5f99-aeef-7b800ddfc096; inputs 2205d24346de08b9 -->
 
 # Model Configuration
 

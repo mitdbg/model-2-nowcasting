@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="m2-data" content="../"><meta name="m2-main" content="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observations against the model · Model 2</title>
+<link rel="stylesheet" href="assets/site.css?v=3183418-1795959346">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<style>
+  main > p { max-width: 80ch; }
+  .excard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; max-width: 980px; }
+  .excard .ctl { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .excard .ctl select { width: auto; max-width: 280px; font-size: 13px; padding: 2px 6px; }
+  #exchart { max-width: 760px; }
+  .excard .say { font-size: 13.5px; margin: 6px 0 2px; max-width: 80ch; }
+  .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 14px 0; max-width: 980px; }
+  .q { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  .q h3 { margin: 0 0 6px; font-size: 15px; }
+  .q .big { font-size: 26px; font-weight: 600; margin: 2px 0; }
+  .q p { margin: 4px 0; font-size: 13.5px; }
+  .gauge { position: relative; height: 18px; margin: 10px 0 4px; max-width: 360px; }
+  .gauge .track { position: absolute; top: 7px; left: 0; right: 0; height: 4px; background: var(--band); border-radius: 2px; }
+  .gauge .mid { position: absolute; top: 2px; left: 0; width: 2px; height: 14px; background: var(--accent); }
+  .gauge .edge { position: absolute; top: 2px; right: 0; width: 2px; height: 14px; background: var(--muted); }
+  .gauge .at { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--obs); }
+  .gauge .ideal { position: absolute; top: 0; height: 18px; border-left: 2px dashed var(--good); }
+  .gl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); max-width: 360px; }
+  td.n { font-variant-numeric: tabular-nums; }
+  .two { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: flex-start; }
+  .two table { width: auto; font-size: 13px; }
+  .two td, .two th { padding: 3px 8px; white-space: nowrap; }
+  .verdict.few { color: var(--muted); background: transparent; border: 1px dashed var(--line); font-weight: 500; }
+  .two > div { min-width: 0; }
+  h3.t { margin: 10px 0 4px; font-size: 14px; }
+  .verdict { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 9px; white-space: nowrap; }
+  .verdict.ok { color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .verdict.miss { color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
+  .verdict.wide { color: var(--muted); background: var(--chip); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Observations against the model</h1>
+  <p class="sub">For every observation it uses (a company's revenue, a plant's output, a published price), the model
+  predicts what the observation should read, and gives a range: its own uncertainty plus the observation's noise. A
+  model that describes the data well has most observations inside that range. This is a weaker test than
+  <a href="eval_revisions.html">forecasts against later estimates</a>: the model has already used these observations to
+  correct itself, so it is checked on data it has seen.</p>
+
+  <div class="excard">
+    <div class="ctl" id="exctl"></div>
+    <div id="exchart"></div>
+    <div id="exleg"></div>
+    <p class="say" id="exsay"></p>
+  </div>
+
+  <div class="qs">
+    <div class="q" id="q1"></div>
+    <div class="q" id="q2"></div>
+  </div>
+
+  <h2>By kind and by sector</h2>
+  <p>The same two questions for each kind of observation and each sector: how many of every 100 fall in the range, and
+  how close the typical one sits (as a share of the way to the edge). The verdict allows for chance: with few
+  observations the share wanders far from 90 by luck alone, so only a large departure counts, and with very few even
+  100 of 100 cannot be told apart from a well-sized range ("too few to tell"). Hover a verdict for its reasoning. Yes/no
+  observations (whether a satellite image shows activity) have no range and are not counted.</p>
+  <div class="two">
+    <div><h3 class="t">By kind of observation</h3><div class="tablewrap"><table id="obstype"></table></div></div>
+    <div><h3 class="t">By sector</h3><div class="tablewrap"><table id="obssec"></table></div></div>
+  </div>
+</main>
+<script src="assets/site.js?v=3183418-1795959346"></script>
+<script>
+(async () => {
+  try {
+    const [meta, q, ents] = await Promise.all([M2.load("meta.json"), M2.load("quality.json"), M2.load("entities.json")]);
+    M2.header(meta, "eval_observations.html");
+    const short = Object.fromEntries(meta.sectors.map((s) => [s.code, s.short]));
+    const kind = (t) => M2.OBS[t]?.[0] || t;
+    const of100 = (c) => Math.round(100 * c);
+    // |z| is in sds of the prediction plus noise; the 90% range reaches 1.645 sds from the middle
+    const toEdge = (z) => z / 1.645;
+    // judged against 90 of 100 allowing for chance: with n observations the share inside wanders about
+    // sqrt(0.09 / n) from 90%; within two of those it is "about right", unless n is so small that even
+    // 100 of 100 is within two, when the test cannot tell
+    const verdict = (c, n) => { const se = Math.sqrt(0.09 / n);
+      if (c < 0.9 - 2 * se) return `<span class="verdict miss" title="Clearly fewer than 90 of 100, even allowing for chance with ${n} observations">misses too many</span>`;
+      if (c > 0.9 + 2 * se) return `<span class="verdict wide" title="Clearly more than 90 of 100, even allowing for chance with ${n} observations">generous</span>`;
+      if (0.9 + 2 * se >= 1) return `<span class="verdict few" title="With only ${n} observations, chance alone could move the share anywhere from ${Math.round(100 * (0.9 - 2 * se))} to 100 of 100">too few to tell</span>`;
+      return `<span class="verdict ok" title="Within what chance allows around 90 of 100 with ${n} observations">about right</span>`; };
+
+    // the example: one tracked entity's observations of one kind
+    const tracked = ents.filter((e) => e.kind === "tracked" && e.n_obs > 0);
+    const secs = [...new Set(tracked.map((e) => e.sector))].sort((a, b) => short[a].localeCompare(short[b]));
+    const ex = { s: M2.param("s") || (secs.includes("naics_3311_2") ? "naics_3311_2" : secs[0]), e: M2.param("e") || "", t: M2.param("t") || "" };
+    const cache = {};
+    const sel = (k, label, opts) => `<label>${label} <select data-k="${k}">${opts.map(([v, t]) => `<option value="${M2.esc(v)}"${ex[k] === v ? " selected" : ""}>${M2.esc(t)}</option>`).join("")}</select></label>`;
+    const draw = async () => {
+      const inSec = tracked.filter((e) => e.sector === ex.s).sort((a, b) => a.name.localeCompare(b.name));
+      if (!inSec.some((e) => e.id === ex.e)) ex.e = (inSec.find((e) => e.id === "op_acme_bham") || [...inSec].sort((a, b) => b.n_obs - a.n_obs)[0]).id;
+      const d = cache[ex.e] ||= await M2.load(`entities/${encodeURIComponent(ex.e)}.json`);
+      const kinds = Object.keys(d.observations).filter((t) => d.observations[t].noise !== "bernoulli")
+        .sort((a, b) => d.observations[b].month.length - d.observations[a].month.length);
+      if (!kinds.includes(ex.t)) ex.t = kinds[0] || "";
+      document.getElementById("exctl").innerHTML = sel("s", "Sector", secs.map((c) => [c, short[c]])) + sel("e", "Entity", inSec.map((e) => [e.id, e.name]))
+        + sel("t", "Observation", kinds.map((t) => [t, `${kind(t)} (${d.observations[t].month.length})`]));
+      const box = document.getElementById("exchart");
+      if (!ex.t) { box.innerHTML = `<p class="muted">This entity has no observations with a range.</p>`; return; }
+      const o = d.observations[ex.t], nat = (y) => M2.natural(o.noise, y);
+      let inside = 0;
+      const pts = o.month.map((m, i) => { const out = o.y[i] < o.obs_q05[i] || o.y[i] > o.obs_q95[i]; if (!out) inside++;
+        return { month: m, y: nat(o.y[i]), out, label: `observed ${M2.fmt(nat(o.y[i]))} · ${M2.esc(o.source[i] || "")}` }; });
+      M2.chart(box, { bands: [{ month: o.month, q50: o.pred_q50.map(nat), q05: o.obs_q05.map(nat), q95: o.obs_q95.map(nat), label: "predicted" }],
+        points: pts, unit: o.noise === "logit" ? "share" : "", height: 240, yLabel: kind(ex.t) });
+      document.getElementById("exleg").innerHTML = M2.legend([["var(--accent)", "the model's prediction"], ["var(--band)", "its range: the model's uncertainty plus the observation's noise (90%)"],
+        ["var(--obs)", "an observation inside the range"], ["var(--bad)", "outside it"]]);
+      const subj = [...new Set(o.subject)].filter(Boolean);
+      document.getElementById("exsay").innerHTML = `${M2.esc(d.name)}: <b>${inside} of ${o.month.length}</b> ${M2.esc(kind(ex.t).toLowerCase())} observations fall inside the range.`
+        + (subj.length && subj.some((x) => x !== d.name) ? ` Some are about ${subj.map(M2.esc).join("; ")}, which covers this entity and others; the model predicts them from all of those entities together.` : "");
+      history.replaceState(null, "", `?s=${ex.s}&e=${encodeURIComponent(ex.e)}&t=${ex.t}`);
+    };
+    document.getElementById("exctl").addEventListener("change", (e) => { const s = e.target.closest("select[data-k]"); if (s) { ex[s.dataset.k] = s.value; if (s.dataset.k === "s") ex.e = ""; draw(); } });
+    await draw();
+
+    // the two questions
+    const a = q.obs_all, se = Math.sqrt(0.09 / a.n);
+    document.getElementById("q1").innerHTML = `<h3>Does the range hold the observations?</h3>
+      <div class="big">${of100(a.inside)} of every 100</div>
+      <p>observations fell inside the model's 90% range, out of ${a.n.toLocaleString()}.</p>
+      <p class="muted">A well-sized 90% range holds about 90. ${a.inside > 0.9 + 2 * se ? "Holding more is expected here, because the model has already used these observations to correct itself." : a.inside < 0.9 - 2 * se ? "Holding fewer means the model misses the data more often than its ranges admit." : "That is about right."}</p>`;
+    const at = Math.min(1, toEdge(a.abs_z)), ideal = toEdge(0.674);
+    document.getElementById("q2").innerHTML = `<h3>How close is the prediction?</h3>
+      <div class="big">${Math.round(100 * at)}% of the way to the edge</div>
+      <p>The typical observation sits that far from the middle of its range toward the edge.</p>
+      <div class="gauge"><span class="track"></span><span class="mid"></span><span class="edge"></span>
+        <span class="ideal" style="left:${(100 * ideal).toFixed(1)}%"></span><span class="at" style="left:${(100 * at).toFixed(1)}%"></span></div>
+      <div class="gl"><span>prediction</span><span>edge of the 90% range</span></div>
+      <p class="muted">With a well-sized range it would be about ${Math.round(100 * ideal)}% (dashed mark). Closer is not better: the model has
+      seen these observations, and a fit much tighter than that can mean it chases their noise.</p>`;
+
+    // by kind and by sector
+    const head = (k) => `<tr><th>${k}</th><th class="n" title="Does the range hold them? Observations inside the 90% range, of every 100">in range</th>
+      <th class="n" title="How close is the prediction? How far the typical observation sits from the middle of its range toward the edge">how close</th>
+      <th class="n" title="Observations counted">count</th><th></th></tr>`;
+    const row = (label, x) => `<tr><td>${label}</td><td class="n">${of100(x.inside)}<span class="muted">/100</span></td><td class="n">${Math.round(100 * Math.min(1, toEdge(x.abs_z)))}%</td>
+      <td class="n muted">${x.n.toLocaleString()}</td><td>${verdict(x.inside, x.n)}</td></tr>`;
+    document.getElementById("obstype").innerHTML = head("kind") + [...q.obs_by_type].sort((a, b) => kind(a.type).localeCompare(kind(b.type)))
+      .map((x) => row(`<a href="world_observations.html?type=${encodeURIComponent(x.type)}">${M2.esc(kind(x.type))}</a>`, x)).join("");
+    document.getElementById("obssec").innerHTML = head("sector") + [...q.obs_by_sector].sort((a, b) => short[a.sector].localeCompare(short[b.sector]))
+      .map((x) => row(`<a href="?s=${x.sector}">${M2.esc(short[x.sector])}</a>`, x)).join("");
+  } catch (e) { M2.fail(e); }
+})();
+</script>
+</body>
+</html>

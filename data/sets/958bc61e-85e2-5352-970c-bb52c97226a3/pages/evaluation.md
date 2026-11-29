@@ -1,4 +1,4 @@
-<!-- Evaluation › What the data pin down, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/evaluation.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 719990102e1b0388 -->
+<!-- Evaluation › What the data pin down, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/previous/evaluation.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 7794a1abaa1337a3 -->
 
 World shown World seed 20261117 (the bundle's only world)
 

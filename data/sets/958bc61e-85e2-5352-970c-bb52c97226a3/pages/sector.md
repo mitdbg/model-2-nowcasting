@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Forecasts, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/sector.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 9fcbca01aaa0f610 -->
+<!-- Model and Forecast › Forecasts, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/previous/sector.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs fe0f86ace408a19a -->
 
 Forecast shown Forecast 958bc61e, world seed 20261117 (the forecast bundle's only forecast)
 

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="m2-data" content="../"><meta name="m2-main" content="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works · Model 2</title>
+<link rel="stylesheet" href="assets/site.css?v=3183418-1795959346">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/datamodel.css?v=3183418-1795959346">
+<style>
+  .hiw-fig { margin: 16px 0 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow-x: auto; }
+  .hiw-fig svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .hiw-fig text { fill: var(--fg); font-size: 11.5px; }
+  .hiw-fig .t { font-size: 14px; font-weight: 600; }
+  .hiw-fig .n { font-size: 13px; font-weight: 600; }
+  .hiw-fig .q { fill: var(--muted); }
+  .hiw-fig .frame { fill: none; stroke: var(--line); stroke-width: 1.25; }
+  .hiw-fig .edge { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+  .hiw-fig a:hover rect { fill-opacity: 0.32; }
+  .hiw ol, .hiw ul { max-width: 90ch; padding-left: 22px; }
+  .hiw li { margin: 0 0 4px; }
+  .hiw .sub p { margin: 0 0 4px; }
+  .hiw .sub ol { margin: 0; }
+</style>
+</head>
+<body>
+<main class="hiw">
+  <h1>How It Works</h1>
+  <div class="sub">
+    <p>Model 2 works in several stages:</p>
+    <ol start="0">
+      <li><b>Manage worlds and forecasts</b>: record every world, model version, fit and forecast with an id that
+      never changes.</li>
+      <li><b>Build a world</b>, either a version of the real world or a wholly-synthetic one.</li>
+      <li><b>Run the world forward</b>, both running forecasts and fitting parameters to past data.</li>
+      <li><b>Score the results</b> as best it can. When the world is synthetic, more detailed scores are possible.</li>
+      <li><b>Improve the system</b>: record what the scores show is wrong and the possible fixes, test the most
+      promising fixes, and record what each test found, so that the next version of the model can be run on a world
+      again.</li>
+    </ol>
+  </div>
+  <figure class="hiw-fig dm">
+    <svg viewBox="0 0 1140 760" role="img" aria-label="Over every stage, a catalog records each world, fit and forecast. Build a world, run the world forward at each date T using only what was known then, score the results, then improve the system and start again from a world">
+      <defs><marker id="hiw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+
+      <!-- 0 · manage worlds and forecasts: across every stage -->
+      <rect class="frame" x="16" y="8" width="1108" height="76" rx="10"/>
+      <text x="32" y="34" class="t">0 · Manage Worlds and Forecasts</text>
+      <text x="32" y="56" class="q">Over every stage: each world is recorded as it is built, each</text>
+      <text x="32" y="72" class="q">fit and forecast as it is made, so any result can be traced.</text>
+      <a href="datamodel.html?t=catalog_worlds">
+        <rect x="490" y="18" width="618" height="56" rx="6" fill="var(--dm-9)" fill-opacity="0.2" stroke="var(--dm-9)"/>
+        <text x="502" y="40" class="n">Catalog</text>
+        <text x="502" y="60" class="q">every world, model version, fit and forecast, each with an id that never changes</text>
+      </a>
+      <g transform="translate(0 92)">
+      <!-- backtest loop over stages 2 and 3 -->
+      <text x="700" y="16" text-anchor="middle" class="q">Backtest: repeat stages 2 and 3 at a series of past dates, each run seeing only what was known then</text>
+      <path class="edge" d="M1009 56V30H330V54" marker-end="url(#hiw-arrow)"/>
+
+      <!-- 1 · build a world -->
+      <rect class="frame" x="16" y="56" width="250" height="380" rx="10"/>
+      <text x="32" y="82" class="t">1 · Build a world</text>
+      <a href="datamodel.html?t=entities">
+        <rect x="32" y="96" width="218" height="68" rx="6" fill="var(--dm-1)" fill-opacity="0.2" stroke="var(--dm-1)"/>
+        <text x="44" y="118" class="n">Entity registry</text>
+        <text x="44" y="136" class="q">what exists and who owns what,</text>
+        <text x="44" y="152" class="q">with dates</text>
+      </a>
+      <a href="datamodel.html?t=observations">
+        <rect x="32" y="176" width="218" height="52" rx="6" fill="var(--dm-2)" fill-opacity="0.2" stroke="var(--dm-2)"/>
+        <text x="44" y="198" class="n">Observations</text>
+        <text x="44" y="216" class="q">published readings, each dated</text>
+      </a>
+      <a href="datamodel.html?t=drivers">
+        <rect x="32" y="240" width="218" height="68" rx="6" fill="var(--dm-3)" fill-opacity="0.2" stroke="var(--dm-3)"/>
+        <text x="44" y="262" class="n">Sector input delivery</text>
+        <text x="44" y="280" class="q">drivers and statistics as</text>
+        <text x="44" y="296" class="q">draws, one per as-of date</text>
+      </a>
+      <a href="datamodel.html?t=truth_entity_states">
+        <rect x="32" y="340" width="218" height="68" rx="6" fill="var(--dm-5)" fill-opacity="0.12" stroke="var(--dm-5)" stroke-dasharray="5 3"/>
+        <text x="44" y="362" class="n">Synthetic truth</text>
+        <text x="44" y="380" class="q">true states and parameters;</text>
+        <text x="44" y="396" class="q">synthetic worlds only</text>
+      </a>
+      <path class="edge" d="M266 132H304" marker-end="url(#hiw-arrow)"/>
+
+      <!-- 2 · run the world forward -->
+      <rect class="frame" x="290" y="56" width="580" height="380" rx="10"/>
+      <text x="306" y="82" class="t">2 · Run the world forward</text>
+      <rect x="306" y="96" width="340" height="72" rx="6" fill="var(--chip)" stroke="var(--muted)" stroke-opacity="0.6"/>
+      <text x="318" y="118" class="n">Gather what was known at T</text>
+      <text x="318" y="138" class="q">registry as recorded by T, observations</text>
+      <text x="318" y="154" class="q">published by T, the input delivery for T</text>
+      <a href="datamodel.html?t=fit_runs">
+        <rect x="306" y="192" width="340" height="72" rx="6" fill="var(--dm-4)" fill-opacity="0.2" stroke="var(--dm-4)"/>
+        <text x="318" y="214" class="n">Parameter fitting</text>
+        <text x="318" y="234" class="q">from the history up to T, once a quarter</text>
+        <text x="318" y="250" class="q">per sector; later runs in the quarter reuse it</text>
+      </a>
+      <rect x="306" y="288" width="340" height="88" rx="6" fill="var(--chip)" stroke="var(--muted)" stroke-opacity="0.6"/>
+      <text x="318" y="310" class="n">Filter and forecast</text>
+      <text x="318" y="330" class="q">re-estimate the history, estimate month T,</text>
+      <text x="318" y="346" class="q">forecast 12 months ahead; 100 draws</text>
+      <text x="318" y="362" class="q">give every quantity a 90% band</text>
+      <path class="edge" d="M476 168V190" marker-end="url(#hiw-arrow)"/>
+      <path class="edge" d="M476 264V286" marker-end="url(#hiw-arrow)"/>
+      <a href="datamodel.html?t=run_settings">
+        <rect x="670" y="96" width="184" height="84" rx="6" fill="var(--dm-8)" fill-opacity="0.2" stroke="var(--dm-8)"/>
+        <text x="682" y="118" class="n">Configuration</text>
+        <text x="682" y="138" class="q">settings, priors and series</text>
+        <text x="682" y="154" class="q">mappings that people</text>
+        <text x="682" y="170" class="q">choose</text>
+      </a>
+      <path class="edge" d="M762 180V228H648" marker-end="url(#hiw-arrow)"/>
+      <a href="datamodel.html?t=sector_aggregates">
+        <rect x="670" y="246" width="184" height="130" rx="6" fill="var(--dm-7)" fill-opacity="0.2" stroke="var(--dm-7)"/>
+        <text x="682" y="268" class="n">Run outputs</text>
+        <text x="682" y="288" class="q">sector totals and entity</text>
+        <text x="682" y="304" class="q">states, every month:</text>
+        <text x="682" y="320" class="q">history, nowcast and</text>
+        <text x="682" y="336" class="q">forecast, each with a</text>
+        <text x="682" y="352" class="q">90% band</text>
+      </a>
+      <path class="edge" d="M646 332H668" marker-end="url(#hiw-arrow)"/>
+      <text x="306" y="404" class="q">Parameters stay fixed within a run; forecasts never use observations from after T.</text>
+      <text x="306" y="420" class="q">The next as-of date sees the new observations and starts again.</text>
+
+      <!-- 3 · score the results -->
+      <rect class="frame" x="894" y="56" width="230" height="380" rx="10"/>
+      <text x="910" y="82" class="t">3 · Score the results</text>
+      <a href="datamodel.html?t=backtest_scores">
+        <rect x="910" y="96" width="198" height="140" rx="6" fill="var(--dm-6)" fill-opacity="0.2" stroke="var(--dm-6)"/>
+        <text x="922" y="118" class="n">Scores</text>
+        <text x="922" y="140" class="q">Synthetic world: against</text>
+        <text x="922" y="156" class="q">the true values</text>
+        <text x="922" y="180" class="q">Real world: against what</text>
+        <text x="922" y="196" class="q">is published later</text>
+        <text x="922" y="212" class="q">(not built yet)</text>
+      </a>
+      <path class="edge" d="M854 311H880V166H908" marker-end="url(#hiw-arrow)"/>
+
+      <!-- truth → scores -->
+      <path class="edge" d="M141 408V456H1009V238" marker-end="url(#hiw-arrow)" stroke-dasharray="5 3"/>
+      <text x="570" y="476" text-anchor="middle" class="q">the truth, for scoring only; the model never sees it</text>
+      <!-- 4 · improving the system: from the scores back to building a world -->
+      <rect class="frame" x="230" y="500" width="670" height="152" rx="10"/>
+      <text x="246" y="526" class="t">4 · Improving the system</text>
+      <a href="datamodel.html?t=problems">
+        <rect x="650" y="540" width="234" height="96" rx="6" fill="var(--dm-10)" fill-opacity="0.2" stroke="var(--dm-10)"/>
+        <text x="662" y="562" class="n">Problems and fixes</text>
+        <text x="662" y="582" class="q">what the evaluation shows is</text>
+        <text x="662" y="598" class="q">wrong, and possible fixes, each</text>
+        <text x="662" y="614" class="q">naming its world, fit and forecast</text>
+      </a>
+      <a href="datamodel.html?t=planned_tests">
+        <rect x="392" y="540" width="234" height="96" rx="6" fill="var(--dm-10)" fill-opacity="0.2" stroke="var(--dm-10)"/>
+        <text x="404" y="562" class="n">Testing plan and results</text>
+        <text x="404" y="582" class="q">the fixes chosen to test, then</text>
+        <text x="404" y="598" class="q">what each test found, how long</text>
+        <text x="404" y="614" class="q">it took and what it cost</text>
+      </a>
+      <rect x="246" y="540" width="122" height="96" rx="6" fill="none" stroke="var(--muted)" stroke-opacity="0.7" stroke-dasharray="5 3"/>
+      <text x="258" y="562" class="n">Later</text>
+      <text x="258" y="582" class="q">the fixes good</text>
+      <text x="258" y="598" class="q">enough to deploy</text>
+      <path class="edge" d="M648 588H628" marker-end="url(#hiw-arrow)"/>
+      <path class="edge" d="M390 588H370" marker-end="url(#hiw-arrow)"/>
+      <path class="edge" d="M1060 436V576H902" marker-end="url(#hiw-arrow)"/>
+      <text x="1050" y="598" text-anchor="end" class="q">scores show problems</text>
+      <path class="edge" d="M230 576H70V438" marker-end="url(#hiw-arrow)"/>
+      <text x="84" y="598" class="q">the next version</text>
+      <text x="84" y="614" class="q">starts again</text>
+      </g>
+    </svg>
+  </figure>
+  <p class="sub">Click a box to see its tables in the <a href="datamodel.html">Data Model</a>.</p>
+
+  <h2>0 · Manage Worlds and Forecasts</h2>
+  <p>The <b>catalog</b> records every world, every model version, every fit, and every forecast.</p>
+  <h2>1 · Build a world</h2>
+  <p>A world is everything the model can see:</p>
+  <ul>
+    <li><b>The entity registry</b> lists the entities, their sites, the companies that own or operate them, and the
+    groupings that observations are about. Every fact carries dates, so the set changes over time: an entity can be
+    planned, built, go idle or close, and a company can sell a plant. Each run uses the entities active on its date,
+    as the registry knew them then.</li>
+    <li><b>Observations</b> are published readings about an entity or a grouping, each with the date it became public.</li>
+    <li><b>The sector input delivery</b> arrives once per as-of date with each sector's drivers (demand, price, input
+    cost) and statistics, as ensemble draws.</li>
+  </ul>
+  <p>A <b>synthetic world</b> is generated from known parameters, so it comes with the true values of every hidden
+  state; the model never sees them. A <b>real world</b> is built from public sources and has no such truth. The
+  current synthetic world keeps the same entities throughout, with one change of ownership in 2019.</p>
+
+  <h2>2 · Run the world forward</h2>
+  <p>A run is self-contained and uses only what was known at its date T:</p>
+  <ol>
+    <li><b>Gather</b> the registry as recorded by T, the observations published by T, and the input delivery for T.</li>
+    <li><b>Fit the parameters</b> from the history up to T, once a quarter for each sector, starting from the
+    priors and settings in the configuration. Later runs in the same
+    quarter reuse those parameters.</li>
+    <li><b>Filter and forecast</b> with the parameters fixed: re-estimate the months before T (history), estimate month T
+    (nowcast), and project 12 months ahead (forecast). Forecasts follow the sector drivers alone, since no
+    observations exist yet for those months. The ensemble of 100 draws gives every quantity a 90% band.</li>
+  </ol>
+  <p>The next as-of date sees the new observations and starts again, so the history, nowcast and forecast all move as
+  information arrives.</p>
+
+  <h2>3 · Score the results</h2>
+  <ul>
+    <li><b>In a synthetic world</b>, every output can be scored against the true values: sector totals, entity
+    states and the parameters themselves. <a href="accuracy.html">Evaluation, Against ground truth</a> shows these scores.</li>
+    <li><b>In the real world</b>, hidden states such as a plant's capacity or order book are never observed, so they
+    cannot be scored. Anything published later can be: a forecast of a sector statistic, a company filing or a
+    census count can be compared with the value once it appears. This scoring is not built yet.</li>
+  </ul>
+
+  <h2>4 · Improving the system</h2>
+  <ul>
+    <li><b>Problems</b> are found in a forecast by an evaluator that sees only the Evaluation pages that need no
+    ground truth (Next Version, <a href="next_problems.html">Current Problems</a>). <b>Possible fixes</b> for each
+    are written by a reviewer who knows the model but not the world's truth, with odds of success and the time and
+    cost to test (<a href="next_improvements.html">Possible Improvements</a>). Each problem and fix has a lasting id
+    and names the world, fit and forecast it is about.</li>
+    <li><b>Tests</b>: the fixes chosen to be tested make up the testing plan. Each test makes the change and runs
+    the checks its fix describes; <a href="next_testing.html">Improvement Testing</a> shows every possible fix, whether
+    it was tried, and what each test found, how long it took and what it cost. Each planned test and each result has a
+    lasting id and names its fix, problem, world, fit and forecast.</li>
+    <li><b>Later</b>, the fixes good enough to deploy will be recorded too, and go into the next version of the
+    model, which starts again from stage 1.</li>
+  </ul>
+  <h2>Backtests</h2>
+  <p>A backtest repeats stages 2 and 3 at a series of past dates. Each run sees only what was known on its date, as if
+  it had run then, so its errors show how the model would have done in real time. The scores cover the last 12 months
+  of history, the nowcast, and forecasts 3, 6 and 12 months ahead.</p>
+</main>
+<script src="assets/site.js?v=3183418-1795959346"></script>
+<script>
+(async () => {
+  try {
+    M2.header(await M2.load("meta.json"), "howitworks.html");
+  } catch (e) {
+    document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="note">Could not load the site data: ${M2.esc(e.message)}</p>`);
+  }
+})();
+</script>
+</body>
+</html>

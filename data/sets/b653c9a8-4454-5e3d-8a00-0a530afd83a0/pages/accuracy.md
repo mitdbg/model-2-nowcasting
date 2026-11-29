@@ -1,4 +1,4 @@
-<!-- Evaluation › Against ground truth, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/accuracy.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs bbb12b197a42b604 -->
+<!-- Evaluation › Against ground truth, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/previous/accuracy.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs 6d823a94645b7a3a -->
 
 World shown World seed 20261107 (the bundle's only world)
 

@@ -1,4 +1,4 @@
-<!-- Overview › Introduction, for forecast 976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; the page: https://mitdbg.github.io/model-2-nowcasting/index.html?set=976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; inputs 752161c362feaefc -->
+<!-- Overview › Introduction, for forecast 976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; the page: https://mitdbg.github.io/model-2-nowcasting/previous/index.html?set=976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; inputs 03076c2275ee63d9 -->
 
 # A fine-grained model of the economy
 

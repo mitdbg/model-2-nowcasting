@@ -1,4 +1,4 @@
-<!-- Overview › Data Model, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/datamodel.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs 038ebfb04314cb3d -->
+<!-- Overview › Data Model, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/datamodel.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs c49d445d07497b93 -->
 
 # Data Model
 

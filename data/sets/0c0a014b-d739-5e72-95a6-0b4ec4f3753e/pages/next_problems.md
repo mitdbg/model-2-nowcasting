@@ -1,4 +1,4 @@
-<!-- Next Version › Current Problems, for forecast 0c0a014b-d739-5e72-95a6-0b4ec4f3753e; the page: https://mitdbg.github.io/model-2-nowcasting/next_problems.html?set=0c0a014b-d739-5e72-95a6-0b4ec4f3753e; inputs 4348215c550cfda3 -->
+<!-- Next Version › Current Problems, for forecast 0c0a014b-d739-5e72-95a6-0b4ec4f3753e; the page: https://mitdbg.github.io/model-2-nowcasting/previous/next_problems.html?set=0c0a014b-d739-5e72-95a6-0b4ec4f3753e; inputs 6d4fd563379bcc19 -->
 
 # Current Problems
 

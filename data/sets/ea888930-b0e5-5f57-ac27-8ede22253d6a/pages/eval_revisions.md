@@ -1,4 +1,4 @@
-<!-- Evaluation › Forecasts against later estimates, for forecast ea888930-b0e5-5f57-ac27-8ede22253d6a; the page: https://mitdbg.github.io/model-2-nowcasting/eval_revisions.html?set=ea888930-b0e5-5f57-ac27-8ede22253d6a; inputs 67c0c2eaa014ec81 -->
+<!-- Evaluation › Forecasts against later estimates, for forecast ea888930-b0e5-5f57-ac27-8ede22253d6a; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_revisions.html?set=ea888930-b0e5-5f57-ac27-8ede22253d6a; inputs 590252ec434c4916 -->
 
 World shown  5 of 5 worlds in this bundle
 

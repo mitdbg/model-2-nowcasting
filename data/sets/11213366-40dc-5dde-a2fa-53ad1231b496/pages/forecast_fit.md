@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Fitted Parameters, for forecast 11213366-40dc-5dde-a2fa-53ad1231b496; the page: https://mitdbg.github.io/model-2-nowcasting/forecast_fit.html?set=11213366-40dc-5dde-a2fa-53ad1231b496; inputs 4bb16a73e05a49b5 -->
+<!-- Model and Forecast › Fitted Parameters, for forecast 11213366-40dc-5dde-a2fa-53ad1231b496; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_fit.html?set=11213366-40dc-5dde-a2fa-53ad1231b496; inputs 0d9475f900bb8d26 -->
 
 Forecast shown  one forecast for each of the bundle's 5 worlds
 

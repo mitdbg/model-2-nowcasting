@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="m2-data" content="../"><meta name="m2-main" content="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Structure · Model 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=3183418-1795959346">
+<style>
+  main > p, main > ul, main > ol { max-width: 78ch; }
+  main > .eqcard, main > figure, main > .tablewrap { max-width: 1000px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin: 4px 0 18px; }
+  .eqcard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px 6px; margin: 10px 0; }
+  .eqcard h3 { margin: 0 0 4px; font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+  .eqcard h3 .tag { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .eqcard h3 .when { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: auto; }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 17px; line-height: 1.9;
+    padding: 6px 12px; margin: 6px 0 8px; background: var(--bg); border-radius: 6px; overflow-x: auto; white-space: nowrap; }
+  .eq .c { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; color: var(--muted); margin-left: 14px; }
+  .eqcard p { margin: 4px 0 8px; }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: 12.5px; margin: 6px 0 10px;
+    padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 9px;
+    align-self: start; justify-self: start; white-space: nowrap; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  .c-out { color: var(--c-out); font-weight: 700; }
+  .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); } .c-oth { color: var(--c-oth); }
+  .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq .c-lrn, .eq .c-bnd, .eq .c-oth, .eq .c-fix, .eq .c-shk { font-weight: 600; }
+  .eq [class^="c-"], .src span > [class^="c-"] { background: color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: 3px; padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .eq .c-out, .src span > .c-out { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .k.c-out, .k.c-lrn, .k.c-bnd, .k.c-oth, .k.c-fix, .k.c-shk { border: 1px solid currentColor; font-weight: 600;
+    background: color-mix(in srgb, currentColor 9%, transparent); }
+  .k.c-shk { border-style: dashed; }
+  .eqtip .src { font-size: 12px; margin-bottom: 4px; }
+  .src-inline .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 0 6px; border-radius: 9px; white-space: nowrap; }
+  @media (max-width: 760px) { .src { grid-template-columns: 1fr; } }
+  .pl { font-size: 12.5px; color: var(--muted); }
+  .eq i, .sym { font-style: italic; }
+  figure { margin: 10px 0 18px; }
+  details.tpl { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 8px 0; max-width: 1000px; }
+  details.tpl summary { cursor: pointer; }
+  details.tpl summary .mods { display: block; font-size: 12px; color: var(--muted); margin: 2px 0 0 18px; }
+  details.tpl > p { max-width: 78ch; margin: 10px 0 0; }
+  .fl .node { cursor: pointer; outline: none; }
+  .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .fl .lag { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; fill: var(--accent); }
+  .eqtip { position: absolute; z-index: 4; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); padding: 8px 12px; max-width: min(760px, 92vw); pointer-events: none; }
+  .eqtip h4 { margin: 2px 0; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
+  .eqtip h4 span { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  .eqtip .eq { margin: 4px 0 6px; font-size: 15px; overflow: hidden; }
+  .eqtip p { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: var(--fg); }
+  .eqtip a { color: inherit; text-decoration: none; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption { font-size: 13px; color: var(--muted); max-width: 78ch; }
+  figcaption p, figcaption ul { margin: 6px 0; }
+  figcaption li { margin: 3px 0; }
+  figcaption .key { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  figcaption .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .fl text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--fg); font-size: 12px; }
+  .fl .lbl { fill: var(--muted); font-size: 11px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); }
+  .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl line, .fl path { stroke: var(--muted); fill: none; stroke-width: 1.3; }
+  .fl .fb { stroke-dasharray: 4 3; }
+  .fl .lagd { stroke-dasharray: 4 3; }
+  .tick { color: var(--good); }
+  .off { color: var(--muted); }
+  td.sym, th.sym { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Model Structure</h1>
+  <p class="sub">Model 2 describes every entity by a handful of <b>hidden states</b>, such as its capacity, its order
+  book and its unit cost, that change month by month. One set of equations moves them forward a month at a time.</p>
+  <p class="sub"><b>Drivers</b> from the sector input delivery push them; <b>parameters</b> set how strongly, and how fast each state
+  returns to normal; and random <b>shocks</b> each month account for the events the equations don't describe, such as an outage, a strike or a surprise order. <b>Observation equations</b> say what each kind of
+  observation would read, given the states.</p>
+  <p class="sub">Every equation is per entity, and <span class="sym">t</span> is the month. Sector quantities (the
+  drivers, real demand <span class="sym">D</span>, sector capacity <span class="sym">K</span>) are the same for every
+  entity in a sector. Not every equation applies to every sector: each sector's <a href="#templates">template</a> switches
+  parts on or off. Equations marked with template names apply only to those templates; unmarked ones apply to all. The tags (L1, L2, …) number the equations; the rest of the
+  site uses them too.</p>
+  <p class="sub">Every symbol in an equation is colored by where it comes from, and the rows under the equation
+  describe each one, using the same colors:
+  <span class="src-inline"><span class="k c-out">Computed here</span> what the equation works out;
+  <span class="k c-lrn">Learned by the fit</span> a parameter the fit estimates from past observations, per entity or per
+  sector; <span class="k c-bnd">From the sector input delivery</span> a driver, taken as given;
+  <span class="k c-oth">From other equations</span> last month's level, or a value another equation worked out this
+  month; <span class="k c-fix">Fixed, not learned</span> a constant set from the data or known in advance;
+  <span class="k c-shk">Random shock</span> drawn afresh each month.</span></p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#picture">One month at a glance</a><a href="#states">Hidden states</a><a href="#drivers">Drivers</a>
+    <a href="#shocks">Shocks</a><a href="#templates">Templates</a><a href="#params">Parameters</a>
+    <a href="#obs">Observations</a><a href="#totals">Sector totals</a>
+    <a href="#filter">How the forecast is made</a>
+  </nav>
+
+  <h2 id="picture">One month at a glance</h2>
+  <figure>
+    <div id="mainchain"></div>
+    <figcaption>
+      <p class="key"><span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" style="stroke: var(--muted); stroke-width: 1.5"/></svg>
+        a value from this month</span><span><svg width="34" height="10" aria-hidden="true"><line x1="0" y1="5" x2="34" y2="5" style="stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3"/></svg>
+        last month's level, carried forward</span></p>
+      <p class="key"><span><svg width="28" height="16" aria-hidden="true"><rect x="1" y="1" width="26" height="14" rx="3" style="fill: var(--band2); stroke: var(--accent)"/></svg>
+        driver, from the sector input delivery</span><span><svg width="28" height="16" aria-hidden="true"><rect x="1" y="1" width="26" height="14" rx="3" style="fill: var(--panel); stroke: var(--line)"/></svg>
+        hidden state, or a quantity the model works out from the states</span></p>
+      <p>The chain for a factory that makes goods to order; hover over (or tap) a box for its equation. Demand brings
+      orders into the order book; capacity and utilization set output; orders falling due are shipped from output and
+      stock, and what cannot be shipped stays in the book as overdue. Solid arrows carry this month's values, so they never
+      point left; dashed arrows carry last month's, so they never point right; each state also builds on its own last value, which the popups list. Observations are not
+      drawn: after this step, the filter corrects the states with the month's observations (see
+      <a href="#filter">How the forecast is made</a>).</p>
+      <p>The three arrows marked "feedback" carry last month's <b>tightness</b> (how far the entity is booked beyond
+      normal) and <b>lead time</b> back to the start of the chain. Increased utilization (L3) mitigates a shortage by
+      working off the book, and a higher markup (L5) raises prices while it lasts. Over-ordering (L6) exacerbates it:
+      extra orders lengthen lead times, which bring still more orders, until lead times fall and cancellations (L7)
+      reduce shortages. Other <a href="#templates">templates</a> vary the chain; an airline, for example, loses the
+      sales it cannot serve and has no over-ordering loop.</p>
+    </figcaption>
+  </figure>
+
+  <h2 id="states">Hidden states</h2>
+  <p>The model's state for an entity at the end of a month. None of them is seen directly; observations see them through
+  the equations of the <a href="#obs">observations</a> section.</p>
+  <div class="tablewrap"><table>
+    <tr><th class="sym">symbol</th><th>quantity</th><th>unit</th></tr>
+    <tr><td class="sym">k</td><td>capacity, on the log scale: the most the entity could make or serve in a month</td><td>log physical units per month</td></tr>
+    <tr><td class="sym">z</td><td>utilization, on the logit scale; utilization itself is u = 1 / (1 + e<sup>−z</sup>), between 0 and 1</td><td>–</td></tr>
+    <tr><td class="sym">c</td><td>unit cost, log</td><td>log dollars per unit</td></tr>
+    <tr><td class="sym">m</td><td>markup of price over unit cost, log</td><td>–</td></tr>
+    <tr><td class="sym">B<sup>sched</sup></td><td>scheduled order book: orders accepted, not yet due</td><td>units</td></tr>
+    <tr><td class="sym">B<sup>late</sup></td><td>overdue orders: due, not yet shipped</td><td>units</td></tr>
+    <tr><td class="sym">P</td><td>phantom orders: the part of the order book placed only because lead times were long</td><td>units</td></tr>
+    <tr><td class="sym">G</td><td>finished stock</td><td>units</td></tr>
+    <tr><td class="sym">S</td><td>input inventory (raw materials)</td><td>input units</td></tr>
+    <tr><td class="sym">LT</td><td>lead time quoted for a new order</td><td>months</td></tr>
+    <tr><td class="sym">A, U</td><td>capacity announced, and under construction (pipeline templates)</td><td>units per month</td></tr>
+    <tr><td class="sym">Occ</td><td>capacity in use under lease (occupancy template)</td><td>units</td></tr>
+  </table></div>
+  <p>Some quantities derived from hidden state each month:</p>
+  <ul>
+    <li>output <span class="sym">Q = u·e<sup>k</sup></span></li>
+    <li>price <span class="sym">p = c + m</span> (log)</li>
+    <li>the order book <span class="sym">B = B<sup>sched</sup> + B<sup>late</sup></span>, which is what filings call backlog</li>
+    <li>the order-book position <span class="sym">ob = (B − G) / Q</span>, how many months ahead the entity is booked, net of stock</li>
+  </ul>
+
+  <h2 id="drivers">Drivers</h2>
+  <p>A <b>driver</b> is a sector-wide series that pushes the entities but that Model 2 does not model itself: the
+  model takes it as given, from outside, and asks how each entity responds to it. Each sector has three, all on the log
+  scale and the same for every entity in the sector:</p>
+  <ul>
+    <li>demand <span class="sym">d</span>: what buyers want from the sector, such as new orders across the industry</li>
+    <li>price <span class="sym">pr</span>: the sector's price level</li>
+    <li>input cost <span class="sym">π</span>: the cost of what the sector buys to make its output</li>
+  </ul>
+  <p>These three series, and the official sector statistics of L16, are the only values the equations take from the
+  sector input delivery. Nothing about a driver is learned; what the fit learns is how strongly each entity responds to it, for
+  example β<sup>O</sup> for demand (L6) and <span class="sym">w</span> for input cost (L4).</p>
+  <p>They arrive in the <a href="world_bundle.html">sector input delivery</a>, month by month: history up to the last
+  month published, then a nowcast and a forecast. Nobody knows those later months exactly, and even history is
+  sometimes revised, so each driver comes not as one series but as 100 <b>draws</b>. A draw is one complete, plausible
+  path of the series over every month, consistent with what was known on the as-of date. The draws agree where the
+  series is well known and fan out where it is not, so their spread is the driver's uncertainty. Draw number
+  <span class="sym">j</span> of each driver comes from the same scenario, so demand, price and input cost move together
+  as they would in one possible economy.</p>
+  <p>The forecast runs as many copies of the world as there are draws, and copy <span class="sym">j</span> uses draw
+  <span class="sym">j</span>. A copy fed a weak-demand draw sees fewer orders than one fed a strong-demand draw, so the
+  drivers' uncertainty widens the forecast's 90% band along with the model's own shocks.</p>
+  <!-- the diagram's popups read these; they are not shown on the page -->
+  <div id="eqsource" hidden>
+  <div class="eqcard"><h3>Capacity built through a pipeline <span class="tag">L19–L22</span><span class="when">pipeline producers, contracted capacity</span></h3>
+    <div class="eq"><span class="c-out">Ann<sub>t</sub></span> = e<sup><span class="c-oth">k<sub>t−1</sub></span></sup> · exp(<span class="c-lrn">o<sup>A</sup></span> + <span class="c-lrn">β<sup>A</sup></span> <span class="c-oth">h<sub>t−1</sub></span>) · <span class="c-shk">ε<sup>A</sup><sub>t</sub></span><span class="c">announced (L19)</span><br>
+      <span class="c-out">A<sub>t</sub></span> = <span class="c-oth">A<sub>t−1</sub></span> + <span class="c-out">Ann<sub>t</sub></span> − <span class="c-oth">A<sub>t−1</sub></span>/<span class="c-lrn">T<sup>A</sup></span> − <span class="c-lrn">d<sup>A</sup></span> <span class="c-oth">A<sub>t−1</sub></span><span class="c">announced, not started (L20)</span><br>
+      <span class="c-out">U<sub>t</sub></span> = <span class="c-oth">U<sub>t−1</sub></span> + <span class="c-oth">A<sub>t−1</sub></span>/<span class="c-lrn">T<sup>A</sup></span> − <span class="c-oth">U<sub>t−1</sub></span>/<span class="c-lrn">T<sup>U</sup></span><span class="c">under construction (L21)</span><br>
+      e<sup><span class="c-out">k<sub>t</sub></span></sup> = e<sup><span class="c-oth">k<sub>t−1</sub></span></sup> (1 − <span class="c-lrn">ret</span>) + <span class="c-oth">U<sub>t−1</sub></span>/<span class="c-lrn">T<sup>U</sup></span><span class="c">capacity (L22)</span></div>
+    <p>Fabs, wells and data centers are not switched on overnight. Firms announce new capacity in proportion to what they
+    have, more when they are tight (<span class="sym">h</span>, below); projects start after about T<sup>A</sup> months
+    (a share d<sup>A</sup> per month is abandoned), take about T<sup>U</sup> months to build, and old capacity retires at
+    rate ret. The delay is why a capacity shortage can last years.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">Ann<sub>t</sub></span> capacity announced; <span class="c-out">A<sub>t</sub></span> announced, not yet started; <span class="c-out">U<sub>t</sub></span> under construction; <span class="c-out">k<sub>t</sub></span> capacity (log)</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">o<sup>A</sup></span> announcements relative to replacement, per entity; <span class="c-lrn">β<sup>A</sup></span> response of announcements to tightness, per sector; <span class="c-lrn">T<sup>A</sup></span> months from announcement to start, per sector; <span class="c-lrn">d<sup>A</sup></span> share abandoned per month, per sector; <span class="c-lrn">T<sup>U</sup></span> months to build, per sector; <span class="c-lrn">ret</span> share of capacity retired per month, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">k<sub>t−1</sub></span> last month's capacity (L22); <span class="c-oth">A<sub>t−1</sub></span> last month's announced projects (L20); <span class="c-oth">U<sub>t−1</sub></span> last month's projects under construction (L21); <span class="c-oth">h<sub>t−1</sub></span> last month's tightness (L13)</span><span class="k c-shk">Random shock</span><span><span class="c-shk">ε<sup>A</sup><sub>t</sub></span> announcement surprise, mean 1; its typical size is learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>Occupancy: capacity in use under lease <span class="tag">L18</span><span class="when">contracted capacity (data centers)</span></h3>
+    <div class="eq"><span class="c-out">Free<sub>t</sub></span> = e<sup><span class="c-oth">k<sub>t</sub></span></sup> − <span class="c-oth">Occ<sub>t−1</sub></span> (1 − 1/<span class="c-lrn">term</span>)<br>
+      <span class="c-out">Start<sub>t</sub></span> = min(<span class="c-oth">Due<sub>t</sub></span>, max(0, <span class="c-out">Free<sub>t</sub></span>))<br>
+      <span class="c-out">Occ<sub>t</sub></span> = <span class="c-oth">Occ<sub>t−1</sub></span> (1 − 1/<span class="c-lrn">term</span>) + <span class="c-out">Start<sub>t</sub></span>;&nbsp;&nbsp; <span class="c-out">u<sub>t</sub></span> = <span class="c-out">Occ<sub>t</sub></span> / e<sup><span class="c-oth">k<sub>t</sub></span></sup>;&nbsp;&nbsp; <span class="c-out">Q<sub>t</sub></span> = <span class="c-out">Occ<sub>t</sub></span><br>
+      <span class="c-out">LT<sub>t</sub></span> = <span class="c-lrn">ℓ</span> + <span class="c-oth">B<sup>late</sup><sub>t</sub></span> / max(<span class="c-out">Start<sub>t</sub></span>, 0.01 · e<sup><span class="c-oth">k<sub>t</sub></span></sup>)<span class="c">lead time</span><br>
+      <span class="c-out">h<sub>t</sub></span> = (<span class="c-out">Occ<sub>t</sub></span> + <span class="c-oth">B<sup>late</sup><sub>t</sub></span>) / e<sup><span class="c-oth">k<sub>t</sub></span></sup> − <span class="c-lrn">u<sup>norm</sup></span><span class="c">tightness</span></div>
+    <p>Leases last about <i>term</i> months. A lease that comes due starts if there is free capacity, and otherwise waits
+    as an overdue order. Utilization is not chosen; it is how much is leased.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">Free<sub>t</sub></span> capacity free for new leases; <span class="c-out">Start<sub>t</sub></span> leases starting; <span class="c-out">Occ<sub>t</sub></span> capacity in use; <span class="c-out">u<sub>t</sub></span> utilization; <span class="c-out">Q<sub>t</sub></span> output; <span class="c-out">LT<sub>t</sub></span> lead time; <span class="c-out">h<sub>t</sub></span> tightness</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">term</span> average lease, months, per sector; <span class="c-lrn">ℓ</span> normal pre-leasing time, months, per entity; <span class="c-lrn">u<sup>norm</sup></span> normal occupancy, per entity</span><span class="k c-oth">From other equations</span><span><span class="c-oth">k<sub>t</sub></span> capacity (L22); <span class="c-oth">Occ<sub>t−1</sub></span> last month's capacity in use (L18); <span class="c-oth">Due<sub>t</sub></span> leases coming due (L8); <span class="c-oth">B<sup>late</sup><sub>t</sub></span> leases waiting for capacity (L9)</span></div>
+  </div>
+  <div class="eqcard"><h3>Lost demand in place of overdue orders <span class="tag">L17</span><span class="when">distribution, perishable services</span></h3>
+    <div class="eq"><span class="c-out">B<sup>late</sup><sub>t</sub></span> = 0;&nbsp;&nbsp; <span class="c-out">Lost<sub>t</sub></span> = <span class="c-oth">Due<sub>t</sub></span> − <span class="c-oth">Sh<sub>t</sub></span>;&nbsp;&nbsp; <span class="c-out">O<sub>t+1</sub></span> gains <span class="c-lrn">r</span> · <span class="c-out">Lost<sub>t</sub></span><br>
+      <span class="c-out">lf<sub>t</sub></span> = <span class="c-oth">Sh<sub>t</sub></span> / <span class="c-oth">Q<sub>t</sub></span><span class="c">load factor</span><br>
+      <span class="c-out">h<sub>t</sub></span> = <span class="c-out">lf<sub>t</sub></span> − <span class="c-lrn">lf<sup>norm</sup></span><span class="c">tightness</span></div>
+    <p>A flight that is full does not owe its turned-away passengers a seat later: they are lost, and a share
+    <span class="sym">r</span> book again next month. Empty seats (Q − Sh) cannot be stored.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">B<sup>late</sup><sub>t</sub></span> overdue orders, always zero; <span class="c-out">Lost<sub>t</sub></span> demand turned away; <span class="c-out">O<sub>t+1</sub></span> next month's orders (L6); <span class="c-out">lf<sub>t</sub></span> load factor; <span class="c-out">h<sub>t</sub></span> tightness</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">r</span> share of lost customers who book again, per sector; <span class="c-lrn">lf<sup>norm</sup></span> normal load factor, per entity (1 where unsold goods can be stored)</span><span class="k c-oth">From other equations</span><span><span class="c-oth">Due<sub>t</sub>, Sh<sub>t</sub></span> orders falling due, and shipments (L8); <span class="c-oth">Q<sub>t</sub></span> output (L3)</span></div>
+  </div>
+  <div class="eqcard"><h3>Real demand and demand pressure <span class="tag">L2</span></h3>
+    <div class="eq"><span class="c-out">D<sub>t</sub></span> = <span class="c-bnd">d<sub>t</sub></span> − <span class="c-bnd">pr<sub>t</sub></span><span class="c">when demand is in dollars; otherwise D<sub>t</sub> = d<sub>t</sub></span><br>
+      <span class="c-out">x<sub>t</sub></span> = <span class="c-out">D<sub>t</sub></span> − log <span class="c-oth">K<sub>t−1</sub></span></div>
+    <p><span class="sym">D</span> is real sector demand: a demand series in dollars rises with prices as well as volume, so
+    it is divided by the price driver. <span class="sym">x</span> is demand pressure, demand against the sector's own
+    capacity <span class="sym">K</span> (the sum over its entities, from last month).</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">D<sub>t</sub></span> real sector demand; <span class="c-out">x<sub>t</sub></span> demand pressure</span><span class="k c-bnd">From the sector input delivery</span><span><span class="c-bnd">d<sub>t</sub></span> the demand driver; <span class="c-bnd">pr<sub>t</sub></span> the price driver</span><span class="k c-oth">From other equations</span><span><span class="c-oth">K<sub>t−1</sub></span> last month's sector capacity, the sum of its entities' capacity (L15)</span></div>
+  </div>
+  <div class="eqcard"><h3>Capacity drifts, with rare jumps <span class="tag">L1</span><span class="when">most templates</span></h3>
+    <div class="eq"><span class="c-out">k<sub>t</sub></span> = <span class="c-oth">k<sub>t−1</sub></span> + <span class="c-lrn">δ</span> + <span class="c-shk">J<sub>t</sub></span></div>
+    <p>δ is a slow drift per month; <span class="sym">J</span> is a jump that is nearly zero in most months and occasionally
+    large (an expansion, a closure). Announced capacity changes are observations of <span class="sym">k</span>, not forced
+    jumps, because projects slip.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">k<sub>t</sub></span> capacity (log)</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">δ</span> drift per month, per entity</span><span class="k c-oth">From other equations</span><span><span class="c-oth">k<sub>t−1</sub></span> last month's capacity (L1)</span><span class="k c-shk">Random shock</span><span><span class="c-shk">J<sub>t</sub></span> a jump: near zero most months, now and then large; how heavy its tail is and its typical size are learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>Utilization returns to normal, pushed by demand and tightness <span class="tag">L3</span><span class="when">all but contracted capacity</span></h3>
+    <div class="eq"><span class="c-out">z<sub>t</sub></span> = <span class="c-lrn">α</span> + <span class="c-lrn">φ<sub>z</sub></span> (<span class="c-oth">z<sub>t−1</sub></span> − <span class="c-lrn">α</span>) + <span class="c-lrn">β</span> (<span class="c-oth">x<sub>t</sub></span> − <span class="c-fix">x̄</span>) + <span class="c-lrn">β<sup>B</sup></span> <span class="c-oth">h<sub>t−1</sub></span> + <span class="c-shk">η<sub>t</sub></span><br>
+      <span class="c-out">Q<sub>t</sub></span> = <span class="c-out">u<sub>t</sub></span> · e<sup><span class="c-oth">k<sub>t</sub></span></sup></div>
+    <p>α is normal utilization; φ<sub>z</sub> how slowly utilization returns to it. The entity runs harder when sector demand
+    pressure is above its level at the start of the window (x̄), and when it is tight (booked further ahead than normal). η stands
+    for outages, maintenance and strikes. The logit scale keeps output below capacity.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">z<sub>t</sub></span> utilization, logit scale; <span class="c-out">u<sub>t</sub></span> utilization, 1 / (1 + e<sup>−z<sub>t</sub></sup>); <span class="c-out">Q<sub>t</sub></span> output</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">α</span> normal utilization, per entity; <span class="c-lrn">β</span> response to demand pressure, per entity; <span class="c-lrn">φ<sub>z</sub></span> persistence, per sector; <span class="c-lrn">β<sup>B</sup></span> response to tightness, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">z<sub>t−1</sub></span> last month's utilization (L3); <span class="c-oth">x<sub>t</sub></span> demand pressure (L2); <span class="c-oth">h<sub>t−1</sub></span> last month's tightness (L13); <span class="c-oth">k<sub>t</sub></span> capacity (L1)</span><span class="k c-fix">Fixed, not learned</span><span><span class="c-fix">x̄</span> the sector's demand pressure at the start of the fit window: average demand over its first two years against the starting capacity</span><span class="k c-shk">Random shock</span><span><span class="c-shk">η<sub>t</sub></span> outages, maintenance, strikes; its typical size is learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>Unit cost follows input cost <span class="tag">L4</span></h3>
+    <div class="eq"><span class="c-out">c<sub>t</sub></span> = <span class="c-oth">c<sub>t−1</sub></span> + <span class="c-lrn">w</span> Δ<span class="c-bnd">π<sub>t</sub></span> + <span class="c-shk">ν<sub>t</sub></span></div>
+    <p>A change in the sector's input-cost driver passes through at rate <span class="sym">w</span>, roughly the input's
+    share of cost. ν covers energy, labor and the entity's other cost changes.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">c<sub>t</sub></span> unit cost (log)</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">w</span> pass-through of input cost, per entity</span><span class="k c-bnd">From the sector input delivery</span><span><span class="c-bnd">Δπ<sub>t</sub></span> this month's change in the input-cost driver</span><span class="k c-oth">From other equations</span><span><span class="c-oth">c<sub>t−1</sub></span> last month's unit cost (L4)</span><span class="k c-shk">Random shock</span><span><span class="c-shk">ν<sub>t</sub></span> the Greek letter nu: energy, labor and other cost changes; its typical size is learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>Markup returns to normal, higher when tight <span class="tag">L5</span></h3>
+    <div class="eq"><span class="c-out">m<sub>t</sub></span> = <span class="c-lrn">μ</span> + <span class="c-lrn">φ<sub>m</sub></span> (<span class="c-oth">m<sub>t−1</sub></span> − <span class="c-lrn">μ</span>) + <span class="c-lrn">γ</span> <span class="c-oth">h<sub>t−1</sub></span> + <span class="c-shk">ζ<sub>t</sub></span><br>
+      <span class="c-out">p<sub>t</sub></span> = <span class="c-oth">c<sub>t</sub></span> + <span class="c-out">m<sub>t</sub></span></div>
+    <p>μ is the normal markup; γ a scarcity premium: an entity booked further ahead than usual (planes fuller, sites more
+    fully leased) raises its margin. That gives price a pattern of its own, which helps separate price from volume in
+    revenue reports.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">m<sub>t</sub></span> markup (log); <span class="c-out">p<sub>t</sub></span> price (log)</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">μ</span> normal markup, per entity; <span class="c-lrn">φ<sub>m</sub></span> persistence, per sector; <span class="c-lrn">γ</span> scarcity premium, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">m<sub>t−1</sub></span> last month's markup (L5); <span class="c-oth">h<sub>t−1</sub></span> last month's tightness (L13); <span class="c-oth">c<sub>t</sub></span> unit cost (L4)</span><span class="k c-shk">Random shock</span><span><span class="c-shk">ζ<sub>t</sub></span> markup surprise; its typical size is learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>New orders <span class="tag">L6</span></h3>
+    <div class="eq">log <span class="c-out">O<sup>gen</sup><sub>t</sub></span> = <span class="c-lrn">õ</span> + log <span class="c-lrn">O<sup>bal</sup></span> + <span class="c-lrn">β<sup>O</sup></span> (<span class="c-oth">D<sub>t</sub></span> − <span class="c-fix">D̄</span>) + (<span class="c-oth">k<sub>t−1</sub></span> − <span class="c-lrn">k<sub>0</sub></span>) − (log <span class="c-oth">K<sub>t−1</sub></span> − log <span class="c-fix">K<sub>0</sub></span>) + log <span class="c-shk">ε<sup>O</sup><sub>t</sub></span><span class="c">genuine orders</span><br>
+      <span class="c-out">O<sub>t</sub></span> = <span class="c-out">O<sup>gen</sup><sub>t</sub></span> · (1 + <span class="c-lrn">ω</span> · max(0, <span class="c-oth">LT<sub>t−1</sub></span> / <span class="c-lrn">LT<sup>norm</sup></span> − 1))<span class="c">orders placed</span></div>
+    <p>Genuine orders start from the balanced level O<sup>bal</sup> (the entity's normal output at its starting capacity),
+    move with real sector demand against its window average D̄ at elasticity β<sup>O</sup>, and follow the entity's share
+    of sector capacity: an entity that grows faster than its sector wins a larger share of orders, and one that closes a
+    plant loses them. õ is the entity's offset from balance. When the lead time quoted last month is longer than normal,
+    customers over-order to secure supply (<b>order inflation</b>, strength ω); the extra is phantom orders.</p>
+    <p>The share term is a change from the
+    original design, which let orders ignore the entity's own capacity: an entity that lost capacity for good then kept
+    receiving the same orders, and its order book grew without bound.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">O<sup>gen</sup><sub>t</sub></span> genuine orders; <span class="c-out">O<sub>t</sub></span> orders placed, genuine plus phantom</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">õ</span> offset from balance, per entity; <span class="c-lrn">β<sup>O</sup></span> response to real demand, per entity; <span class="c-lrn">k<sub>0</sub></span> starting capacity, per entity; <span class="c-lrn">ω</span> order inflation, per sector; <span class="c-lrn">O<sup>bal</sup></span> normal orders: normal output at the starting capacity, worked out from the entity's learned parameters; <span class="c-lrn">LT<sup>norm</sup></span> normal lead time, worked out from the entity's learned parameters</span><span class="k c-oth">From other equations</span><span><span class="c-oth">D<sub>t</sub></span> real demand, from the delivery's drivers (L2); <span class="c-oth">k<sub>t−1</sub></span> last month's capacity (L1); <span class="c-oth">K<sub>t−1</sub></span> last month's sector capacity (L15); <span class="c-oth">LT<sub>t−1</sub></span> last month's lead time (L13)</span><span class="k c-fix">Fixed, not learned</span><span><span class="c-fix">D̄</span> average real demand over the fit window's first two years; <span class="c-fix">K<sub>0</sub></span> sector capacity at the window start</span><span class="k c-shk">Random shock</span><span><span class="c-shk">ε<sup>O</sup><sub>t</sub></span> order surprise, mean 1; its typical size is learned per sector</span></div>
+  </div>
+  <div class="eqcard"><h3>Cancellations <span class="tag">L7</span><span class="when">where order inflation is on</span></h3>
+    <div class="eq"><span class="c-out">X<sub>t</sub></span> = min( <span class="c-oth">B<sup>sched</sup><sub>t−1</sub></span> (1 − 1/<span class="c-lrn">ℓ</span>),&nbsp; <span class="c-oth">P<sub>t−1</sub></span> · min(1, <span class="c-lrn">χ</span> · max(0, log(<span class="c-oth">LT<sub>t−2</sub></span> / <span class="c-oth">LT<sub>t−1</sub></span>))) )</div>
+    <p>When lead times fall, customers cancel phantom orders; with χ = 3, a 10% fall cancels about 30% of them.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">X<sub>t</sub></span> cancellations</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">ℓ</span> normal order-book cover, months, per entity; <span class="c-lrn">χ</span> cancellation speed, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">B<sup>sched</sup><sub>t−1</sub></span> last month's scheduled book (L9); <span class="c-oth">P<sub>t−1</sub></span> last month's phantom orders (L10); <span class="c-oth">LT<sub>t−1</sub>, LT<sub>t−2</sub></span> lead times one and two months ago (L13)</span></div>
+  </div>
+  <div class="eqcard"><h3>Orders falling due, and shipments <span class="tag">L8</span></h3>
+    <div class="eq"><span class="c-out">Due<sub>t</sub></span> = <span class="c-oth">B<sup>late</sup><sub>t−1</sub></span> + <span class="c-oth">B<sup>sched</sup><sub>t−1</sub></span> / <span class="c-lrn">ℓ</span><br>
+      <span class="c-out">Sh<sub>t</sub></span> = min(<span class="c-out">Due<sub>t</sub></span>, <span class="c-oth">Q<sub>t</sub></span> + <span class="c-oth">G<sub>t−1</sub></span>)</div>
+    <p>Scheduled orders fall due at rate 1/ℓ a month, so an order waits ℓ months on average; ℓ is the entity's normal
+    order-book cover. The entity ships what is due, up to what it has made plus its stock.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">Due<sub>t</sub></span> orders falling due; <span class="c-out">Sh<sub>t</sub></span> shipments</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">ℓ</span> normal order-book cover, months, per entity</span><span class="k c-oth">From other equations</span><span><span class="c-oth">B<sup>late</sup><sub>t−1</sub>, B<sup>sched</sup><sub>t−1</sub></span> last month's overdue and scheduled orders (L9); <span class="c-oth">Q<sub>t</sub></span> output (L3); <span class="c-oth">G<sub>t−1</sub></span> last month's finished stock (L11)</span></div>
+  </div>
+  <div class="eqcard"><h3>Order book <span class="tag">L9</span></h3>
+    <div class="eq"><span class="c-out">B<sup>sched</sup><sub>t</sub></span> = <span class="c-oth">B<sup>sched</sup><sub>t−1</sub></span> (1 − 1/<span class="c-lrn">ℓ</span>) + <span class="c-oth">O<sub>t</sub></span> − <span class="c-oth">X<sub>t</sub></span><br>
+      <span class="c-out">B<sup>late</sup><sub>t</sub></span> = <span class="c-oth">Due<sub>t</sub></span> − <span class="c-oth">Sh<sub>t</sub></span></div>
+    <p>New orders join the scheduled book; what falls due and cannot be shipped becomes overdue.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">B<sup>sched</sup><sub>t</sub></span> scheduled orders; <span class="c-out">B<sup>late</sup><sub>t</sub></span> overdue orders</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">ℓ</span> normal order-book cover, months, per entity</span><span class="k c-oth">From other equations</span><span><span class="c-oth">B<sup>sched</sup><sub>t−1</sub></span> last month's scheduled orders (L9); <span class="c-oth">O<sub>t</sub></span> orders placed (L6); <span class="c-oth">X<sub>t</sub></span> cancellations (L7); <span class="c-oth">Due<sub>t</sub>, Sh<sub>t</sub></span> orders falling due, and shipments (L8)</span></div>
+  </div>
+  <div class="eqcard"><h3>Phantom orders <span class="tag">L10</span><span class="when">where order inflation is on</span></h3>
+    <div class="eq"><span class="c-out">P<sub>t</sub></span> = clip( <span class="c-oth">P<sub>t−1</sub></span> + (<span class="c-oth">O<sub>t</sub></span> − <span class="c-oth">O<sup>gen</sup><sub>t</sub></span>) − <span class="c-oth">X<sub>t</sub></span> − (<span class="c-oth">P<sub>t−1</sub></span> / <span class="c-oth">B<sub>t−1</sub></span>) · <span class="c-oth">Sh<sub>t</sub></span>,&nbsp; 0,&nbsp; <span class="c-oth">B<sub>t</sub></span> )</div>
+    <p>Phantom orders are canceled, or shipped in proportion to their share of the book.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">P<sub>t</sub></span> phantom orders</span><span class="k c-oth">From other equations</span><span><span class="c-oth">P<sub>t−1</sub></span> last month's phantom orders (L10); <span class="c-oth">O<sub>t</sub>, O<sup>gen</sup><sub>t</sub></span> orders placed and genuine orders (L6); <span class="c-oth">X<sub>t</sub></span> cancellations (L7); <span class="c-oth">Sh<sub>t</sub></span> shipments (L8); <span class="c-oth">B<sub>t−1</sub>, B<sub>t</sub></span> the order book last month and this month, scheduled plus overdue (L9)</span></div>
+  </div>
+  <div class="eqcard"><h3>Finished stock <span class="tag">L11</span><span class="when">where output can be stored</span></h3>
+    <div class="eq"><span class="c-out">G<sub>t</sub></span> = <span class="c-oth">G<sub>t−1</sub></span> + <span class="c-oth">Q<sub>t</sub></span> − <span class="c-oth">Sh<sub>t</sub></span></div>
+    <p>Stock rises by what is made and falls by what is shipped. It lets an entity ship more than it makes in a month,
+    and absorbs output nobody has ordered yet.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">G<sub>t</sub></span> finished stock</span><span class="k c-oth">From other equations</span><span><span class="c-oth">G<sub>t−1</sub></span> last month's stock (L11); <span class="c-oth">Q<sub>t</sub></span> output (L3); <span class="c-oth">Sh<sub>t</sub></span> shipments (L8)</span></div>
+  </div>
+  <div class="eqcard"><h3>Input inventory <span class="tag">L12</span><span class="when">where the entity stocks its input</span></h3>
+    <div class="eq"><span class="c-out">R<sub>t</sub></span> = max( <span class="c-lrn">a</span> <span class="c-oth">Q<sub>t</sub></span> − <span class="c-oth">S<sub>t−1</sub></span>,&nbsp; <span class="c-lrn">a</span> <span class="c-oth">Q<sub>t−1</sub></span> + (<span class="c-lrn">n</span> <span class="c-lrn">a</span> <span class="c-oth">Q<sub>t−1</sub></span> − <span class="c-oth">S<sub>t−1</sub></span>) / <span class="c-lrn">τ</span>,&nbsp; 0 )<br>
+      <span class="c-out">S<sub>t</sub></span> = <span class="c-oth">S<sub>t−1</sub></span> + <span class="c-out">R<sub>t</sub></span> − <span class="c-lrn">a</span> <span class="c-oth">Q<sub>t</sub></span></div>
+    <p><span class="sym">a</span> is input per unit of output (1.1 tonnes of scrap per tonne of steel); the entity aims for
+    <span class="sym">n</span> months of input in stock and closes a gap over τ months. Purchases <span class="sym">R</span>
+    always cover the month's use: inputs can always be bought.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">R<sub>t</sub></span> purchases of input; <span class="c-out">S<sub>t</sub></span> input inventory</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">a</span> input per unit of output, per sector; <span class="c-lrn">n</span> target stock, months of use, per sector; <span class="c-lrn">τ</span> months to close a gap to target, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">Q<sub>t</sub>, Q<sub>t−1</sub></span> output this month and last (L3); <span class="c-oth">S<sub>t−1</sub></span> last month's input inventory (L12)</span></div>
+  </div>
+  <div class="eqcard"><h3>Lead time, order-book position and tightness <span class="tag">L13</span></h3>
+    <div class="eq"><span class="c-out">LT<sub>t</sub></span> = <span class="c-fix">transit</span> + <span class="c-lrn">proc</span> + max(0, <span class="c-oth">B<sub>t</sub></span> − <span class="c-oth">G<sub>t</sub></span>) / <span class="c-oth">Q<sub>t</sub></span> + <span class="c-out">C<sub>t</sub></span><br>
+      <span class="c-out">C<sub>t</sub></span> = (<span class="c-oth">u<sub>t</sub></span> / (1 − <span class="c-oth">u<sub>t</sub></span>)) · (<span class="c-lrn">ca² + cs²</span>) / 2 · <span class="c-lrn">proc</span><span class="c">congestion</span><br>
+      <span class="c-out">h<sub>t</sub></span> = <span class="c-oth">ob<sub>t</sub></span> − (<span class="c-lrn">ℓ</span> − <span class="c-lrn">g</span>)<span class="c">tightness</span></div>
+    <p>The quoted lead time is shipping time, processing time, the time to work through the order book ahead of a new
+    order (net of stock), and extra waiting that grows sharply as utilization nears 1. <b>Tightness</b>
+    <span class="sym">h</span> is how far the entity is booked beyond normal; it is zero when the order book is ℓ months of
+    output and stock is at its target of <span class="sym">g</span> months. Other templates measure tightness their own
+    way: the load factor above its normal level for airlines and hotels, and capacity in use plus waiting
+    customers above normal occupancy for data centers. Tightness feeds back into L3, L5, L6 and L19.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">LT<sub>t</sub></span> quoted lead time; <span class="c-out">C<sub>t</sub></span> congestion wait; <span class="c-out">h<sub>t</sub></span> tightness</span><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">proc</span> processing time, months, per sector; <span class="c-lrn">ca² + cs²</span> variability of arrivals and processing, per sector; <span class="c-lrn">ℓ</span> normal order-book cover, per entity; <span class="c-lrn">g</span> target finished stock, months of output, per sector</span><span class="k c-oth">From other equations</span><span><span class="c-oth">B<sub>t</sub></span> the order book (L9); <span class="c-oth">G<sub>t</sub></span> finished stock (L11); <span class="c-oth">Q<sub>t</sub>, u<sub>t</sub></span> output and utilization (L3); <span class="c-oth">ob<sub>t</sub></span> order-book position, (B − G) / Q, from the order book (L9), finished stock (L11) and output (L3)</span><span class="k c-fix">Fixed, not learned</span><span><span class="c-fix">transit</span> shipping time, known from geography</span></div>
+  </div>
+  </div>
+
+  <h2 id="shocks">Shocks</h2>
+  <p>Every shock is independent across entities, months and equations. Their sizes are sector parameters.</p>
+  <div class="tablewrap"><table>
+    <tr><th>shock</th><th>equation</th><th>distribution</th></tr>
+    <tr><td>capacity jump J</td><td>L1</td><td>Student-t with ν<sub>J</sub> degrees of freedom and scale s<sub>J</sub>: mostly tiny, occasionally large</td></tr>
+    <tr><td>utilization η</td><td>L3</td><td>normal, sd σ<sub>η</sub></td></tr>
+    <tr><td>unit cost ν</td><td>L4</td><td>normal, sd σ<sub>ν</sub></td></tr>
+    <tr><td>markup ζ</td><td>L5</td><td>normal, sd σ<sub>ζ</sub></td></tr>
+    <tr><td>orders ε<sup>O</sup></td><td>L6</td><td>lognormal with mean 1, log sd σ<sub>O</sub></td></tr>
+    <tr><td>announcements ε<sup>A</sup></td><td>L19</td><td>lognormal with mean 1, log sd σ<sub>A</sub></td></tr>
+  </table></div>
+  <p>A representative entity stands for many establishments, so it moves more smoothly than one: its shocks are divided
+  by the square root of the number it stands for, and it has no capacity jumps.</p>
+
+  <h2 id="templates">Templates</h2>
+  <p>A steel mill, an airline and a data center run the same equations with different parts switched on. A
+  <b>template</b> is a named set of switches; each sector has one. A part switched off fixes its states at zero. Open a
+  template to see its month as a diagram, drawn like the one above; hover over (or tap) a box for its equation.</p>
+  <div id="tpl"></div>
+
+  <h2 id="params">Parameters</h2>
+  <p>Parameters come in three kinds. <b>Entity parameters</b> differ from entity to entity; the fit estimates each one
+  with an uncertainty, and every copy of the world draws its own value from it. <b>Sector parameters</b> are shared by
+  every entity in a sector. <b>Starting states</b> (capacity, unit cost and markup at the start of the window) are
+  fitted like entity parameters. Some entities also have parameters for their own observations, such as the bias of
+  their quoted lead times.</p>
+  <div class="eqcard"><h3>Entities borrow strength from similar entities <span class="tag">L14</span></h3>
+    <div class="eq"><span class="c-lrn">θ<sub>i</sub></span> ~ N(<span class="c-lrn">μ<sub>g(i)</sub></span>, <span class="c-lrn">Σ<sub>s</sub></span>)</div>
+    <p>Entity <span class="sym">i</span>'s parameters θ<sub>i</sub> are drawn around the average of its group
+    <span class="sym">g</span> (sector × size class × region), with a spread Σ<sub>s</sub> shared by the sector's groups.
+    Group averages are in turn pulled toward the sector's average, more strongly for a group with few entities. An entity
+    with few observations stays near its group's average, which is how the model fills in poorly observed firms. A
+    representative entity uses its group's average throughout, except for its size.</p>
+    <div class="src"><span class="k c-lrn">Learned by the fit</span><span><span class="c-lrn">θ<sub>i</sub></span> entity i's parameters; <span class="c-lrn">μ<sub>g(i)</sub></span> the average of its group g (L25); <span class="c-lrn">Σ<sub>s</sub></span> the spread of entities around their group averages, per sector (L25)</span></div>
+  </div>
+  <div class="tablewrap"><table id="plist"></table></div>
+
+  <h2 id="obs">Observations</h2>
+  <p>An observation names one subject: an entity, or a grouping such as a company, a site or a whole sector. Its
+  predicted value is worked out from the states of the subject's entities, each at its weight (a company's
+  consolidation share, for instance), and summed over the months the observation covers. The observation is the
+  prediction plus noise, of one of these kinds:</p>
+  <ul>
+    <li><b>Lognormal</b>: log(observed) = log(predicted) + e, e normal with sd σ. Most amounts: revenue, output, the order book.</li>
+    <li><b>Normal</b>, sometimes after taking the log or logit of both sides: prices, shares such as load factor or vacancy, emissions.</li>
+    <li><b>Yes or no</b>: a satellite image shows activity at a site with a probability that rises with utilization.</li>
+  </ul>
+  <p>σ depends on the kind of observation and its source.</p>
+  <div class="tablewrap"><table>
+    <tr><th>observation</th><th>predicted value</th><th>noise</th></tr>
+    <tr><td>revenue over a period</td><td>Σ e<sup>p</sup> · Sh over the period's months and the subject's entities (for leases, Σ e<sup>p</sup> · Occ)</td><td>lognormal</td></tr>
+    <tr><td>production, or capacity offered</td><td>Σ Q</td><td>lognormal</td></tr>
+    <tr><td>stated capacity</td><td>e<sup>k</sup></td><td>lognormal, small</td></tr>
+    <tr><td>traffic sold (passenger-miles, room-nights)</td><td>Σ Sh</td><td>lognormal</td></tr>
+    <tr><td>backlog</td><td>B · e<sup>p</sup>, the order book in dollars</td><td>lognormal</td></tr>
+    <tr><td>quoted lead time</td><td>LT, with the source's own bias</td><td>lognormal</td></tr>
+    <tr><td>observed or list price</td><td>p plus the listing gap</td><td>normal on the log</td></tr>
+    <tr><td>load factor; occupancy or vacancy</td><td>Sh / Q; u or 1 − u</td><td>normal on the logit</td></tr>
+    <tr><td>inventories (input, finished, a sector's at cost)</td><td>S; G; Σ e<sup>c</sup> G</td><td>lognormal</td></tr>
+    <tr><td>reported emissions</td><td>a straight line in log output, per facility</td><td>normal</td></tr>
+    <tr><td>satellite activity</td><td>a curve in utilization, per sensor</td><td>yes/no, or normal</td></tr>
+    <tr><td>capacity announced; under construction</td><td>Ann; U</td><td>lognormal</td></tr>
+    <tr><td>employment of a size class and region (Census)</td><td>labor per unit × output of its representative entity</td><td>lognormal</td></tr>
+  </table></div>
+  <p><a href="world_observations.html?v=kinds">Inputs, Observations</a> lists every kind in this world.</p>
+
+  <h2 id="totals">Sector totals</h2>
+  <div class="eqcard"><h3>Tracked plus representative entities <span class="tag">L15</span></h3>
+    <div class="eq"><span class="c-out">X<sup>total</sup><sub>t</sub></span> = Σ<sub>tracked</sub> <span class="c-oth">X<sub>t</sub></span> + Σ<sub>representative</sub> <span class="c-oth">X<sub>t</sub></span></div>
+    <p>A sector total (capacity, output, the order book, shipments and the rest) is the sum over its entities.
+    <b>Tracked entities</b> are specific mills, fleets and campuses with their own observations. Each
+    <b>representative entity</b> stands for all the other establishments of one size class and region, sized from Census
+    establishment counts, so the two kinds together cover the whole sector.</p>
+    <div class="src"><span class="k c-out">Computed here</span><span><span class="c-out">X<sup>total</sup><sub>t</sub></span> a sector total</span><span class="k c-oth">From other equations</span><span><span class="c-oth">X<sub>t</sub></span> the same quantity for each of the sector's entities (L1–L13, L17–L22)</span></div>
+  </div>
+  <div class="eqcard"><h3>Checked against official sector series <span class="tag">L16</span></h3>
+    <p>The sector input delivery also carries sector statistics, such as industrial production. Where one measures a sector
+    total, the filter treats it as one more observation of that total, with noise equal to the statistic's own
+    uncertainty plus 1%. It corrects states, not parameters, and it mostly moves the representative entities, which have
+    the least other data.</p>
+    <div class="src"><span class="k c-bnd">From the sector input delivery</span><span>the official sector statistics</span><span class="k c-oth">From other equations</span><span>the sector totals (L15)</span></div>
+  </div>
+
+  <h2 id="filter">How the forecast is made</h2>
+  <ol>
+    <li><b>Fit the parameters</b> (once per quarter, on an 8-year window). For each sector, alternate: fit each entity's
+    parameters, holding the sector's numbers fixed (L24); update the group averages and spread (L25); update the sector
+    parameters, holding the entities fixed (L26). Score each round by the marginal likelihood and keep the best. An
+    entity's fit maximizes the likelihood of its observations (L23), worked out by running the filter below over the
+    window, plus the pull toward its group (L14).</li>
+    <li><b>Run the filter</b> (every run). Start 100 copies of the world, each with its own draw of the parameters. Each
+    month, step every copy forward through the equations above with its own shocks; predict the month's observations from
+    each copy; then move every copy toward what was actually observed, by how strongly, across copies, each state moved
+    with the predicted observations (an <b>ensemble Kalman filter</b>). Last, apply the sector statistics (L16).</li>
+    <li><b>Run past the data.</b> After the last observed month there is nothing to correct with, so the copies run on
+    the equations and the drivers' draws alone: the nowcast, then the forecast. The spread of the copies gives the 90%
+    band; the published sector bands are then widened by factors from backtests.</li>
+  </ol>
+</main>
+<div class="eqtip" id="eqtip" hidden></div>
+<script src="assets/site.js?v=3183418-1795959346"></script>
+<script>
+// One month's chain of equations, drawn for a template's modules (src/firm_model/templates.py):
+// pipeline (capacity built through L19–L22), occ (output is capacity in use, L18), stock (finished stock),
+// lost (unserved demand is lost, L17), inv (input inventory), infl (order inflation).
+const TEMPLATES = {
+  make_to_order: { pipeline: 0, occ: 0, stock: 1, lost: 0, inv: 1, infl: 1 },
+  make_to_stock: { pipeline: 0, occ: 0, stock: 1, lost: 0, inv: 1, infl: 1 },
+  distribution: { pipeline: 0, occ: 0, stock: 1, lost: 1, inv: 0, infl: 0 },
+  perishable_service: { pipeline: 0, occ: 0, stock: 0, lost: 1, inv: 0, infl: 0 },
+  contracted_capacity: { pipeline: 1, occ: 1, stock: 0, lost: 0, inv: 0, infl: 1 },
+  pipeline_producer: { pipeline: 1, occ: 0, stock: 1, lost: 0, inv: 1, infl: 1 },
+};
+function chainSVG(m, label) {
+  const X = [10, 190, 370, 550, 730], Y = [40, 140, 240, 340];
+  const node = (c, r, main, sub, eq, cls = "box") => {
+    const x = X[c], y = Y[r];
+    return `<g class="node" data-eq="${eq}" tabindex="0" role="button" aria-label="${main}: show equation ${eq.replace(",", ", ")}">` +
+      `<rect class="${cls}" x="${x}" y="${y}" width="140" height="44" rx="6"/><text x="${x + 70}" y="${y + 20}" text-anchor="middle">${main}</text>` +
+      `<text class="lbl" x="${x + 70}" y="${y + 35}" text-anchor="middle">${sub}</text></g>`;
+  };
+  const lab = (t, x, y, anchor = "middle") => t ? `<text class="lbl" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>` : "";
+  const ln = (x1, y1, x2, y2, t, lx, ly, anchor, dash) =>
+    `<line${dash ? ' class="lagd"' : ""} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ar)"/>` + lab(t, lx, ly, anchor);
+  const path = (d, t, lx, ly, anchor, dash) => `<path${dash ? ' class="lagd"' : ""} d="${d}" marker-end="url(#ar)"/>` + lab(t, lx, ly, anchor);
+  const N = [], E = [];
+  N.push(node(0, 0, "Demand, price", "drivers · L2", "L2", "drv"), node(1, 0, "New orders", "L6", "L6"), node(2, 0, "Order book", "L9", "L9"),
+    m.occ ? node(2, 1, "Leases starting", "L8, L18", "L8,L18") : node(2, 1, "Shipments", "L8", "L8"),
+    m.pipeline ? node(1, 2, "Capacity pipeline", "L19–L22", "L19") : node(1, 2, "Capacity", "L1", "L1"),
+    m.occ ? node(2, 2, "Capacity in use", "L18", "L18") : node(2, 2, "Utilization → output", "L3", "L3"),
+    m.occ ? node(4, 2, "Tightness, lead time", "L18", "L18") : m.lost ? node(4, 2, "Tightness", "load factor · L17", "L17") : node(4, 2, "Tightness, lead time", "L13", "L13"),
+    node(0, 3, "Input cost", "driver · L4", "L4", "drv"), node(1, 3, "Unit cost", "L4", "L4"), node(2, 3, "Markup → price", "L5", "L5"));
+  if (m.infl) N.push(node(1, 1, "Phantom orders", "cancellations · L7, L10", "L7,L10"));
+  if (m.lost) N.push(node(4, 0, "Lost demand", "L17", "L17"));
+  if (m.inv) N.push(node(3, 3, "Input inventory", "L12", "L12"));
+  if (m.stock) N.push(node(3, 2, "Finished stock", "L11", "L11"));
+  // this month's flow. Solid arrows (this month) run left to right or straight up or down; dashed ones (last month)
+  // run right to left or straight up or down, so no arrow seems to run against time
+  E.push(ln(150, 62, 188, 62), ln(330, 62, 368, 62, "placed", 349, 54), ln(420, 84, 420, 138, "due", 414, 116, "end", 1),
+    ln(330, 262, 368, 262, "limits", 349, 254), ln(150, 362, 188, 362), ln(330, 362, 368, 362));
+  if (!m.lost) E.push(ln(480, 140, 480, 86, "left overdue", 486, 116, "start"));
+  if (m.infl) E.push(ln(260, 84, 260, 138, "extra orders", 266, 116, "start"), path("M 330 150 C 362 150, 388 122, 388 86", "canceled", 352, 100, "end"));
+  if (!m.occ) E.push(path("M 80 84 V 210 H 410 V 238", "demand pressure", 160, 204));
+  if (m.inv) E.push(path("M 500 284 V 296 H 530 V 362 H 548", "inputs used", 538, 309, "start"));
+  if (m.stock) E.push(ln(510, 262, 548, 262, "made", 529, 254), path("M 600 240 V 172 H 512", "shipped from", 606, 210, "start", 1));
+  else if (m.occ) E.push(ln(440, 184, 440, 238, "leases start", 446, 216, "start"));
+  else E.push(ln(440, 240, 440, 186, "sold from output", 446, 216, "start"));
+  // what tightness is measured from
+  if (m.lost) E.push(path("M 510 150 H 790 V 86", "turned away", 700, 144), path("M 510 160 H 760 V 238", "sold ÷ output", 700, 176));
+  else if (m.occ) E.push(path("M 470 40 V 26 H 770 V 238", "leases waiting", 764, 150, "end"), path("M 480 284 V 300 H 760 V 286", "in use ÷ capacity", 620, 296));
+  else {
+    E.push(path("M 470 40 V 26 H 770 V 238", "book ÷ output", 764, 150, "end"));
+    if (m.stock) E.push(ln(690, 262, 728, 262));
+  }
+  // last month's tightness, lead time and lost customers, back to the start of the chain
+  if (m.infl) E.push(path("M 830 240 V 12 H 230 V 38", "feedback: long lead times bring over-ordering", 530, 6, "middle", 1));
+  if (m.lost) E.push(path("M 800 40 V 12 H 270 V 38", "feedback: a share of lost customers books again", 530, 6, "middle", 1));
+  if (!m.occ) E.push(path("M 760 284 V 318 H 470 V 286", "feedback: runs harder", 700, 313, "middle", 1));
+  if (m.pipeline) E.push(path("M 800 284 V 334 H 280 V 286", "feedback: tight → more capacity announced", 405, 329, "middle", 1));
+  E.push(path("M 840 284 V 410 H 460 V 388", "feedback: raises margin", 650, 403, "middle", 1));
+  return `<svg class="fl" viewBox="0 -14 880 434" role="img" aria-label="${label}">
+    <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill: var(--muted); stroke: none"/></marker></defs>
+    ${E.join("\n    ")}\n    ${N.join("\n    ")}</svg>`;
+}
+document.getElementById("mainchain").innerHTML = chainSVG(TEMPLATES.make_to_order,
+  "Demand drives orders into the order book; the order book and capacity set output and shipments; tightness feeds back into utilization, price and order inflation");
+(async () => {
+  try {
+    const [meta, f] = await Promise.all([M2.load("meta.json"), M2.load("forecast.json")]);
+    M2.header(meta, "forecast_model.html");
+    // one expandable diagram per template
+    const ABOUT = {
+      make_to_order: ["steel, machinery, housing", "The chain drawn above. Goods are made against orders, and the normal order book runs months ahead."],
+      make_to_stock: ["chemicals, food, autos", "The same chain as make to order; only the parameters differ. The normal order book is short (about a month), and most orders ship from finished stock."],
+      distribution: ["retail, wholesale", "Output is goods received for sale, and there is no input inventory or over-ordering. A sale that finds nothing on hand is lost (L17), and a share of those customers come back next month. Tightness is the share of goods received that sells."],
+      perishable_service: ["airlines, hotels, hospitals", "Output cannot be stored: an empty seat or room-night is gone. Customers turned away are lost (L17), and a share book again next month. Tightness is how full the entity is (its load factor) against normal."],
+      contracted_capacity: ["data centers", "Capacity is built through a pipeline (L19–L22), and output is capacity in use under lease (L18). A lease that comes due waits if no capacity is free, so tightness counts waiting customers as well as capacity in use; a tight site announces more capacity."],
+      pipeline_producer: ["oil and gas, semiconductors", "The make-to-order chain, but capacity is built through a pipeline (L19–L22): announcements, then construction, then capacity, so a shortage takes years to close. Tight producers announce more."],
+    };
+    const MOD = (m) => [m.pipeline ? "capacity through a pipeline" : "capacity drifts", m.occ ? "output is capacity in use" : "output is a monthly flow",
+      m.stock ? "finished stock" : "no finished stock", m.lost ? "unserved demand lost" : "unserved demand waits",
+      m.inv ? "input inventory" : "no input inventory", m.infl ? "over-ordering" : "no over-ordering"].join(" · ");
+    const used = (t) => meta.sectors.filter((s) => s.template === t).map((s) => `<a href="sector.html?s=${s.code}">${M2.esc(s.short)}</a>`).join(", ");
+    document.getElementById("tpl").innerHTML = Object.entries(TEMPLATES).map(([t, m]) => `<details class="tpl" id="tpl-${t}">
+      <summary><b>${t.replace(/_/g, " ")}</b> <span class="muted">— ${ABOUT[t][0]}; in this world: ${used(t) || "none"}</span>
+        <span class="mods">${MOD(m)}</span></summary>
+      <p>${ABOUT[t][1]}</p>
+      <figure>${chainSVG(m, `One month for the ${t.replace(/_/g, " ")} template`)}</figure></details>`).join("");
+    // parameter list (src/firm_model/params.py)
+    const P = [
+      ["entity", "δ", "capacity drift per month", "L1", "not pipeline templates"],
+      ["entity", "α", "normal utilization (logit)", "L3", "not contracted capacity"],
+      ["entity", "β", "response of utilization to demand pressure", "L3", "not contracted capacity"],
+      ["entity", "w", "pass-through of input cost to unit cost", "L4", ""],
+      ["entity", "μ", "normal markup (log)", "L5", ""],
+      ["entity", "õ", "genuine orders relative to balance (log)", "L6", ""],
+      ["entity", "β<sup>O</sup>", "elasticity of orders to real demand", "L6", ""],
+      ["entity", "ℓ", "normal order-book cover, months", "L8, L9", ""],
+      ["entity", "lf<sup>norm</sup>", "normal load factor", "L17", "perishable services"],
+      ["entity", "u<sup>norm</sup>", "normal occupancy", "L18", "contracted capacity"],
+      ["entity", "o<sup>A</sup>", "announcements per unit of capacity, relative to replacement", "L19", "pipeline templates"],
+      ["sector", "φ<sub>z</sub>, β<sup>B</sup>, σ<sub>η</sub>", "utilization: persistence, response to tightness, shock size", "L3", "not contracted capacity"],
+      ["sector", "φ<sub>m</sub>, γ, σ<sub>ζ</sub>", "markup: persistence, scarcity premium, shock size", "L5", ""],
+      ["sector", "σ<sub>ν</sub>", "unit-cost shock size", "L4", ""],
+      ["sector", "σ<sub>O</sub>", "order shock size", "L6", ""],
+      ["sector", "ω, χ", "order inflation, cancellation speed", "L6, L7", "where order inflation is on"],
+      ["sector", "a, n, τ", "input per unit, target input stock, months to close the gap", "L12", "where input inventory is on"],
+      ["sector", "proc, ca² + cs²", "processing time, variability of arrivals and processing", "L13", "not contracted capacity"],
+      ["sector", "g", "target finished stock, months of output", "L13", "where finished stock is on"],
+      ["sector", "ν<sub>J</sub>, s<sub>J</sub>", "capacity jumps: tail thickness, scale", "L1", "not pipeline templates"],
+      ["sector", "r", "share of lost customers who book again", "L17", "where unserved demand is lost"],
+      ["sector", "term", "average lease, months", "L18", "contracted capacity"],
+      ["sector", "β<sup>A</sup>, T<sup>A</sup>, T<sup>U</sup>, d<sup>A</sup>, ret, σ<sub>A</sub>", "pipeline: response to tightness, months to start, months to build, abandonment, retirement, shock size", "L19–L22", "pipeline templates"],
+      ["sector", "labor/unit", "employees per unit of monthly output, for representative entities", "L29", ""],
+    ];
+    document.getElementById("plist").innerHTML = `<tr><th>kind</th><th class="sym">symbol</th><th>meaning</th><th>equation</th><th>applies to</th></tr>` +
+      P.map(([k, s, d, e, w]) => `<tr><td>${k}</td><td class="sym">${s}</td><td>${d}</td><td>${e}</td><td class="muted">${w || "all"}</td></tr>`).join("");
+    // diagram: each box shows its equation(s), taken from the equation cards below
+    const cards = {};
+    for (const c of document.querySelectorAll(".eqcard")) {
+      const tag = c.querySelector("h3 .tag")?.textContent.trim(), eq = c.querySelector(".eq");
+      if (!tag || !eq) continue;
+      const title = [...c.querySelector("h3").childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+      const when = c.querySelector("h3 .when")?.textContent || "";
+      const desc = c.querySelector("p")?.innerHTML || "", from = c.querySelector(".src")?.outerHTML || "";
+      for (const t of tag.split(/[,\s]+/)) cards[t] = { card: c, title, tag, when, eq: eq.innerHTML, desc, from };
+      c.id ||= "eq-" + tag.replace(/[^A-Za-z0-9]+/g, "-");
+    }
+    const tip = document.getElementById("eqtip");
+    const show = (g) => {
+      const hits = g.dataset.eq.split(",").map((t) => cards[t] || cards[Object.keys(cards).find((k) => k.startsWith(t + "–"))]).filter(Boolean);
+      if (!hits.length) return;
+      tip.innerHTML = hits.map((h) => `<h4>${M2.esc(h.title)} <span>${M2.esc(h.tag)}</span>${h.when ? `<em>${M2.esc(h.when)}</em>` : ""}</h4><div class="eq">${h.eq}</div>${h.desc ? `<p>${h.desc}</p>` : ""}${h.from}`).join("");
+      tip.hidden = false;
+      const r = g.getBoundingClientRect(), W = document.documentElement.clientWidth;
+      const left = Math.max(8, Math.min(r.left, W - tip.offsetWidth - 8)) + window.scrollX;
+      const below = r.bottom + window.scrollY + 6, above = r.top + window.scrollY - tip.offsetHeight - 6;
+      tip.style.left = left + "px";
+      // below the box, unless it would run off the bottom of the window and fits above
+      const roomBelow = window.innerHeight - r.bottom, roomAbove = r.top;
+      tip.style.top = (tip.offsetHeight + 6 > roomBelow && roomAbove > roomBelow ? above : below) + "px";
+    };
+    const nodes = document.querySelectorAll(".fl .node");
+    nodes.forEach((g) => {
+      g.addEventListener("mouseenter", () => show(g));
+      g.addEventListener("focus", () => show(g));
+      g.addEventListener("mouseleave", () => { tip.hidden = true; });
+      g.addEventListener("blur", () => { tip.hidden = true; });
+      // a tap (touch screens) or Enter toggles the popup
+      const toggle = () => { if (tip.hidden) show(g); else tip.hidden = true; };
+      g.addEventListener("click", toggle);
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch (e) { M2.fail(e); }
+})();
+</script>
+</body>
+</html>

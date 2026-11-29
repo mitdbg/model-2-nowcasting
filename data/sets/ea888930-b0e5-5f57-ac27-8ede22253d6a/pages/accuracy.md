@@ -1,4 +1,4 @@
-<!-- Evaluation › Against ground truth, for forecast ea888930-b0e5-5f57-ac27-8ede22253d6a; the page: https://mitdbg.github.io/model-2-nowcasting/accuracy.html?set=ea888930-b0e5-5f57-ac27-8ede22253d6a; inputs a00e0bb7d253ad10 -->
+<!-- Evaluation › Against ground truth, for forecast ea888930-b0e5-5f57-ac27-8ede22253d6a; the page: https://mitdbg.github.io/model-2-nowcasting/previous/accuracy.html?set=ea888930-b0e5-5f57-ac27-8ede22253d6a; inputs 14da9c81133ec9f0 -->
 
 World shown  5 of 5 worlds in this bundle
 

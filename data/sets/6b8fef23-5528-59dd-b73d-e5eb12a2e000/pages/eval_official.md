@@ -1,4 +1,4 @@
-<!-- Evaluation › Sector totals against official statistics, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/eval_official.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs 05e4383dd87fe666 -->
+<!-- Evaluation › Sector totals against official statistics, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_official.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs 3e3462ad11c0bf81 -->
 
 World shown  5 of 5 worlds in this bundle
 
