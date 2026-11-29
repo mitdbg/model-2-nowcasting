@@ -1,4 +1,4 @@
-<!-- Next Version › Possible Improvements, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/next_improvements.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 1b5aaedf0bb912fc -->
+<!-- Next Version › Possible Improvements, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/next_improvements.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 874442ced0550866 -->
 
 # Possible Improvements
 

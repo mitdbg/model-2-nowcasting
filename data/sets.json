@@ -1,5 +1,5 @@
 {
- "default": "e05174ab-92f2-5d55-9c37-d06ebf3ce165",
+ "default": "ea888930-b0e5-5f57-ac27-8ede22253d6a",
  "sets": [
   {
    "id": "b653c9a8-4454-5e3d-8a00-0a530afd83a0",
@@ -189,6 +189,111 @@
    "model": "14c87df2-0003-5af7-807f-94cad8198845",
    "model_commit": "ea4e0f3",
    "fit_catalog_id": "32d5e9e9-e943-50cd-b51e-0f3cc96305b1"
+  },
+  {
+   "id": "ea888930-b0e5-5f57-ac27-8ede22253d6a",
+   "world": "dsl-1-seed2026112801",
+   "world_catalog_id": "b3f13b1c-6bb1-5355-b98a-f603d2df97f2",
+   "world_kind": "synthetic",
+   "forecast": "ea888930-b0e5-5f57-ac27-8ede22253d6a",
+   "as_of": "2026-09-30",
+   "run": "dsl-bundle__20261129T050758Z__seed2026112801",
+   "made_utc": "2026-11-29T05:30:45Z",
+   "fit": "8495780b-64e9-5868-a594-169c7271590f",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "fit_catalog_id": "8495780b-64e9-5868-a594-169c7271590f",
+   "built_utc": "2026-11-29T05:46:02Z"
+  },
+  {
+   "id": "ef581f3a-e158-5e04-b11d-7758d88cce56",
+   "world": "dsl-1-seed2026112802",
+   "world_catalog_id": "b53193b5-e2f9-55fd-a104-5d893b957103",
+   "world_kind": "synthetic",
+   "forecast": "ef581f3a-e158-5e04-b11d-7758d88cce56",
+   "as_of": "2026-09-30",
+   "run": "dsl-bundle__20261129T050758Z__seed2026112802",
+   "made_utc": "2026-11-29T05:31:43Z",
+   "fit": "a7329a09-7c0b-56c5-9e28-5e69aa02657c",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "fit_catalog_id": "a7329a09-7c0b-56c5-9e28-5e69aa02657c",
+   "built_utc": "2026-11-29T05:46:08Z"
+  },
+  {
+   "id": "fc6a0602-5a20-58a5-ad8a-167e0de3578f",
+   "world": "dsl-1-seed2026112803",
+   "world_catalog_id": "75a905c1-3312-54c6-9b78-b8610d68ad99",
+   "world_kind": "synthetic",
+   "forecast": "fc6a0602-5a20-58a5-ad8a-167e0de3578f",
+   "as_of": "2026-09-30",
+   "run": "dsl-bundle__20261129T050758Z__seed2026112803",
+   "made_utc": "2026-11-29T05:39:16Z",
+   "fit": "bf487322-155d-5e12-8f36-9ee85c93cfed",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "fit_catalog_id": "bf487322-155d-5e12-8f36-9ee85c93cfed",
+   "built_utc": "2026-11-29T05:46:13Z"
+  },
+  {
+   "id": "6b8fef23-5528-59dd-b73d-e5eb12a2e000",
+   "world": "dsl-1-seed2026112804",
+   "world_catalog_id": "b6a8fa77-ba65-5c41-ad54-27d0e39a101f",
+   "world_kind": "synthetic",
+   "forecast": "6b8fef23-5528-59dd-b73d-e5eb12a2e000",
+   "as_of": "2026-09-30",
+   "run": "dsl-bundle__20261129T050758Z__seed2026112804",
+   "made_utc": "2026-11-29T05:25:57Z",
+   "fit": "5628a0e6-bfe9-567f-a17b-7210f8d35972",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "fit_catalog_id": "5628a0e6-bfe9-567f-a17b-7210f8d35972",
+   "built_utc": "2026-11-29T05:46:19Z"
+  },
+  {
+   "id": "11213366-40dc-5dde-a2fa-53ad1231b496",
+   "world": "dsl-1-seed2026112805",
+   "world_catalog_id": "fe7993d4-c1e6-5c77-bac7-17a862566cd9",
+   "world_kind": "synthetic",
+   "forecast": "11213366-40dc-5dde-a2fa-53ad1231b496",
+   "as_of": "2026-09-30",
+   "run": "dsl-bundle__20261129T050758Z__seed2026112805",
+   "made_utc": "2026-11-29T05:29:45Z",
+   "fit": "6f62b665-a61b-54b2-a772-deff9f681cef",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "fit_catalog_id": "6f62b665-a61b-54b2-a772-deff9f681cef",
+   "built_utc": "2026-11-29T05:46:24Z"
   }
  ],
  "forecast_sets": [
@@ -394,7 +499,70 @@
      "set": "95b8660e-19a8-5f67-bd12-40e75a011154"
     }
    ]
+  },
+  {
+   "id": "2a2ce424-3f9c-50c6-998b-592557ab6cef",
+   "name": "forecasts--dsl-1__a1714b05--5-worlds--seeds-2026112801-2026112802-2026112803-2026112804-2026112805--model--9375a0ec",
+   "world_bundle": "3642208d-0ec8-5fea-b09a-1e8cdcc35274",
+   "world_bundle_name": "bundle--dsl-1__a1714b05--5-worlds--seeds-2026112801-2026112802-2026112803-2026112804-2026112805",
+   "kind": "synthetic",
+   "generator": "dsl-1__a1714b05",
+   "misspecification": null,
+   "size": 5,
+   "as_of": [
+    "2023-09-30",
+    "2024-09-30",
+    "2025-09-30",
+    "2026-09-30"
+   ],
+   "complete": true,
+   "model": "9375a0ec-53ff-5b03-90f4-04870b20da1b",
+   "model_commit": "ed5d1d9",
+   "made_utc": "2026-11-29T05:39:16Z",
+   "time_grid": {
+    "frequency": "monthly",
+    "history_start": "2021-11",
+    "last_observed": "2026-09",
+    "forecast_end": "2027-09"
+   },
+   "members": [
+    {
+     "world_catalog_id": "b3f13b1c-6bb1-5355-b98a-f603d2df97f2",
+     "world": "dsl-1__seed2026112801",
+     "seed": 2026112801,
+     "run": "dsl-bundle__20261129T050758Z__seed2026112801",
+     "set": "ea888930-b0e5-5f57-ac27-8ede22253d6a"
+    },
+    {
+     "world_catalog_id": "b53193b5-e2f9-55fd-a104-5d893b957103",
+     "world": "dsl-1__seed2026112802",
+     "seed": 2026112802,
+     "run": "dsl-bundle__20261129T050758Z__seed2026112802",
+     "set": "ef581f3a-e158-5e04-b11d-7758d88cce56"
+    },
+    {
+     "world_catalog_id": "75a905c1-3312-54c6-9b78-b8610d68ad99",
+     "world": "dsl-1__seed2026112803",
+     "seed": 2026112803,
+     "run": "dsl-bundle__20261129T050758Z__seed2026112803",
+     "set": "fc6a0602-5a20-58a5-ad8a-167e0de3578f"
+    },
+    {
+     "world_catalog_id": "b6a8fa77-ba65-5c41-ad54-27d0e39a101f",
+     "world": "dsl-1__seed2026112804",
+     "seed": 2026112804,
+     "run": "dsl-bundle__20261129T050758Z__seed2026112804",
+     "set": "6b8fef23-5528-59dd-b73d-e5eb12a2e000"
+    },
+    {
+     "world_catalog_id": "fe7993d4-c1e6-5c77-bac7-17a862566cd9",
+     "world": "dsl-1__seed2026112805",
+     "seed": 2026112805,
+     "run": "dsl-bundle__20261129T050758Z__seed2026112805",
+     "set": "11213366-40dc-5dde-a2fa-53ad1231b496"
+    }
+   ]
   }
  ],
- "default_forecast_set": "38a0cf1a-8b2f-579f-8d7b-c391036e3a7f"
+ "default_forecast_set": "2a2ce424-3f9c-50c6-998b-592557ab6cef"
 }

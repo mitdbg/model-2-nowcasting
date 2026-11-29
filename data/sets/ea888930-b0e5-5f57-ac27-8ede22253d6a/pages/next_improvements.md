@@ -1,0 +1,5 @@
+<!-- Next Version › Possible Improvements, for forecast ea888930-b0e5-5f57-ac27-8ede22253d6a; the page: https://mitdbg.github.io/model-2-nowcasting/next_improvements.html?set=ea888930-b0e5-5f57-ac27-8ede22253d6a; inputs f16e0d5411e157aa -->
+
+# Possible Improvements
+
+No possible improvements have been written for this forecast bundle yet (forecast bundle 2a2ce424).

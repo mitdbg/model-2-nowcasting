@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What the data pin down · Model 2</title>
-<link rel="stylesheet" href="assets/site.css?v=fe7397c-1795296339">
+<link rel="stylesheet" href="assets/site.css?v=bc12949-1795951538">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap">
 <style>
@@ -87,7 +87,7 @@
   <div class="tablewrap"><table class="pgrid" id="grid"></table></div>
 
 </main>
-<script src="assets/site.js?v=fe7397c-1795296339"></script>
+<script src="assets/site.js?v=bc12949-1795951538"></script>
 <script>
 (async () => {
   try {
@@ -109,7 +109,7 @@
     const sectors = [...new Set(rows.map((x) => x.sector))].sort((a, b) => short[a].localeCompare(short[b]));
 
     // a worked example: a tracked steel entity's normal markup if there is one, else the first parameter
-    const ex = rows.find((x) => x.param === "mu" && x.sector === "naics_3311_2") || rows[0];
+    const ex = rows.find((x) => x.param === "mu" && x.sector === "naics_3311_2") || rows.find((x) => x.param === "mu") || rows[0];
     if (ex) {
       const lo = Math.min(ex.prior_lo, ex.fit_lo), hi = Math.max(ex.prior_hi, ex.fit_hi), at = (v) => (100 * (v - lo) / ((hi - lo) || 1)).toFixed(1);
       const bar = (a, b, cls) => `<div class="rng"><span class="${cls}" style="left:${at(a)}%;width:${(at(b) - at(a)).toFixed(1)}%"></span></div>`;

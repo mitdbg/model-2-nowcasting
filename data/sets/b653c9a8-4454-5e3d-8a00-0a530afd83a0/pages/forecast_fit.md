@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Fitted Parameters, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/forecast_fit.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs 493834a2eab5061e -->
+<!-- Model and Forecast › Fitted Parameters, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/forecast_fit.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs 7a519063ee74965b -->
 
 Forecast shown Forecast b653c9a8, world seed 20261107 (the forecast bundle's only forecast)
 

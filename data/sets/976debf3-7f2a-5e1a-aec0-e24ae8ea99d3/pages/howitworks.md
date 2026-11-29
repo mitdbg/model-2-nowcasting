@@ -1,4 +1,4 @@
-<!-- Overview › How It Works, for forecast 976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; the page: https://mitdbg.github.io/model-2-nowcasting/howitworks.html?set=976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; inputs 261519500ad96859 -->
+<!-- Overview › How It Works, for forecast 976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; the page: https://mitdbg.github.io/model-2-nowcasting/howitworks.html?set=976debf3-7f2a-5e1a-aec0-e24ae8ea99d3; inputs 08154e48bcde9c69 -->
 
 # How It Works
 
