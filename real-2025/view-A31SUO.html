@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfilled orders, primary metals (M3) (FRED series A31SUO) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003100"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Unfilled orders, primary metals (M3) (FRED series A31SUO)</h1><div class="wkv"><div class="k">Source</div><div>Unfilled orders, primary metals (M3) (FRED series A31SUO)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/A31SUO.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>6501aa308b9212be21b6145048d404c362f5a2870a98082b878413ba299b7422</code></div><div class="k">Size</div><div>7,130 bytes</div><div class="k">The file</div><div><a href="sources/A31SUO.csv" target="_blank" rel="noopener">A31SUO.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#A31SUO/349">A31SUO, 2021-01: 28070</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/350">A31SUO, 2021-02: 29100</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/351">A31SUO, 2021-03: 30009</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/352">A31SUO, 2021-04: 30896</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/353">A31SUO, 2021-05: 32681</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/354">A31SUO, 2021-06: 33881</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/355">A31SUO, 2021-07: 35007</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/356">A31SUO, 2021-08: 36393</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/357">A31SUO, 2021-09: 37306</a> <span class="key">→ sector backlog value of primary_metals, 2021-09</span></li><li><a href="#A31SUO/358">A31SUO, 2021-10: 37947</a> <span class="key">→ sector backlog value of primary_metals, 2021-10</span></li><li><a href="#A31SUO/359">A31SUO, 2021-11: 38210</a> <span class="key">→ sector backlog value of primary_metals, 2021-11</span></li><li><a href="#A31SUO/360">A31SUO, 2021-12: 39938</a> <span class="key">→ sector backlog value of primary_metals, 2021-12</span></li><li><a href="#A31SUO/361">A31SUO, 2022-01: 40635</a> <span class="key">→ sector backlog value of primary_metals, 2022-01</span></li><li><a href="#A31SUO/362">A31SUO, 2022-02: 40984</a> <span class="key">→ sector backlog value of primary_metals, 2022-02</span></li><li><a href="#A31SUO/363">A31SUO, 2022-03: 41365</a> <span class="key">→ sector backlog value of primary_metals, 2022-03</span></li><li><a href="#A31SUO/364">A31SUO, 2022-04: 41612</a> <span class="key">→ sector backlog value of primary_metals, 2022-04</span></li><li><a href="#A31SUO/365">A31SUO, 2022-05: 41884</a> <span class="key">→ sector backlog value of primary_metals, 2022-05</span></li><li><a href="#A31SUO/366">A31SUO, 2022-06: 41670</a> <span class="key">→ sector backlog value of primary_metals, 2022-06</span></li><li><a href="#A31SUO/367">A31SUO, 2022-07: 41653</a> <span class="key">→ sector backlog value of primary_metals, 2022-07</span></li><li><a href="#A31SUO/368">A31SUO, 2022-08: 40504</a> <span class="key">→ sector backlog value of primary_metals, 2022-08</span></li><li><a href="#A31SUO/369">A31SUO, 2022-09: 41016</a> <span class="key">→ sector backlog value of primary_metals, 2022-09</span></li><li><a href="#A31SUO/370">A31SUO, 2022-10: 41720</a> <span class="key">→ sector backlog value of primary_metals, 2022-10</span></li><li><a href="#A31SUO/371">A31SUO, 2022-11: 42231</a> <span class="key">→ sector backlog value of primary_metals, 2022-11</span></li><li><a href="#A31SUO/372">A31SUO, 2022-12: 43343</a> <span class="key">→ sector backlog value of primary_metals, 2022-12</span></li><li><a href="#A31SUO/373">A31SUO, 2023-01: 43670</a> <span class="key">→ sector backlog value of primary_metals, 2023-01</span></li><li><a href="#A31SUO/374">A31SUO, 2023-02: 43967</a> <span class="key">→ sector backlog value of primary_metals, 2023-02</span></li><li><a href="#A31SUO/375">A31SUO, 2023-03: 45727</a> <span class="key">→ sector backlog value of primary_metals, 2023-03</span></li><li><a href="#A31SUO/376">A31SUO, 2023-04: 46169</a> <span class="key">→ sector backlog value of primary_metals, 2023-04</span></li><li><a href="#A31SUO/377">A31SUO, 2023-05: 42364</a> <span class="key">→ sector backlog value of primary_metals, 2023-05</span></li><li><a href="#A31SUO/378">A31SUO, 2023-06: 42451</a> <span class="key">→ sector backlog value of primary_metals, 2023-06</span></li><li><a href="#A31SUO/379">A31SUO, 2023-07: 42638</a> <span class="key">→ sector backlog value of primary_metals, 2023-07</span></li><li><a href="#A31SUO/380">A31SUO, 2023-08: 42997</a> <span class="key">→ sector backlog value of primary_metals, 2023-08</span></li><li><a href="#A31SUO/381">A31SUO, 2023-09: 42875</a> <span class="key">→ sector backlog value of primary_metals, 2023-09</span></li><li><a href="#A31SUO/382">A31SUO, 2023-10: 42960</a> <span class="key">→ sector backlog value of primary_metals, 2023-10</span></li><li><a href="#A31SUO/383">A31SUO, 2023-11: 42984</a> <span class="key">→ sector backlog value of primary_metals, 2023-11</span></li><li><a href="#A31SUO/384">A31SUO, 2023-12: 43236</a> <span class="key">→ sector backlog value of primary_metals, 2023-12</span></li><li><a href="#A31SUO/385">A31SUO, 2024-01: 43202</a> <span class="key">→ sector backlog value of primary_metals, 2024-01</span></li><li><a href="#A31SUO/386">A31SUO, 2024-02: 42938</a> <span class="key">→ sector backlog value of primary_metals, 2024-02</span></li><li><a href="#A31SUO/387">A31SUO, 2024-03: 42901</a> <span class="key">→ sector backlog value of primary_metals, 2024-03</span></li><li><a href="#A31SUO/388">A31SUO, 2024-04: 42968</a> <span class="key">→ sector backlog value of primary_metals, 2024-04</span></li><li><a href="#A31SUO/389">A31SUO, 2024-05: 42982</a> <span class="key">→ sector backlog value of primary_metals, 2024-05</span></li><li><a href="#A31SUO/390">A31SUO, 2024-06: 43777</a> <span class="key">→ sector backlog value of primary_metals, 2024-06</span></li><li><a href="#A31SUO/391">A31SUO, 2024-07: 44217</a> <span class="key">→ sector backlog value of primary_metals, 2024-07</span></li><li><a href="#A31SUO/392">A31SUO, 2024-08: 44788</a> <span class="key">→ sector backlog value of primary_metals, 2024-08</span></li><li><a href="#A31SUO/393">A31SUO, 2024-09: 45102</a> <span class="key">→ sector backlog value of primary_metals, 2024-09</span></li><li><a href="#A31SUO/394">A31SUO, 2024-10: 45197</a> <span class="key">→ sector backlog value of primary_metals, 2024-10</span></li><li><a href="#A31SUO/395">A31SUO, 2024-11: 45171</a> <span class="key">→ sector backlog value of primary_metals, 2024-11</span></li><li><a href="#A31SUO/396">A31SUO, 2024-12: 44664</a> <span class="key">→ sector backlog value of primary_metals, 2024-12</span></li><li><a href="#A31SUO/397">A31SUO, 2025-01: 44669</a> <span class="key">→ sector backlog value of primary_metals, 2025-01</span></li><li><a href="#A31SUO/398">A31SUO, 2025-02: 44545</a> <span class="key">→ sector backlog value of primary_metals, 2025-02</span></li><li><a href="#A31SUO/399">A31SUO, 2025-03: 44451</a> <span class="key">→ sector backlog value of primary_metals, 2025-03</span></li><li><a href="#A31SUO/400">A31SUO, 2025-04: 44557</a> <span class="key">→ sector backlog value of primary_metals, 2025-04</span></li><li><a href="#A31SUO/401">A31SUO, 2025-05: 44609</a> <span class="key">→ sector backlog value of primary_metals, 2025-05</span></li><li><a href="#A31SUO/402">A31SUO, 2025-06: 44701</a> <span class="key">→ sector backlog value of primary_metals, 2025-06</span></li><li><a href="#A31SUO/403">A31SUO, 2025-07: 44940</a> <span class="key">→ sector backlog value of primary_metals, 2025-07</span></li><li><a href="#A31SUO/404">A31SUO, 2025-08: 45274</a> <span class="key">→ sector backlog value of primary_metals, 2025-08</span></li><li><a href="#A31SUO/405">A31SUO, 2025-09: 45544</a> <span class="key">→ sector backlog value of primary_metals, 2025-09</span></li><li><a href="#A31SUO/406">A31SUO, 2025-10: 45624</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/407">A31SUO, 2025-11: 45677</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/408">A31SUO, 2025-12: 45614</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/409">A31SUO, 2026-01: 45602</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/410">A31SUO, 2026-02: 45561</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/411">A31SUO, 2026-03: 45718</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/412">A31SUO, 2026-04: 46296</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/413">A31SUO, 2026-05: 46884</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/414">A31SUO, 2026-06: 47747</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/415">A31SUO, 2026-07: 48720</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/416">A31SUO, 2026-08: 49695</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/417">A31SUO, 2026-09: 50633</a> <span class="key">(outside the window)</span></li><li><a href="#A31SUO/418">A31SUO, 2026-10: 51055</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,A31SUO
+1992-01-01,17998
+1992-02-01,17849
+1992-03-01,17887
+1992-04-01,17930
+1992-05-01,17995
+1992-06-01,18310
+1992-07-01,18550
+1992-08-01,18862
+1992-09-01,18487
+1992-10-01,18108
+1992-11-01,17951
+1992-12-01,18670
+1993-01-01,19403
+1993-02-01,19898
+1993-03-01,20952
+1993-04-01,20782
+1993-05-01,20880
+1993-06-01,20871
+1993-07-01,20890
+1993-08-01,20690
+1993-09-01,20817
+1993-10-01,20946
+1993-11-01,20870
+1993-12-01,20718
+1994-01-01,20732
+1994-02-01,20905
+1994-03-01,21656
+1994-04-01,21918
+1994-05-01,22339
+1994-06-01,22708
+1994-07-01,22936
+1994-08-01,22839
+1994-09-01,23642
+1994-10-01,24125
+1994-11-01,24324
+1994-12-01,24269
+1995-01-01,24522
+1995-02-01,24391
+1995-03-01,24439
+1995-04-01,24278
+1995-05-01,23823
+1995-06-01,23216
+1995-07-01,22639
+1995-08-01,22994
+1995-09-01,22797
+1995-10-01,23130
+1995-11-01,23345
+1995-12-01,23373
+1996-01-01,23594
+1996-02-01,23613
+1996-03-01,23285
+1996-04-01,23336
+1996-05-01,23781
+1996-06-01,24262
+1996-07-01,24647
+1996-08-01,24892
+1996-09-01,24714
+1996-10-01,24431
+1996-11-01,23855
+1996-12-01,23758
+1997-01-01,24040
+1997-02-01,23940
+1997-03-01,23894
+1997-04-01,24329
+1997-05-01,24582
+1997-06-01,24697
+1997-07-01,25102
+1997-08-01,25289
+1997-09-01,25939
+1997-10-01,26492
+1997-11-01,27040
+1997-12-01,27216
+1998-01-01,26876
+1998-02-01,26416
+1998-03-01,25891
+1998-04-01,25389
+1998-05-01,24983
+1998-06-01,24612
+1998-07-01,23769
+1998-08-01,23350
+1998-09-01,22707
+1998-10-01,21619
+1998-11-01,21648
+1998-12-01,21659
+1999-01-01,21053
+1999-02-01,21296
+1999-03-01,21137
+1999-04-01,21555
+1999-05-01,21566
+1999-06-01,21613
+1999-07-01,22101
+1999-08-01,22272
+1999-09-01,22089
+1999-10-01,22193
+1999-11-01,22352
+1999-12-01,22037
+2000-01-01,21963
+2000-02-01,22013
+2000-03-01,21984
+2000-04-01,21707
+2000-05-01,21139
+2000-06-01,20536
+2000-07-01,20082
+2000-08-01,19574
+2000-09-01,19580
+2000-10-01,19270
+2000-11-01,19084
+2000-12-01,18926
+2001-01-01,19060
+2001-02-01,18817
+2001-03-01,18786
+2001-04-01,18874
+2001-05-01,19074
+2001-06-01,19683
+2001-07-01,19594
+2001-08-01,19366
+2001-09-01,19379
+2001-10-01,18763
+2001-11-01,18589
+2001-12-01,18741
+2002-01-01,18812
+2002-02-01,18814
+2002-03-01,18886
+2002-04-01,19023
+2002-05-01,19423
+2002-06-01,19536
+2002-07-01,19369
+2002-08-01,19353
+2002-09-01,19324
+2002-10-01,19579
+2002-11-01,18999
+2002-12-01,18646
+2003-01-01,18641
+2003-02-01,18708
+2003-03-01,17959
+2003-04-01,18075
+2003-05-01,17856
+2003-06-01,18295
+2003-07-01,18643
+2003-08-01,19098
+2003-09-01,19040
+2003-10-01,20672
+2003-11-01,21734
+2003-12-01,22020
+2004-01-01,22713
+2004-02-01,23649
+2004-03-01,24964
+2004-04-01,25111
+2004-05-01,26060
+2004-06-01,26583
+2004-07-01,27599
+2004-08-01,28253
+2004-09-01,28328
+2004-10-01,27444
+2004-11-01,27291
+2004-12-01,27496
+2005-01-01,26897
+2005-02-01,27025
+2005-03-01,27101
+2005-04-01,26115
+2005-05-01,25736
+2005-06-01,25380
+2005-07-01,25616
+2005-08-01,26691
+2005-09-01,28899
+2005-10-01,30761
+2005-11-01,32882
+2005-12-01,33627
+2006-01-01,34251
+2006-02-01,34323
+2006-03-01,34532
+2006-04-01,35072
+2006-05-01,35988
+2006-06-01,36653
+2006-07-01,36893
+2006-08-01,36562
+2006-09-01,36385
+2006-10-01,36882
+2006-11-01,36830
+2006-12-01,36920
+2007-01-01,37196
+2007-02-01,37085
+2007-03-01,37678
+2007-04-01,39043
+2007-05-01,39347
+2007-06-01,37597
+2007-07-01,36521
+2007-08-01,36433
+2007-09-01,36913
+2007-10-01,37926
+2007-11-01,39246
+2007-12-01,40408
+2008-01-01,41487
+2008-02-01,42434
+2008-03-01,44285
+2008-04-01,45453
+2008-05-01,45825
+2008-06-01,46861
+2008-07-01,46903
+2008-08-01,44488
+2008-09-01,41797
+2008-10-01,37449
+2008-11-01,34411
+2008-12-01,31176
+2009-01-01,28744
+2009-02-01,26641
+2009-03-01,24414
+2009-04-01,23045
+2009-05-01,22763
+2009-06-01,24202
+2009-07-01,24573
+2009-08-01,25153
+2009-09-01,25476
+2009-10-01,25851
+2009-11-01,25635
+2009-12-01,25185
+2010-01-01,26817
+2010-02-01,28112
+2010-03-01,29622
+2010-04-01,30314
+2010-05-01,31235
+2010-06-01,31209
+2010-07-01,32626
+2010-08-01,33363
+2010-09-01,34277
+2010-10-01,34437
+2010-11-01,36786
+2010-12-01,37931
+2011-01-01,39456
+2011-02-01,38952
+2011-03-01,39252
+2011-04-01,38806
+2011-05-01,38879
+2011-06-01,37914
+2011-07-01,37703
+2011-08-01,38269
+2011-09-01,38855
+2011-10-01,38893
+2011-11-01,39790
+2011-12-01,40477
+2012-01-01,40711
+2012-02-01,40211
+2012-03-01,39860
+2012-04-01,39917
+2012-05-01,38467
+2012-06-01,37467
+2012-07-01,36485
+2012-08-01,35762
+2012-09-01,35067
+2012-10-01,35484
+2012-11-01,34956
+2012-12-01,34439
+2013-01-01,34272
+2013-02-01,34437
+2013-03-01,33920
+2013-04-01,33875
+2013-05-01,34201
+2013-06-01,34447
+2013-07-01,33983
+2013-08-01,33585
+2013-09-01,33250
+2013-10-01,33289
+2013-11-01,33126
+2013-12-01,32350
+2014-01-01,32386
+2014-02-01,32304
+2014-03-01,32888
+2014-04-01,32886
+2014-05-01,33002
+2014-06-01,33350
+2014-07-01,33730
+2014-08-01,33489
+2014-09-01,33829
+2014-10-01,33538
+2014-11-01,33070
+2014-12-01,32567
+2015-01-01,32098
+2015-02-01,31831
+2015-03-01,30474
+2015-04-01,30245
+2015-05-01,30127
+2015-06-01,30175
+2015-07-01,29392
+2015-08-01,29031
+2015-09-01,28722
+2015-10-01,28473
+2015-11-01,28467
+2015-12-01,28584
+2016-01-01,28480
+2016-02-01,28219
+2016-03-01,27939
+2016-04-01,27678
+2016-05-01,27365
+2016-06-01,26783
+2016-07-01,26445
+2016-08-01,26107
+2016-09-01,25765
+2016-10-01,25417
+2016-11-01,25293
+2016-12-01,25048
+2017-01-01,24859
+2017-02-01,25272
+2017-03-01,25381
+2017-04-01,25763
+2017-05-01,25612
+2017-06-01,25925
+2017-07-01,26381
+2017-08-01,26849
+2017-09-01,26839
+2017-10-01,27417
+2017-11-01,27844
+2017-12-01,28000
+2018-01-01,27874
+2018-02-01,28097
+2018-03-01,28296
+2018-04-01,28659
+2018-05-01,28940
+2018-06-01,29161
+2018-07-01,29442
+2018-08-01,29410
+2018-09-01,29595
+2018-10-01,29718
+2018-11-01,29244
+2018-12-01,29723
+2019-01-01,28916
+2019-02-01,29028
+2019-03-01,28820
+2019-04-01,28603
+2019-05-01,27932
+2019-06-01,28040
+2019-07-01,28102
+2019-08-01,28115
+2019-09-01,27985
+2019-10-01,27550
+2019-11-01,27779
+2019-12-01,27631
+2020-01-01,27260
+2020-02-01,27200
+2020-03-01,26345
+2020-04-01,25409
+2020-05-01,25277
+2020-06-01,25156
+2020-07-01,24957
+2020-08-01,25038
+2020-09-01,26057
+2020-10-01,26434
+2020-11-01,26954
+2020-12-01,27365
+<mark id="A31SUO/349">2021-01-01,28070</mark>
+<mark id="A31SUO/350">2021-02-01,29100</mark>
+<mark id="A31SUO/351">2021-03-01,30009</mark>
+<mark id="A31SUO/352">2021-04-01,30896</mark>
+<mark id="A31SUO/353">2021-05-01,32681</mark>
+<mark id="A31SUO/354">2021-06-01,33881</mark>
+<mark id="A31SUO/355">2021-07-01,35007</mark>
+<mark id="A31SUO/356">2021-08-01,36393</mark>
+<mark id="A31SUO/357">2021-09-01,37306</mark>
+<mark id="A31SUO/358">2021-10-01,37947</mark>
+<mark id="A31SUO/359">2021-11-01,38210</mark>
+<mark id="A31SUO/360">2021-12-01,39938</mark>
+<mark id="A31SUO/361">2022-01-01,40635</mark>
+<mark id="A31SUO/362">2022-02-01,40984</mark>
+<mark id="A31SUO/363">2022-03-01,41365</mark>
+<mark id="A31SUO/364">2022-04-01,41612</mark>
+<mark id="A31SUO/365">2022-05-01,41884</mark>
+<mark id="A31SUO/366">2022-06-01,41670</mark>
+<mark id="A31SUO/367">2022-07-01,41653</mark>
+<mark id="A31SUO/368">2022-08-01,40504</mark>
+<mark id="A31SUO/369">2022-09-01,41016</mark>
+<mark id="A31SUO/370">2022-10-01,41720</mark>
+<mark id="A31SUO/371">2022-11-01,42231</mark>
+<mark id="A31SUO/372">2022-12-01,43343</mark>
+<mark id="A31SUO/373">2023-01-01,43670</mark>
+<mark id="A31SUO/374">2023-02-01,43967</mark>
+<mark id="A31SUO/375">2023-03-01,45727</mark>
+<mark id="A31SUO/376">2023-04-01,46169</mark>
+<mark id="A31SUO/377">2023-05-01,42364</mark>
+<mark id="A31SUO/378">2023-06-01,42451</mark>
+<mark id="A31SUO/379">2023-07-01,42638</mark>
+<mark id="A31SUO/380">2023-08-01,42997</mark>
+<mark id="A31SUO/381">2023-09-01,42875</mark>
+<mark id="A31SUO/382">2023-10-01,42960</mark>
+<mark id="A31SUO/383">2023-11-01,42984</mark>
+<mark id="A31SUO/384">2023-12-01,43236</mark>
+<mark id="A31SUO/385">2024-01-01,43202</mark>
+<mark id="A31SUO/386">2024-02-01,42938</mark>
+<mark id="A31SUO/387">2024-03-01,42901</mark>
+<mark id="A31SUO/388">2024-04-01,42968</mark>
+<mark id="A31SUO/389">2024-05-01,42982</mark>
+<mark id="A31SUO/390">2024-06-01,43777</mark>
+<mark id="A31SUO/391">2024-07-01,44217</mark>
+<mark id="A31SUO/392">2024-08-01,44788</mark>
+<mark id="A31SUO/393">2024-09-01,45102</mark>
+<mark id="A31SUO/394">2024-10-01,45197</mark>
+<mark id="A31SUO/395">2024-11-01,45171</mark>
+<mark id="A31SUO/396">2024-12-01,44664</mark>
+<mark id="A31SUO/397">2025-01-01,44669</mark>
+<mark id="A31SUO/398">2025-02-01,44545</mark>
+<mark id="A31SUO/399">2025-03-01,44451</mark>
+<mark id="A31SUO/400">2025-04-01,44557</mark>
+<mark id="A31SUO/401">2025-05-01,44609</mark>
+<mark id="A31SUO/402">2025-06-01,44701</mark>
+<mark id="A31SUO/403">2025-07-01,44940</mark>
+<mark id="A31SUO/404">2025-08-01,45274</mark>
+<mark id="A31SUO/405">2025-09-01,45544</mark>
+<mark id="A31SUO/406">2025-10-01,45624</mark>
+<mark id="A31SUO/407">2025-11-01,45677</mark>
+<mark id="A31SUO/408">2025-12-01,45614</mark>
+<mark id="A31SUO/409">2026-01-01,45602</mark>
+<mark id="A31SUO/410">2026-02-01,45561</mark>
+<mark id="A31SUO/411">2026-03-01,45718</mark>
+<mark id="A31SUO/412">2026-04-01,46296</mark>
+<mark id="A31SUO/413">2026-05-01,46884</mark>
+<mark id="A31SUO/414">2026-06-01,47747</mark>
+<mark id="A31SUO/415">2026-07-01,48720</mark>
+<mark id="A31SUO/416">2026-08-01,49695</mark>
+<mark id="A31SUO/417">2026-09-01,50633</mark>
+<mark id="A31SUO/418">2026-10-01,51055</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

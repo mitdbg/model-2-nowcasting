@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industrial production, semiconductors and components (FRED series IPG3344S) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003100"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Industrial production, semiconductors and components (FRED series IPG3344S)</h1><div class="wkv"><div class="k">Source</div><div>Industrial production, semiconductors and components (FRED series IPG3344S)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/IPG3344S.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>2488013d80711a324c3a863bbe006ab3abc569a9d1dbae7534b6465c91679782</code></div><div class="k">Size</div><div>12,199 bytes</div><div class="k">The file</div><div><a href="sources/IPG3344S.csv" target="_blank" rel="noopener">IPG3344S.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#IPG3344S/589">IPG3344S, 2021-01: 91.9838</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/590">IPG3344S, 2021-02: 92.4874</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/591">IPG3344S, 2021-03: 94.3293</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/592">IPG3344S, 2021-04: 91.1074</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/593">IPG3344S, 2021-05: 92.3996</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/594">IPG3344S, 2021-06: 90.5939</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/595">IPG3344S, 2021-07: 94.1381</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/596">IPG3344S, 2021-08: 92.5203</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/597">IPG3344S, 2021-09: 91.2168</a> <span class="key">→ sector output of semis, 2021-09</span></li><li><a href="#IPG3344S/598">IPG3344S, 2021-10: 91.1211</a> <span class="key">→ sector output of semis, 2021-10</span></li><li><a href="#IPG3344S/599">IPG3344S, 2021-11: 91.8926</a> <span class="key">→ sector output of semis, 2021-11</span></li><li><a href="#IPG3344S/600">IPG3344S, 2021-12: 93.6421</a> <span class="key">→ sector output of semis, 2021-12</span></li><li><a href="#IPG3344S/601">IPG3344S, 2022-01: 93.642</a> <span class="key">→ sector output of semis, 2022-01</span></li><li><a href="#IPG3344S/602">IPG3344S, 2022-02: 96.3501</a> <span class="key">→ sector output of semis, 2022-02</span></li><li><a href="#IPG3344S/603">IPG3344S, 2022-03: 97.5074</a> <span class="key">→ sector output of semis, 2022-03</span></li><li><a href="#IPG3344S/604">IPG3344S, 2022-04: 97.7308</a> <span class="key">→ sector output of semis, 2022-04</span></li><li><a href="#IPG3344S/605">IPG3344S, 2022-05: 99.6182</a> <span class="key">→ sector output of semis, 2022-05</span></li><li><a href="#IPG3344S/606">IPG3344S, 2022-06: 102.2605</a> <span class="key">→ sector output of semis, 2022-06</span></li><li><a href="#IPG3344S/607">IPG3344S, 2022-07: 102.8619</a> <span class="key">→ sector output of semis, 2022-07</span></li><li><a href="#IPG3344S/608">IPG3344S, 2022-08: 103.2095</a> <span class="key">→ sector output of semis, 2022-08</span></li><li><a href="#IPG3344S/609">IPG3344S, 2022-09: 103.262</a> <span class="key">→ sector output of semis, 2022-09</span></li><li><a href="#IPG3344S/610">IPG3344S, 2022-10: 101.4346</a> <span class="key">→ sector output of semis, 2022-10</span></li><li><a href="#IPG3344S/611">IPG3344S, 2022-11: 101.9801</a> <span class="key">→ sector output of semis, 2022-11</span></li><li><a href="#IPG3344S/612">IPG3344S, 2022-12: 100.1429</a> <span class="key">→ sector output of semis, 2022-12</span></li><li><a href="#IPG3344S/613">IPG3344S, 2023-01: 98.3226</a> <span class="key">→ sector output of semis, 2023-01</span></li><li><a href="#IPG3344S/614">IPG3344S, 2023-02: 98.7086</a> <span class="key">→ sector output of semis, 2023-02</span></li><li><a href="#IPG3344S/615">IPG3344S, 2023-03: 100.1009</a> <span class="key">→ sector output of semis, 2023-03</span></li><li><a href="#IPG3344S/616">IPG3344S, 2023-04: 102.1933</a> <span class="key">→ sector output of semis, 2023-04</span></li><li><a href="#IPG3344S/617">IPG3344S, 2023-05: 102.6959</a> <span class="key">→ sector output of semis, 2023-05</span></li><li><a href="#IPG3344S/618">IPG3344S, 2023-06: 101.996</a> <span class="key">→ sector output of semis, 2023-06</span></li><li><a href="#IPG3344S/619">IPG3344S, 2023-07: 105.8308</a> <span class="key">→ sector output of semis, 2023-07</span></li><li><a href="#IPG3344S/620">IPG3344S, 2023-08: 105.1752</a> <span class="key">→ sector output of semis, 2023-08</span></li><li><a href="#IPG3344S/621">IPG3344S, 2023-09: 104.6651</a> <span class="key">→ sector output of semis, 2023-09</span></li><li><a href="#IPG3344S/622">IPG3344S, 2023-10: 106.0592</a> <span class="key">→ sector output of semis, 2023-10</span></li><li><a href="#IPG3344S/623">IPG3344S, 2023-11: 106.4215</a> <span class="key">→ sector output of semis, 2023-11</span></li><li><a href="#IPG3344S/624">IPG3344S, 2023-12: 107.3157</a> <span class="key">→ sector output of semis, 2023-12</span></li><li><a href="#IPG3344S/625">IPG3344S, 2024-01: 106.8891</a> <span class="key">→ sector output of semis, 2024-01</span></li><li><a href="#IPG3344S/626">IPG3344S, 2024-02: 106.5316</a> <span class="key">→ sector output of semis, 2024-02</span></li><li><a href="#IPG3344S/627">IPG3344S, 2024-03: 106.7493</a> <span class="key">→ sector output of semis, 2024-03</span></li><li><a href="#IPG3344S/628">IPG3344S, 2024-04: 112.2066</a> <span class="key">→ sector output of semis, 2024-04</span></li><li><a href="#IPG3344S/629">IPG3344S, 2024-05: 110.136</a> <span class="key">→ sector output of semis, 2024-05</span></li><li><a href="#IPG3344S/630">IPG3344S, 2024-06: 109.9426</a> <span class="key">→ sector output of semis, 2024-06</span></li><li><a href="#IPG3344S/631">IPG3344S, 2024-07: 109.276</a> <span class="key">→ sector output of semis, 2024-07</span></li><li><a href="#IPG3344S/632">IPG3344S, 2024-08: 113.0463</a> <span class="key">→ sector output of semis, 2024-08</span></li><li><a href="#IPG3344S/633">IPG3344S, 2024-09: 108.7822</a> <span class="key">→ sector output of semis, 2024-09</span></li><li><a href="#IPG3344S/634">IPG3344S, 2024-10: 111.5226</a> <span class="key">→ sector output of semis, 2024-10</span></li><li><a href="#IPG3344S/635">IPG3344S, 2024-11: 111.2621</a> <span class="key">→ sector output of semis, 2024-11</span></li><li><a href="#IPG3344S/636">IPG3344S, 2024-12: 111.2953</a> <span class="key">→ sector output of semis, 2024-12</span></li><li><a href="#IPG3344S/637">IPG3344S, 2025-01: 117.0196</a> <span class="key">→ sector output of semis, 2025-01</span></li><li><a href="#IPG3344S/638">IPG3344S, 2025-02: 117.793</a> <span class="key">→ sector output of semis, 2025-02</span></li><li><a href="#IPG3344S/639">IPG3344S, 2025-03: 115.8327</a> <span class="key">→ sector output of semis, 2025-03</span></li><li><a href="#IPG3344S/640">IPG3344S, 2025-04: 118.2013</a> <span class="key">→ sector output of semis, 2025-04</span></li><li><a href="#IPG3344S/641">IPG3344S, 2025-05: 117.5206</a> <span class="key">→ sector output of semis, 2025-05</span></li><li><a href="#IPG3344S/642">IPG3344S, 2025-06: 113.4058</a> <span class="key">→ sector output of semis, 2025-06</span></li><li><a href="#IPG3344S/643">IPG3344S, 2025-07: 120.9049</a> <span class="key">→ sector output of semis, 2025-07</span></li><li><a href="#IPG3344S/644">IPG3344S, 2025-08: 119.3835</a> <span class="key">→ sector output of semis, 2025-08</span></li><li><a href="#IPG3344S/645">IPG3344S, 2025-09: 116.5745</a> <span class="key">→ sector output of semis, 2025-09</span></li><li><a href="#IPG3344S/646">IPG3344S, 2025-10: 120.0897</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/647">IPG3344S, 2025-11: 120.6985</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/648">IPG3344S, 2025-12: 121.3195</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/649">IPG3344S, 2026-01: 125.1587</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/650">IPG3344S, 2026-02: 123.4595</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/651">IPG3344S, 2026-03: 120.6844</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/652">IPG3344S, 2026-04: 122.4359</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/653">IPG3344S, 2026-05: 126.6666</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/654">IPG3344S, 2026-06: 127.4866</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/655">IPG3344S, 2026-07: 131.1112</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/656">IPG3344S, 2026-08: 132.3969</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/657">IPG3344S, 2026-09: 131.6223</a> <span class="key">(outside the window)</span></li><li><a href="#IPG3344S/658">IPG3344S, 2026-10: 136.2966</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,IPG3344S
+1972-01-01,0.0222
+1972-02-01,0.0218
+1972-03-01,0.0218
+1972-04-01,0.0222
+1972-05-01,0.0223
+1972-06-01,0.0220
+1972-07-01,0.0228
+1972-08-01,0.0230
+1972-09-01,0.0236
+1972-10-01,0.0244
+1972-11-01,0.0255
+1972-12-01,0.0272
+1973-01-01,0.0272
+1973-02-01,0.0283
+1973-03-01,0.0288
+1973-04-01,0.0292
+1973-05-01,0.0294
+1973-06-01,0.0316
+1973-07-01,0.0296
+1973-08-01,0.0314
+1973-09-01,0.0315
+1973-10-01,0.0328
+1973-11-01,0.0336
+1973-12-01,0.0340
+1974-01-01,0.0341
+1974-02-01,0.0345
+1974-03-01,0.0344
+1974-04-01,0.0338
+1974-05-01,0.0331
+1974-06-01,0.0330
+1974-07-01,0.0321
+1974-08-01,0.0307
+1974-09-01,0.0310
+1974-10-01,0.0305
+1974-11-01,0.0280
+1974-12-01,0.0268
+1975-01-01,0.0262
+1975-02-01,0.0244
+1975-03-01,0.0244
+1975-04-01,0.0237
+1975-05-01,0.0245
+1975-06-01,0.0242
+1975-07-01,0.0256
+1975-08-01,0.0262
+1975-09-01,0.0270
+1975-10-01,0.0274
+1975-11-01,0.0277
+1975-12-01,0.0288
+1976-01-01,0.0291
+1976-02-01,0.0290
+1976-03-01,0.0297
+1976-04-01,0.0308
+1976-05-01,0.0325
+1976-06-01,0.0326
+1976-07-01,0.0332
+1976-08-01,0.0343
+1976-09-01,0.0355
+1976-10-01,0.0363
+1976-11-01,0.0368
+1976-12-01,0.0370
+1977-01-01,0.0374
+1977-02-01,0.0394
+1977-03-01,0.0392
+1977-04-01,0.0400
+1977-05-01,0.0405
+1977-06-01,0.0421
+1977-07-01,0.0417
+1977-08-01,0.0433
+1977-09-01,0.0437
+1977-10-01,0.0437
+1977-11-01,0.0448
+1977-12-01,0.0445
+1978-01-01,0.0440
+1978-02-01,0.0442
+1978-03-01,0.0464
+1978-04-01,0.0462
+1978-05-01,0.0469
+1978-06-01,0.0482
+1978-07-01,0.0483
+1978-08-01,0.0496
+1978-09-01,0.0502
+1978-10-01,0.0515
+1978-11-01,0.0528
+1978-12-01,0.0536
+1979-01-01,0.0546
+1979-02-01,0.0562
+1979-03-01,0.0567
+1979-04-01,0.0553
+1979-05-01,0.0571
+1979-06-01,0.0595
+1979-07-01,0.0585
+1979-08-01,0.0601
+1979-09-01,0.0611
+1979-10-01,0.0629
+1979-11-01,0.0650
+1979-12-01,0.0668
+1980-01-01,0.0680
+1980-02-01,0.0685
+1980-03-01,0.0683
+1980-04-01,0.0692
+1980-05-01,0.0680
+1980-06-01,0.0658
+1980-07-01,0.0647
+1980-08-01,0.0654
+1980-09-01,0.0656
+1980-10-01,0.0667
+1980-11-01,0.0673
+1980-12-01,0.0688
+1981-01-01,0.0691
+1981-02-01,0.0695
+1981-03-01,0.0697
+1981-04-01,0.0711
+1981-05-01,0.0718
+1981-06-01,0.0728
+1981-07-01,0.0720
+1981-08-01,0.0754
+1981-09-01,0.0776
+1981-10-01,0.0785
+1981-11-01,0.0784
+1981-12-01,0.0791
+1982-01-01,0.0778
+1982-02-01,0.0818
+1982-03-01,0.0811
+1982-04-01,0.0817
+1982-05-01,0.0826
+1982-06-01,0.0845
+1982-07-01,0.0847
+1982-08-01,0.0845
+1982-09-01,0.0841
+1982-10-01,0.0832
+1982-11-01,0.0834
+1982-12-01,0.0838
+1983-01-01,0.0859
+1983-02-01,0.0857
+1983-03-01,0.0878
+1983-04-01,0.0891
+1983-05-01,0.0915
+1983-06-01,0.0935
+1983-07-01,0.0975
+1983-08-01,0.0966
+1983-09-01,0.1010
+1983-10-01,0.1034
+1983-11-01,0.1056
+1983-12-01,0.1066
+1984-01-01,0.1114
+1984-02-01,0.1147
+1984-03-01,0.1173
+1984-04-01,0.1209
+1984-05-01,0.1229
+1984-06-01,0.1261
+1984-07-01,0.1294
+1984-08-01,0.1319
+1984-09-01,0.1322
+1984-10-01,0.1343
+1984-11-01,0.1352
+1984-12-01,0.1342
+1985-01-01,0.1367
+1985-02-01,0.1339
+1985-03-01,0.1327
+1985-04-01,0.1276
+1985-05-01,0.1295
+1985-06-01,0.1294
+1985-07-01,0.1239
+1985-08-01,0.1235
+1985-09-01,0.1212
+1985-10-01,0.1206
+1985-11-01,0.1213
+1985-12-01,0.1228
+1986-01-01,0.1236
+1986-02-01,0.1251
+1986-03-01,0.1260
+1986-04-01,0.1285
+1986-05-01,0.1282
+1986-06-01,0.1254
+1986-07-01,0.1331
+1986-08-01,0.1364
+1986-09-01,0.1394
+1986-10-01,0.1403
+1986-11-01,0.1436
+1986-12-01,0.1481
+1987-01-01,0.1514
+1987-02-01,0.1540
+1987-03-01,0.1554
+1987-04-01,0.1573
+1987-05-01,0.1619
+1987-06-01,0.1647
+1987-07-01,0.1693
+1987-08-01,0.1705
+1987-09-01,0.1736
+1987-10-01,0.1769
+1987-11-01,0.1771
+1987-12-01,0.1799
+1988-01-01,0.1798
+1988-02-01,0.1802
+1988-03-01,0.1798
+1988-04-01,0.1809
+1988-05-01,0.1830
+1988-06-01,0.1853
+1988-07-01,0.1875
+1988-08-01,0.1897
+1988-09-01,0.1909
+1988-10-01,0.1926
+1988-11-01,0.1955
+1988-12-01,0.1977
+1989-01-01,0.1959
+1989-02-01,0.1945
+1989-03-01,0.1933
+1989-04-01,0.1969
+1989-05-01,0.1972
+1989-06-01,0.2005
+1989-07-01,0.2014
+1989-08-01,0.2061
+1989-09-01,0.2085
+1989-10-01,0.2120
+1989-11-01,0.2130
+1989-12-01,0.2146
+1990-01-01,0.2166
+1990-02-01,0.2196
+1990-03-01,0.2228
+1990-04-01,0.2239
+1990-05-01,0.2240
+1990-06-01,0.2257
+1990-07-01,0.2254
+1990-08-01,0.2268
+1990-09-01,0.2304
+1990-10-01,0.2312
+1990-11-01,0.2341
+1990-12-01,0.2355
+1991-01-01,0.2383
+1991-02-01,0.2431
+1991-03-01,0.2458
+1991-04-01,0.2474
+1991-05-01,0.2526
+1991-06-01,0.2511
+1991-07-01,0.2553
+1991-08-01,0.2580
+1991-09-01,0.2570
+1991-10-01,0.2601
+1991-11-01,0.2622
+1991-12-01,0.2668
+1992-01-01,0.2749
+1992-02-01,0.2776
+1992-03-01,0.2807
+1992-04-01,0.2845
+1992-05-01,0.2885
+1992-06-01,0.2980
+1992-07-01,0.3058
+1992-08-01,0.3086
+1992-09-01,0.3145
+1992-10-01,0.3235
+1992-11-01,0.3305
+1992-12-01,0.3308
+1993-01-01,0.3278
+1993-02-01,0.3314
+1993-03-01,0.3347
+1993-04-01,0.3358
+1993-05-01,0.3397
+1993-06-01,0.3457
+1993-07-01,0.3473
+1993-08-01,0.3514
+1993-09-01,0.3537
+1993-10-01,0.3565
+1993-11-01,0.3600
+1993-12-01,0.3690
+1994-01-01,0.3816
+1994-02-01,0.3872
+1994-03-01,0.4032
+1994-04-01,0.4225
+1994-05-01,0.4349
+1994-06-01,0.4418
+1994-07-01,0.4534
+1994-08-01,0.4663
+1994-09-01,0.4825
+1994-10-01,0.4979
+1994-11-01,0.5126
+1994-12-01,0.5317
+1995-01-01,0.5454
+1995-02-01,0.5605
+1995-03-01,0.5842
+1995-04-01,0.6011
+1995-05-01,0.6214
+1995-06-01,0.6368
+1995-07-01,0.6424
+1995-08-01,0.6745
+1995-09-01,0.7092
+1995-10-01,0.7286
+1995-11-01,0.7471
+1995-12-01,0.7843
+1996-01-01,0.8246
+1996-02-01,0.8705
+1996-03-01,0.8956
+1996-04-01,0.9159
+1996-05-01,0.9455
+1996-06-01,0.9683
+1996-07-01,1.0012
+1996-08-01,1.0385
+1996-09-01,1.0798
+1996-10-01,1.1305
+1996-11-01,1.1627
+1996-12-01,1.1864
+1997-01-01,1.2177
+1997-02-01,1.2823
+1997-03-01,1.3350
+1997-04-01,1.3751
+1997-05-01,1.4356
+1997-06-01,1.4749
+1997-07-01,1.5076
+1997-08-01,1.5858
+1997-09-01,1.6612
+1997-10-01,1.7105
+1997-11-01,1.7683
+1997-12-01,1.8106
+1998-01-01,1.8587
+1998-02-01,1.8645
+1998-03-01,1.9055
+1998-04-01,1.9816
+1998-05-01,2.0086
+1998-06-01,2.0954
+1998-07-01,2.2108
+1998-08-01,2.3209
+1998-09-01,2.4592
+1998-10-01,2.5894
+1998-11-01,2.6862
+1998-12-01,2.8062
+1999-01-01,2.9308
+1999-02-01,3.0877
+1999-03-01,3.2117
+1999-04-01,3.3511
+1999-05-01,3.4566
+1999-06-01,3.6080
+1999-07-01,3.8399
+1999-08-01,3.8044
+1999-09-01,3.7943
+1999-10-01,3.9056
+1999-11-01,4.0611
+1999-12-01,4.1691
+2000-01-01,4.2907
+2000-02-01,4.4051
+2000-03-01,4.6126
+2000-04-01,4.8527
+2000-05-01,5.0906
+2000-06-01,5.3047
+2000-07-01,5.5977
+2000-08-01,5.6793
+2000-09-01,5.7840
+2000-10-01,5.9053
+2000-11-01,6.1675
+2000-12-01,6.3455
+2001-01-01,6.2545
+2001-02-01,6.2164
+2001-03-01,6.2648
+2001-04-01,6.1505
+2001-05-01,6.0590
+2001-06-01,5.9726
+2001-07-01,5.7242
+2001-08-01,5.7994
+2001-09-01,5.9341
+2001-10-01,6.0401
+2001-11-01,5.9709
+2001-12-01,6.2624
+2002-01-01,6.3652
+2002-02-01,6.6204
+2002-03-01,6.7673
+2002-04-01,6.9642
+2002-05-01,7.0574
+2002-06-01,7.1777
+2002-07-01,7.2719
+2002-08-01,7.3983
+2002-09-01,7.4654
+2002-10-01,7.5458
+2002-11-01,7.6247
+2002-12-01,7.6748
+2003-01-01,7.9496
+2003-02-01,8.2472
+2003-03-01,8.3740
+2003-04-01,8.5722
+2003-05-01,8.8436
+2003-06-01,9.1931
+2003-07-01,9.6386
+2003-08-01,9.9077
+2003-09-01,10.3130
+2003-10-01,10.7265
+2003-11-01,11.0334
+2003-12-01,11.0494
+2004-01-01,11.2757
+2004-02-01,11.5446
+2004-03-01,11.8429
+2004-04-01,11.9831
+2004-05-01,12.2461
+2004-06-01,12.3350
+2004-07-01,12.2827
+2004-08-01,12.3794
+2004-09-01,12.6101
+2004-10-01,12.7194
+2004-11-01,12.7719
+2004-12-01,13.0246
+2005-01-01,13.5172
+2005-02-01,13.9247
+2005-03-01,14.1610
+2005-04-01,14.5722
+2005-05-01,14.7986
+2005-06-01,14.9347
+2005-07-01,15.1753
+2005-08-01,15.5804
+2005-09-01,16.0888
+2005-10-01,16.3906
+2005-11-01,16.4575
+2005-12-01,16.6100
+2006-01-01,16.7669
+2006-02-01,16.9737
+2006-03-01,16.8527
+2006-04-01,16.7264
+2006-05-01,16.8293
+2006-06-01,16.8944
+2006-07-01,16.9305
+2006-08-01,17.4912
+2006-09-01,17.9524
+2006-10-01,18.2348
+2006-11-01,18.4772
+2006-12-01,18.6777
+2007-01-01,18.8367
+2007-02-01,19.1505
+2007-03-01,19.8938
+2007-04-01,20.6609
+2007-05-01,21.0901
+2007-06-01,21.7241
+2007-07-01,22.5452
+2007-08-01,22.9518
+2007-09-01,23.4946
+2007-10-01,24.5471
+2007-11-01,25.4665
+2007-12-01,26.3694
+2008-01-01,26.5330
+2008-02-01,27.4639
+2008-03-01,28.3611
+2008-04-01,28.4600
+2008-05-01,28.7670
+2008-06-01,28.8645
+2008-07-01,28.0610
+2008-08-01,27.7048
+2008-09-01,27.0664
+2008-10-01,25.1465
+2008-11-01,22.6251
+2008-12-01,20.1355
+2009-01-01,19.5930
+2009-02-01,20.0924
+2009-03-01,20.8308
+2009-04-01,21.2907
+2009-05-01,21.8904
+2009-06-01,22.5074
+2009-07-01,23.6207
+2009-08-01,24.3664
+2009-09-01,25.5491
+2009-10-01,26.5583
+2009-11-01,27.5194
+2009-12-01,27.7637
+2010-01-01,29.1237
+2010-02-01,30.6615
+2010-03-01,32.1465
+2010-04-01,33.3259
+2010-05-01,34.2089
+2010-06-01,34.4890
+2010-07-01,35.1081
+2010-08-01,35.7809
+2010-09-01,36.3542
+2010-10-01,36.8933
+2010-11-01,38.1513
+2010-12-01,39.8362
+2011-01-01,40.8594
+2011-02-01,41.1364
+2011-03-01,40.9717
+2011-04-01,40.9325
+2011-05-01,41.2841
+2011-06-01,41.5726
+2011-07-01,41.1871
+2011-08-01,42.2047
+2011-09-01,42.1448
+2011-10-01,41.9619
+2011-11-01,42.5279
+2011-12-01,43.0884
+2012-01-01,43.6273
+2012-02-01,44.5581
+2012-03-01,45.0121
+2012-04-01,45.4507
+2012-05-01,46.0767
+2012-06-01,46.7198
+2012-07-01,46.3488
+2012-08-01,45.7376
+2012-09-01,46.5701
+2012-10-01,47.4161
+2012-11-01,47.1300
+2012-12-01,47.3146
+2013-01-01,47.6819
+2013-02-01,47.4354
+2013-03-01,47.9369
+2013-04-01,48.8722
+2013-05-01,49.5479
+2013-06-01,50.2898
+2013-07-01,51.2682
+2013-08-01,52.0846
+2013-09-01,52.5937
+2013-10-01,53.9917
+2013-11-01,55.2453
+2013-12-01,55.9523
+2014-01-01,56.8905
+2014-02-01,58.5080
+2014-03-01,59.8529
+2014-04-01,61.0874
+2014-05-01,62.5259
+2014-06-01,62.9118
+2014-07-01,63.1841
+2014-08-01,63.2473
+2014-09-01,63.3843
+2014-10-01,63.3301
+2014-11-01,63.1819
+2014-12-01,63.1866
+2015-01-01,63.2420
+2015-02-01,62.7807
+2015-03-01,62.0577
+2015-04-01,61.5969
+2015-05-01,61.1549
+2015-06-01,61.4922
+2015-07-01,61.1058
+2015-08-01,61.4680
+2015-09-01,61.8003
+2015-10-01,61.9023
+2015-11-01,62.0551
+2015-12-01,62.8954
+2016-01-01,62.2906
+2016-02-01,62.7790
+2016-03-01,63.2488
+2016-04-01,63.8552
+2016-05-01,64.6615
+2016-06-01,65.7084
+2016-07-01,67.4768
+2016-08-01,68.3912
+2016-09-01,69.9067
+2016-10-01,71.0938
+2016-11-01,72.0740
+2016-12-01,73.0031
+2017-01-01,73.5728
+2017-02-01,74.6022
+2017-03-01,75.5428
+2017-04-01,78.6064
+2017-05-01,78.5379
+2017-06-01,77.1320
+2017-07-01,75.9495
+2017-08-01,75.7137
+2017-09-01,75.9516
+2017-10-01,76.6696
+2017-11-01,77.4799
+2017-12-01,78.6369
+2018-01-01,80.0845
+2018-02-01,80.5669
+2018-03-01,80.5331
+2018-04-01,80.7908
+2018-05-01,80.4101
+2018-06-01,80.8260
+2018-07-01,80.9924
+2018-08-01,81.8988
+2018-09-01,82.6884
+2018-10-01,82.4206
+2018-11-01,80.7786
+2018-12-01,80.5132
+2019-01-01,81.7076
+2019-02-01,81.9262
+2019-03-01,81.6206
+2019-04-01,81.1974
+2019-05-01,80.9003
+2019-06-01,81.1238
+2019-07-01,81.2948
+2019-08-01,82.6907
+2019-09-01,82.7469
+2019-10-01,82.9495
+2019-11-01,83.8915
+2019-12-01,85.4284
+2020-01-01,85.5738
+2020-02-01,84.9785
+2020-03-01,85.5771
+2020-04-01,83.4757
+2020-05-01,83.3274
+2020-06-01,84.9226
+2020-07-01,86.1977
+2020-08-01,85.8945
+2020-09-01,87.6064
+2020-10-01,89.2722
+2020-11-01,89.7343
+2020-12-01,90.4702
+<mark id="IPG3344S/589">2021-01-01,91.9838</mark>
+<mark id="IPG3344S/590">2021-02-01,92.4874</mark>
+<mark id="IPG3344S/591">2021-03-01,94.3293</mark>
+<mark id="IPG3344S/592">2021-04-01,91.1074</mark>
+<mark id="IPG3344S/593">2021-05-01,92.3996</mark>
+<mark id="IPG3344S/594">2021-06-01,90.5939</mark>
+<mark id="IPG3344S/595">2021-07-01,94.1381</mark>
+<mark id="IPG3344S/596">2021-08-01,92.5203</mark>
+<mark id="IPG3344S/597">2021-09-01,91.2168</mark>
+<mark id="IPG3344S/598">2021-10-01,91.1211</mark>
+<mark id="IPG3344S/599">2021-11-01,91.8926</mark>
+<mark id="IPG3344S/600">2021-12-01,93.6421</mark>
+<mark id="IPG3344S/601">2022-01-01,93.6420</mark>
+<mark id="IPG3344S/602">2022-02-01,96.3501</mark>
+<mark id="IPG3344S/603">2022-03-01,97.5074</mark>
+<mark id="IPG3344S/604">2022-04-01,97.7308</mark>
+<mark id="IPG3344S/605">2022-05-01,99.6182</mark>
+<mark id="IPG3344S/606">2022-06-01,102.2605</mark>
+<mark id="IPG3344S/607">2022-07-01,102.8619</mark>
+<mark id="IPG3344S/608">2022-08-01,103.2095</mark>
+<mark id="IPG3344S/609">2022-09-01,103.2620</mark>
+<mark id="IPG3344S/610">2022-10-01,101.4346</mark>
+<mark id="IPG3344S/611">2022-11-01,101.9801</mark>
+<mark id="IPG3344S/612">2022-12-01,100.1429</mark>
+<mark id="IPG3344S/613">2023-01-01,98.3226</mark>
+<mark id="IPG3344S/614">2023-02-01,98.7086</mark>
+<mark id="IPG3344S/615">2023-03-01,100.1009</mark>
+<mark id="IPG3344S/616">2023-04-01,102.1933</mark>
+<mark id="IPG3344S/617">2023-05-01,102.6959</mark>
+<mark id="IPG3344S/618">2023-06-01,101.9960</mark>
+<mark id="IPG3344S/619">2023-07-01,105.8308</mark>
+<mark id="IPG3344S/620">2023-08-01,105.1752</mark>
+<mark id="IPG3344S/621">2023-09-01,104.6651</mark>
+<mark id="IPG3344S/622">2023-10-01,106.0592</mark>
+<mark id="IPG3344S/623">2023-11-01,106.4215</mark>
+<mark id="IPG3344S/624">2023-12-01,107.3157</mark>
+<mark id="IPG3344S/625">2024-01-01,106.8891</mark>
+<mark id="IPG3344S/626">2024-02-01,106.5316</mark>
+<mark id="IPG3344S/627">2024-03-01,106.7493</mark>
+<mark id="IPG3344S/628">2024-04-01,112.2066</mark>
+<mark id="IPG3344S/629">2024-05-01,110.1360</mark>
+<mark id="IPG3344S/630">2024-06-01,109.9426</mark>
+<mark id="IPG3344S/631">2024-07-01,109.2760</mark>
+<mark id="IPG3344S/632">2024-08-01,113.0463</mark>
+<mark id="IPG3344S/633">2024-09-01,108.7822</mark>
+<mark id="IPG3344S/634">2024-10-01,111.5226</mark>
+<mark id="IPG3344S/635">2024-11-01,111.2621</mark>
+<mark id="IPG3344S/636">2024-12-01,111.2953</mark>
+<mark id="IPG3344S/637">2025-01-01,117.0196</mark>
+<mark id="IPG3344S/638">2025-02-01,117.7930</mark>
+<mark id="IPG3344S/639">2025-03-01,115.8327</mark>
+<mark id="IPG3344S/640">2025-04-01,118.2013</mark>
+<mark id="IPG3344S/641">2025-05-01,117.5206</mark>
+<mark id="IPG3344S/642">2025-06-01,113.4058</mark>
+<mark id="IPG3344S/643">2025-07-01,120.9049</mark>
+<mark id="IPG3344S/644">2025-08-01,119.3835</mark>
+<mark id="IPG3344S/645">2025-09-01,116.5745</mark>
+<mark id="IPG3344S/646">2025-10-01,120.0897</mark>
+<mark id="IPG3344S/647">2025-11-01,120.6985</mark>
+<mark id="IPG3344S/648">2025-12-01,121.3195</mark>
+<mark id="IPG3344S/649">2026-01-01,125.1587</mark>
+<mark id="IPG3344S/650">2026-02-01,123.4595</mark>
+<mark id="IPG3344S/651">2026-03-01,120.6844</mark>
+<mark id="IPG3344S/652">2026-04-01,122.4359</mark>
+<mark id="IPG3344S/653">2026-05-01,126.6666</mark>
+<mark id="IPG3344S/654">2026-06-01,127.4866</mark>
+<mark id="IPG3344S/655">2026-07-01,131.1112</mark>
+<mark id="IPG3344S/656">2026-08-01,132.3969</mark>
+<mark id="IPG3344S/657">2026-09-01,131.6223</mark>
+<mark id="IPG3344S/658">2026-10-01,136.2966</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>
