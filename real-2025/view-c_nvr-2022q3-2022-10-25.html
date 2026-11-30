@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending September 2022 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036271"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending September 2022</h1><div class="wkv"><div class="k">Source</div><div>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending September 2022</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_nvr/c_nvr-2022q3-2022-10-25.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>05667dcb8a04b8bb5b0a32181992418f65e64115c4307db31069417ad52f1b93</code></div><div class="k">Size</div><div>13,123 bytes</div><div class="k">The file</div><div><a href="sources/c_nvr-2022q3-2022-10-25.txt" target="_blank" rel="noopener">c_nvr-2022q3-2022-10-25.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_nvr-2022q3-2022-10-25/production">Homes closed in the quarter (number of homes): 5,949</a> <span class="key">→ production of Nvr Inc, 2022-07 to 2022-09</span></li><li><a href="#c_nvr-2022q3-2022-10-25/backlog">Backlog at quarter end, dollar value (in billions of dollars): $5.09 billion</a> <span class="key">→ backlog of Nvr Inc, end of 2022-09</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+q32022ex991_earningsrelease.htm
+EX-99.1
+
+Document
+
+Exhibit 99.1
+NVR, INC. ANNOUNCES THIRD QUARTER RESULTS
+
+October 25, 2022, Reston, VA—NVR, Inc. (NYSE: NVR) , one of the nation’s largest homebuilding and mortgage banking companies, announced net income for its third quarter ended September 30, 2022 of $411.4 million, or $118.51 per diluted share. Net income and diluted earnings per share for the third quarter ended September 30, 2022 increased 24% and 37%, respectively, when compared to 2021 third quarter net income of $332.1 million, or $86.44 per diluted share. Consolidated revenues for the third quarter of 2022 totaled $2.78 billion, which increased 16% from $2.40 billion in the third quarter of 2021.
+For the nine months ended September 30, 2022, consolidated revenues were $7.81 billion, a 16% increase from $6.72 billion reported in 2021. Net income for the nine months ended September 30, 2022 was $1.27 billion, an increase of 41% when compared to net income for the nine months ended September 30, 2021 of $902.1 million. Diluted earnings per share for the nine months ended September 30, 2022 was $358.61, an increase of 55% from $231.75 per diluted share for 2021.
+Homebuilding
+New orders in the third quarter of 2022 decreased by 15% to 4,421 units, when compared to 5,201 units in the third quarter of 2021. The average sales price of new orders in the third quarter of 2022 was $453,400, an increase of 3% when compared with the third quarter of 2021. The cancellation rate in the third quarter of 2022 was 15% compared to 9% in the third quarter of 2021. Settlements in the third quarter of 2022 increased by 5% to 5,949 units, compared to 5,683 units in the third quarter of 2021. The average settlement price in the third quarter of 2022 was $460,500, an increase of 12% from the third quarter of 2021. Our backlog of homes sold but not settled as of September 30, 2022 decreased on a unit basis by 11% to 10,758 units and decreased on a dollar basis by 5% to <mark id="c_nvr-2022q3-2022-10-25/backlog">$5.09 billion</mark> when compared to the respective backlog unit and dollar balances as of September 30, 2021.
+Homebuilding revenues of $2.74 billion in the third quarter of 2022 increased by 17% compared to homebuilding revenues of $2.34 billion in the third quarter of 2021. Gross profit margin in the third quarter of 2022 increased to 23.6%, compared to 22.2% in the third quarter of 2021. Income before tax from the homebuilding segment totaled $520.9 million in the third quarter of 2022, an increase of 32% when compared to the third quarter of 2021.
+Mortgage Banking
+Mortgage closed loan production in the third quarter of 2022 totaled $1.66 billion, an increase of 2% when compared to the third quarter of 2021. Income before tax from the mortgage banking segment totaled $17.6 million in the third quarter of 2022, a decrease of 55% when compared to $39.0 million in the third quarter of 2021. This decrease was primarily attributable to a decrease in secondary marketing gains.
+Effective Tax Rate
+Our effective tax rate for the three and nine months ended September 30, 2022 was 23.6% and 24.3%, respectively, compared to 23.5% and 22.5% for the three and nine months ended September 30, 2021, respectively. The increase in the effective tax rate for the nine month period in 2022 is primarily attributable to a lower income tax benefit recognized for excess tax benefits from stock option exercises, which totaled $27.7 million for the nine month period ended September 30, 2022, compared to $37.8 million for the nine month period ended September 30, 2021.
+1
+
+About NVR
+NVR, Inc. operates in two business segments: homebuilding and mortgage banking. The homebuilding segment sells and builds homes under the Ryan Homes, NVHomes and Heartland Homes trade names, and operates in thirty-five metropolitan areas in fifteen states and Washington, D.C. For more information about NVR, Inc. and its brands, see www.nvrinc.com, www.ryanhomes.com, www.nvhomes.com and www.heartlandluxuryhomes.com.
+Some of the statements in this release made by the Company constitute “forward-looking statements” within the meaning of the Private Securities Litigation Reform Act of 1995, Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended. Certain, but not necessarily all, of such forward-looking statements can be identified by the use of forward-looking terminology, such as “believes,” “expects,” “may,” “will,” “should” or “anticipates” or the negative thereof or other comparable terminology. All statements other than of historical facts are forward-looking statements. Forward-looking statements contained in this document may include those regarding market trends, NVR’s financial position, business strategy, the outcome of pending litigation, investigations or similar contingencies, projected plans and objectives of management for future operations. Such forward-looking statements involve known and unknown risks, uncertainties and other factors that may cause the actual results or performance of NVR to be materially different from future results, performance or achievements expressed or implied by the forward-looking statements. Such risk factors include, but are not limited to the following: the impact of COVID-19 on the economy and related supply chain disruptions; general economic and business conditions (on both a national and regional level); interest rate changes; access to suitable financing by NVR and NVR’s customers; increased regulation in the mortgage banking industry; the ability of our mortgage banking subsidiary to sell loans it originates into the secondary market; competition; the availability and cost of land and other raw materials used by NVR in its homebuilding operations; shortages of labor; weather related slow-downs; building moratoriums; governmental regulation; fluctuation and volatility of stock and other financial markets; mortgage financing availability; and other factors over which NVR has little or no control. NVR undertakes no obligation to update such forward-looking statements except as required by law.
+2
+
+NVR, Inc.
+Consolidated Statements of Income
+(in thousands, except per share data)
+(unaudited)
+
+Three Months Ended September 30, | Nine Months Ended September 30,
+2022 | 2021 | 2022 | 2021
+Homebuilding:
+Revenues | 2,739,445 | 2,336,615 | 7,658,734 | 6,524,886
+Other income | 10,211 | 1,496 | 15,446 | 4,714
+Cost of sales | (2,092,457) | (1,817,939) | (5,668,549) | (5,117,065)
+Selling, general and administrative | (129,416) | (112,226) | (391,358) | (347,051)
+Operating income | 527,783 | 407,946 | 1,614,273 | 1,065,484
+Interest expense | (6,854) | (12,838) | (31,510) | (38,694)
+Homebuilding income | 520,929 | 395,108 | 1,582,763 | 1,026,790
+Mortgage Banking:
+Mortgage banking fees | 37,455 | 59,025 | 155,518 | 195,798
+Interest income | 3,437 | 2,336 | 8,283 | 6,577
+Other income | 1,294 | 1,022 | 3,669 | 2,877
+General and administrative | (24,252) | (22,959) | (70,646) | (67,228)
+Interest expense | (348) | (405) | (1,115) | (1,216)
+Mortgage banking income | 17,586 | 39,019 | 95,709 | 136,808
+Income before taxes | 538,515 | 434,127 | 1,678,472 | 1,163,598
+Income tax expense | (127,122) | (102,046) | (407,665) | (261,460)
+Net income | 411,393 | 332,081 | 1,270,807 | 902,138
+Basic earnings per share | 125.97 | 93.25 | 383.68 | 249.30
+Diluted earnings per share | 118.51 | 86.44 | 358.61 | 231.75
+Basic weighted average shares outstanding | 3,266 | 3,561 | 3,312 | 3,619
+Diluted weighted average shares outstanding | 3,471 | 3,842 | 3,544 | 3,893
+
+3
+
+NVR, Inc.
+Consolidated Balance Sheets
+(in thousands, except share and per share data)
+(unaudited)
+September 30, 2022 | December 31, 2021
+ASSETS
+Homebuilding:
+Cash and cash equivalents | 1,748,506 | 2,545,069
+Restricted cash | 51,239 | 60,730
+Receivables | 28,378 | 18,552
+Inventory:
+Lots and housing units, covered under sales agreements with customers | 1,931,639 | 1,777,862
+Unsold lots and housing units | 194,882 | 127,434
+Land under development | 15,230 | 12,147
+Building materials and other | 28,698 | 29,923
+2,170,449 | 1,947,366
+Contract land deposits, net | 521,572 | 497,139
+Property, plant and equipment, net | 55,982 | 56,979
+Operating lease right-of-use assets | 69,933 | 59,010
+Reorganization value in excess of amounts allocable to identifiable assets, net | 41,580 | 41,580
+Other assets | 230,255 | 229,018
+4,917,894 | 5,455,443
+Mortgage Banking:
+Cash and cash equivalents | 18,431 | 28,398
+Restricted cash | 2,924 | 2,519
+Mortgage loans held for sale, net | 316,094 | 302,192
+Property and equipment, net | 3,250 | 3,658
+Operating lease right-of-use assets | 14,534 | 9,758
+Reorganization value in excess of amounts allocable to identifiable assets, net | 7,347 | 7,347
+Other assets | 109,060 | 25,160
+471,640 | 379,032
+Total assets | 5,389,534 | 5,834,475
+
+4
+
+NVR, Inc.
+Consolidated Balance Sheets (Continued)
+(in thousands, except share and per share data)
+(unaudited)
+September 30, 2022 | December 31, 2021
+LIABILITIES AND SHAREHOLDERS&#x27; EQUITY
+Homebuilding:
+Accounts payable | 393,941 | 336,560
+Accrued expenses and other liabilities | 427,072 | 435,860
+Customer deposits | 376,160 | 417,463
+Operating lease liabilities | 74,670 | 64,128
+Senior notes | 915,346 | 1,516,255
+2,187,189 | 2,770,266
+Mortgage Banking:
+Accounts payable and other liabilities | 102,101 | 51,394
+Operating lease liabilities | 15,405 | 10,437
+117,506 | 61,831
+Total liabilities | 2,304,695 | 2,832,097
+Commitments and contingencies
+Shareholders&#x27; equity:
+Common stock, $0.01 par value; 60,000,000 shares authorized; 20,555,330 shares issued as of both September 30, 2022 and December 31, 2021 | 206 | 206
+Additional paid-in capital | 2,538,812 | 2,378,191
+Deferred compensation trust – 106,697 shares of NVR, Inc. common stock as of both September 30, 2022 and December 31, 2021 | (16,710) | (16,710)
+Deferred compensation liability | 16,710 | 16,710
+Retained earnings | 11,318,646 | 10,047,839
+Less treasury stock at cost – 17,343,353 and 17,107,889 shares as of September 30, 2022 and December 31, 2021, respectively | (10,772,825) | (9,423,858)
+Total shareholders&#x27; equity | 3,084,839 | 3,002,378
+Total liabilities and shareholders&#x27; equity | 5,389,534 | 5,834,475
+
+5
+
+NVR, Inc.
+Operating Activity
+(dollars in thousands)
+(unaudited)
+Three Months Ended September 30, | Nine Months Ended September 30,
+2022 | 2021 | 2022 | 2021
+Units | Average Price | Units | Average Price | Units | Average Price | Units | Average Price
+New orders, net of cancellations:
+Mid Atlantic (1) | 1,813 | 516.2 | 2,024 | 523.7 | 5,980 | 527.1 | 6,405 | 519.8
+North East (2) | 348 | 510.5 | 403 | 496.7 | 1,249 | 512.7 | 1,237 | 489.7
+Mid East (3) | 955 | 406.7 | 1,190 | 376.8 | 3,603 | 404.4 | 4,305 | 365.4
+South East (4) | 1,305 | 385.0 | 1,584 | 372.9 | 4,179 | 410.2 | 5,089 | 356.2
+Total | 4,421 | 453.4 | 5,201 | 442.0 | 15,011 | 463.9 | 17,036 | 429.8
+Three Months Ended September 30, | Nine Months Ended September 30,
+2022 | 2021 | 2022 | 2021
+Units | Average Price | Units | Average Price | Units | Average Price | Units | Average Price
+Settlements:
+Mid Atlantic (1) | 2,417 | 530.6 | 2,177 | 497.3 | 6,889 | 527.3 | 6,411 | 478.4
+North East (2) | 487 | 513.5 | 455 | 468.3 | 1,307 | 507.3 | 1,260 | 451.2
+Mid East (3) | 1,468 | 388.3 | 1,430 | 351.8 | 4,034 | 384.8 | 4,097 | 343.2
+South East (4) | 1,577 | 403.9 | 1,621 | 331.6 | 4,753 | 381.0 | 4,672 | 317.3
+Total | 5,949 | 460.5 | 5,683 | 411.1 | 16,983 | 450.9 | 16,440 | 396.9
+
+As of September 30,
+2022 | 2021
+Units | Average Price | Units | Average Price
+Backlog:
+Mid Atlantic (1) | 4,009 | 536.2 | 4,473 | 530.3
+North East (2) | 911 | 519.1 | 927 | 499.0
+Mid East (3) | 2,596 | 407.8 | 3,082 | 375.4
+South East (4) | 3,242 | 433.5 | 3,663 | 377.0
+Total | 10,758 | 472.8 | 12,145 | 442.4
+
+6
+
+NVR, Inc.
+Operating Activity (Continued)
+(dollars in thousands)
+(unaudited)
+Three Months Ended September 30, | Nine Months Ended September 30,
+2022 | 2021 | 2022 | 2021
+Average active communities:
+Mid Atlantic (1) | 164 | 151 | 157 | 154
+North East (2) | 37 | 34 | 36 | 34
+Mid East (3) | 126 | 125 | 126 | 130
+South East (4) | 96 | 104 | 92 | 108
+Total | 423 | 414 | 411 | 426
+Three Months Ended September 30, | Nine Months Ended September 30,
+2022 | 2021 | 2022 | 2021
+Homebuilding data:
+New order cancellation rate | 15.0 | 9.2 | 13.0 | 9.1
+Lots controlled at end of period | 131,400 | 118,600
+Mortgage banking data:
+Loan closings | 1,656,187 | 1,615,880 | 4,788,751 | 4,593,854
+Capture rate | 81 | 88 | 84 | 89
+Common stock information:
+Shares outstanding at end of period | 3,211,977 | 3,512,686
+Number of shares repurchased | 88,016 | 79,620 | 295,148 | 244,595
+Aggregate cost of shares repurchased | 368,490 | 398,488 | 1,384,193 | 1,152,855
+
+(1) | Maryland, Virginia, West Virginia, Delaware and Washington, D.C.
+(2) | New Jersey and Eastern Pennsylvania
+(3) | New York, Ohio, Western Pennsylvania, Indiana and Illinois
+(4) | North Carolina, South Carolina, Tennessee, Florida and Georgia
+Investor Relations Contact:
+Curt McKay
+(703) 956-4058
+ir@nvrinc.com
+
+7</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

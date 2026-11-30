@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kb Home: A homebuilder&#x27;s quarterly earnings release, period ending June 2021 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036271"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Kb Home: A homebuilder&#x27;s quarterly earnings release, period ending June 2021</h1><div class="wkv"><div class="k">Source</div><div>Kb Home: A homebuilder&#x27;s quarterly earnings release, period ending June 2021</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_kbh/c_kbh-2021q2-2021-09-22.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>bfc28f3b3069387ba0f89f2ad64c312a448fa541080c99d5e88e1c09bd569650</code></div><div class="k">Size</div><div>25,644 bytes</div><div class="k">The file</div><div><a href="sources/c_kbh-2021q2-2021-09-22.txt" target="_blank" rel="noopener">c_kbh-2021q2-2021-09-22.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_kbh-2021q2-2021-09-22/production">Homes closed in the quarter (number of homes): 3,425</a> <span class="key">(outside the window)</span></li><li><a href="#c_kbh-2021q2-2021-09-22/backlog">Backlog at quarter end, dollar value (in thousands of dollars): 4,842,467</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+exh991kbh-earningsrelease0.htm
+EX-99.1
+
+Document
+Exhibit 99.1
+
+FOR RELEASE, Wednesday, September 22, 2021 | For Further Information:
+1:10 p.m. Pacific Time | Jill Peters, Investor Relations Contact
+(310) 893-7456 or jpeters@kbhome.com
+Cara Kane, Media Contact
+(321) 299-6844 or ckane@kbhome.com
+
+KB HOME REPORTS 2021 THIRD QUARTER RESULTS
+Revenues Totaled $1.47 Billion, Up 47%; Diluted Earnings Per Share Grew 93% to $1.60
+Operating Income Margin Improved 270 Basis Points to 11.6%; Gross Margin Expanded to 21.5%
+Net Order Value Up 22% to $2.01 Billion; Ending Backlog Value Increased 89% to $4.84 Billion
+Repurchased 4.7 Million Shares, or 5.1% of its Outstanding Shares, for $188.2 Million
+
+LOS ANGELES (September 22, 2021) — KB Home (NYSE: KBH) today reported results for its third quarter ended August 31, 2021.
+“We produced significant year-over-year growth in a number of key metrics during the third quarter, highlighted by our operating income margin increasing to 12.1%, excluding inventory-related charges. We continue to effectively balance pace, price and starts, with a focus on optimizing our assets while growing our scale and expanding our gross margin,” said Jeffrey Mezger, Chairman, President and Chief Executive Officer. “While our third quarter deliveries were impacted by the ongoing industry-wide supply chain issues and labor shortages that have extended build times, we are working through solutions to mitigate the issues and stabilize our construction times.”
+“As we approach the end of our 2021 fiscal year, we expect that our increased scale at a higher profitability level will generate a return on equity of approximately 20% for the year. Looking ahead to 2022, we anticipate another year of profitable growth. With a sizable increase in our backlog value and projected increases in community count and margins, we expect a meaningful expansion of our return on equity that will be further enhanced by the $188 million we returned to stockholders through recent share repurchases.”
+Three Months Ended August 31, 2021 (comparisons on a year-over-year basis)
+• Revenues grew 47% to $1.47 billion, their highest third-quarter level in 14 years.
+• Homes delivered increased 35% to 3,425.
+• Average selling price rose 11% to $426,800.
+• Homebuilding operating income grew 91% to $169.9 million. The homebuilding operating income margin expanded 270 basis points to 11.6%. Excluding inventory-related charges of $6.7 million in the current quarter and $6.9 million in the year-earlier quarter, this metric improved to 12.1% from 9.6%.
+◦ The housing gross profit margin expanded 160 basis points to 21.5%. Excluding inventory-related charges, the housing gross profit margin improved to 22.0% from 20.6%.
+▪ The housing gross profit margin improvement mainly reflected a favorable pricing environment due to strong demand and the limited supply of available homes for sale, and lower relative amortization of previously capitalized interest.
+
+▪ Adjusted housing gross profit margin, a metric that excludes inventory-related charges and the amortization of previously capitalized interest, increased to 24.5% from 23.7%.
+◦ Selling, general and administrative expenses as a percentage of housing revenues improved to 9.9% from 11.0%, primarily reflecting increased operating leverage due to higher revenues, partly offset by higher costs associated with certain performance-based employee compensation plans, as well as expenses to support current and expected growth.
+• Total pretax income grew 72% to $174.2 million, inclusive of a $5.1 million loss on early extinguishment of debt, as previously reported, which is described further below. As a percentage of revenues, pretax income increased 180 basis points to 11.9%.
+• The Company’s income tax expense and effective tax rate were $24.1 million and approximately 14%, respectively, compared to income tax expense of $22.9 million and an effective tax rate of approximately 23%. The lower effective tax rate primarily reflected an increase in federal energy tax credits the Company earned from building energy efficient homes.
+• Net income of $150.1 million and diluted earnings per share of $1.60 increased 91% and 93%, respectively.
+Nine Months Ended August 31, 2021 (comparisons on a year-over-year basis)
+• Homes delivered increased 26% to 9,793.
+• Average selling price rose to $412,000, up 8%.
+• Revenues of $4.05 billion were up 35%.
+• Pretax income grew 98% to $471.4 million.
+• Net income increased 105% to $390.5 million and diluted earnings per share rose 103% to $4.11.
+Backlog and Net Orders (comparisons on a year-over-year basis)
+• Ending backlog value expanded 89% to $4.84 billion, the Company’s highest third-quarter level since 2006, driven by strong increases in each of the Company’s four regions, ranging from 70% in the West Coast to 140% in the Southeast. Ending backlog grew 58% to 10,694 homes.
+• Net order value increased by $365.4 million, or 22%, to $2.01 billion, reflecting a 26% increase in the overall average selling price of net orders to $491,800, partly offset by a 3% decrease in net orders to 4,085. While net orders per community remained strong, the Company’s total net orders decreased due to a lower average community count in the current period.
+◦ The cancellation rate as a percentage of gross orders for the quarter improved to 9% from 17%.
+• Reflecting strong housing demand, average monthly net orders per community increased to 6.6 from 5.9, even as the Company strategically paced lot releases to enhance margins and align with current production capacity.
+• The Company’s average community count decreased 14% to 205, and its ending community count declined 9% to 210. On a sequential basis, the Company’s average community count held steady, and its ending community count increased 5%.
+Balance Sheet as of August 31, 2021 (comparisons to November 30, 2020)
+• The Company’s cash and cash equivalents totaled $350.1 million, compared to $681.2 million, mainly reflecting substantial investments in land and land development through the first nine months of 2021,
+2
+
+as well as the early redemption of debt and share repurchases in the current quarter. Partly offsetting these outflows were cash generated from operations and proceeds from the current-quarter issuance of senior notes.
+◦ The Company had total liquidity of $1.14 billion, including cash and cash equivalents and $791.4 million of available capacity under its unsecured revolving credit facility.
+• Inventories increased 19% to $4.66 billion.
+◦ Investments in land acquisition and development for the nine months ended August 31, 2021 rose 83% to $1.91 billion, compared to $1.04 billion for the year-earlier period.
+◦ The Company’s lots owned or under contract increased to 80,964, up 21% from November 30, 2020 and 34% year over year.
+▪ Of the Company’s total lots, approximately 58% were owned and 42% were under contract.
+▪ The Company’s 46,755 owned lots represented a supply of approximately 3.7 years, based on homes delivered in the trailing 12 months.
+• Notes payable increased by $116.3 million to $1.86 billion.
+◦ On June 9, 2021, the Company completed the issuance of $390.0 million in aggregate principal amount of 4.00% senior notes due 2031, and used a portion of the net proceeds to purchase, pursuant to a tender offer that expired the previous day, $269.8 million in aggregate principal amount of its outstanding $450.0 million of 7.00% senior notes due December 15, 2021. The Company recognized a $5.1 million loss on this early redemption of debt.
+◦ The Company’s debt to capital ratio of 39.6% was unchanged, despite the higher debt level and the share repurchases undertaken during the quarter, as described below. On a year-over-year basis, this ratio improved 90 basis points.
+◦ On September 15, 2021, the Company redeemed the remaining $180.2 million in aggregate principal amount of the 7.00% senior notes at par value.
+▪ Including this redemption, the Company has reduced its debt balance by $63.7 million since November 30, 2020. On a pro forma basis, assuming this redemption occurred during the 2021 third quarter, the Company’s ratio of debt to capital would have been 37.2% as of August 31, 2021.
+• The Company repurchased approximately 4.7 million shares, or 5.1%, of its outstanding common stock during the 2021 third quarter at a total cost of $188.2 million.
+Conference Call
+The conference call to discuss the Company’s 2021 third quarter earnings will be broadcast live TODAY at 2:00 p.m. Pacific Time, 5:00 p.m. Eastern Time. To listen, please go to the Investor Relations section of the Company’s website at kbhome.com .
+About KB Home
+KB Home is one of the largest and most recognized homebuilders in the United States and has built over 650,000 quality homes in our more than 60-year history. Today, KB Home operates in 45 markets from coast to coast. What sets KB Home apart is the exceptional personalization we offer our homebuyers—from those buying their first home to experienced buyers—allowing them to make their home uniquely their own, at a price that fits their budget. As the leader in energy-efficient homebuilding, KB Home was the first builder to make every home it builds ENERGY STAR® certified, a standard of energy performance
+3
+
+achieved by fewer than 10% of new homes in America, and has built more ENERGY STAR certified homes than any other builder. An energy-efficient KB home helps lower the cost of ownership and is designed to be healthier, more comfortable and better for the environment than new homes without certification. We build strong, personal relationships with our customers so they have a real partner in the homebuying process. As a result, we have the distinction of being the #1 customer-ranked national homebuilder in third-party buyer satisfaction surveys. Learn more about how we build homes built on relationships by visiting kbhome.com .
+Forward-Looking and Cautionary Statements
+Certain matters discussed in this press release, including any statements that are predictive in nature or concern future market and economic conditions, business and prospects, our future financial and operational performance, or our future actions and their expected results are “forward-looking statements” within the meaning of the Private Securities Litigation Reform Act of 1995. Forward-looking statements are based on current expectations and projections about future events and are not guarantees of future performance. We do not have a specific policy or intent of updating or revising forward-looking statements. Actual events and results may differ materially from those expressed or forecasted in forward-looking statements due to a number of factors. The most important risk factors that could cause our actual performance and future events and actions to differ materially from such forward-looking statements include, but are not limited to the following: general economic, employment and business conditions; population growth, household formations and demographic trends; conditions in the capital, credit and financial markets; our ability to access external financing sources and raise capital through the issuance of common stock, debt or other securities, and/or project financing, on favorable terms; the execution of any securities repurchases pursuant to our board of directors’ authorization; material and trade costs and availability, including lumber and other building materials and appliances; consumer and producer price inflation; changes in interest rates; our debt level, including our ratio of debt to capital, and our ability to adjust our debt level and maturity schedule; our compliance with the terms of our revolving credit facility; volatility in the market price of our common stock; home selling prices, including our homes’ selling prices, increasing at a faster rate than consumer incomes; weak or declining consumer confidence, either generally or specifically with respect to purchasing homes; competition from other sellers of new and resale homes; weather events, significant natural disasters and other climate and environmental factors; any failure of lawmakers to agree on a budget or appropriation legislation to fund the federal government’s operations, and financial markets’ and businesses’ reactions to any such failure; government actions, policies, programs and regulations directed at or affecting the housing market (including the Coronavirus Aid, Relief, and Economic Security Act, relief provisions for outstanding mortgage loans and any extensions or broadening thereof, the tax benefits associated with purchasing and owning a home, and the standards, fees and size limits applicable to the purchase or insuring of mortgage loans by government-sponsored enterprises and government agencies), the homebuilding industry, or construction activities; changes in existing tax laws or enacted corporate income tax rates, including those resulting from regulatory guidance and interpretations issued with respect thereto; changes in U.S. trade policies, including the imposition of tariffs and duties on homebuilding materials and products, and related trade disputes with and retaliatory measures taken by other countries; the adoption of new or amended financial accounting standards and the guidance and/or interpretations with respect thereto; the availability and cost of land in desirable areas and our ability to timely develop acquired land parcels and open new home communities; our warranty claims experience with respect to homes previously delivered and actual warranty costs incurred; costs and/or charges arising from regulatory compliance requirements or from legal, arbitral or regulatory proceedings, investigations, claims or settlements, including unfavorable outcomes in any such matters resulting in actual or potential monetary damage awards, penalties, fines or other direct or indirect payments, or injunctions, consent decrees or other voluntary or involuntary restrictions or adjustments to our business operations or practices that are beyond our current expectations and/or accruals; our ability to use/realize the net deferred tax assets we have generated; our ability to successfully implement our current and planned strategies and initiatives related to our product, geographic and market positioning, gaining share and scale in our served markets and in entering into new markets; our operational and investment concentration in markets in California; consumer interest in our new home communities and products, particularly from first-time homebuyers and higher-income consumers; our ability to generate orders and convert our backlog of orders to home deliveries and revenues, particularly in key markets in California; our ability to successfully implement our business strategies and achieve any associated financial and operational targets and objectives, including those discussed in this release or in any of our other public filings, presentations or disclosures; income tax expense volatility associated with stock-based compensation; the ability of our homebuyers to obtain residential mortgage loans and mortgage banking services; the performance of mortgage lenders to our homebuyers; the performance of KBHS, our mortgage banking joint venture with Stearns Ventures, LLC; information technology failures and data security breaches; an epidemic or pandemic (such as the outbreak and worldwide spread of COVID-19), and the control response measures that international, federal, state and local governments, agencies, law enforcement and/or health authorities implement to address it, which may (as with COVID-19) precipitate or exacerbate one or more of the above-mentioned and/or other risks, and significantly disrupt or prevent us from operating our business in the ordinary course for an extended period; widespread protests and civil unrest, whether due to political events, efforts to institute law enforcement and other social and political reforms, or otherwise, and the impacts of implementing or failing to implement any such reforms; and other events outside of our control. Please see our periodic reports and other filings with the Securities and Exchange Commission for a further discussion of these and other risks and uncertainties applicable to our business.
+# # #
+(Tables Follow)
+# # #
+4
+
+KB HOME
+CONSOLIDATED STATEMENTS OF OPERATIONS
+For the Three Months and Nine Months Ended August 31, 2021 and 2020
+(In Thousands, Except Per Share Amounts - Unaudited)
+
+Three Months Ended August 31, | Nine Months Ended August 31,
+2021 | 2020 | 2021 | 2020
+Total revenues | 1,467,102 | 999,013 | 4,049,732 | 2,988,918
+Homebuilding:
+Revenues | 1,461,896 | 995,148 | 4,035,939 | 2,977,810
+Costs and expenses | (1,291,967) | (906,205) | (3,589,014) | (2,777,083)
+Operating income | 169,929 | 88,943 | 446,925 | 200,727
+Interest income | 144 | 786 | 1,038 | 2,163
+Equity in income (loss) of unconsolidated joint ventures | (182) | 1,922 | (5) | 11,981
+Loss on early extinguishment of debt | (5,075) | — | (5,075) | —
+Homebuilding pretax income | 164,816 | 91,651 | 442,883 | 214,871
+Financial services:
+Revenues | 5,206 | 3,865 | 13,793 | 11,108
+Expenses | (1,234) | (1,056) | (3,687) | (2,901)
+Equity in income of unconsolidated joint ventures | 5,409 | 6,855 | 18,423 | 14,874
+Financial services pretax income | 9,381 | 9,664 | 28,529 | 23,081
+Total pretax income | 174,197 | 101,315 | 471,412 | 237,952
+Income tax expense | (24,100) | (22,900) | (80,900) | (47,800)
+Net income | 150,097 | 78,415 | 390,512 | 190,152
+Earnings per share:
+Basic | 1.66 | .86 | 4.26 | 2.09
+Diluted | 1.60 | .83 | 4.11 | 2.02
+Weighted average shares outstanding:
+Basic | 90,076 | 90,535 | 91,290 | 90,292
+Diluted | 93,264 | 94,105 | 94,512 | 93,788
+
+5
+
+KB HOME
+CONSOLIDATED BALANCE SHEETS
+(In Thousands - Unaudited)
+
+August 31, 2021 | November 30, 2020
+Assets
+Homebuilding:
+Cash and cash equivalents | 350,141 | 681,190
+Receivables | 295,092 | 272,659
+Inventories | 4,655,875 | 3,897,482
+Investments in unconsolidated joint ventures | 39,484 | 46,785
+Property and equipment, net | 72,470 | 65,547
+Deferred tax assets, net | 194,845 | 231,067
+Other assets | 111,022 | 125,510
+5,718,929 | 5,320,240
+Financial services | 37,418 | 36,202
+Total assets | 5,756,347 | 5,356,442
+Liabilities and stockholders’ equity
+Homebuilding:
+Accounts payable | 340,540 | 273,368
+Accrued expenses and other liabilities | 708,265 | 667,501
+Notes payable | 1,863,501 | 1,747,175
+2,912,306 | 2,688,044
+Financial services | 2,308 | 2,629
+Stockholders’ equity | 2,841,733 | 2,665,769
+Total liabilities and stockholders’ equity | 5,756,347 | 5,356,442
+
+6
+
+KB HOME
+SUPPLEMENTAL INFORMATION
+For the Three Months and Nine Months Ended August 31, 2021 and 2020
+(In Thousands, Except Average Selling Price - Unaudited)
+
+Three Months Ended August 31, | Nine Months Ended August 31,
+2021 | 2020 | 2021 | 2020
+Homebuilding revenues:
+Housing | 1,461,648 | 979,113 | 4,035,033 | 2,960,901
+Land | 248 | 16,035 | 906 | 16,909
+Total | 1,461,896 | 995,148 | 4,035,939 | 2,977,810
+Homebuilding costs and expenses:
+Construction and land costs
+Housing | 1,147,448 | 784,427 | 3,176,643 | 2,414,059
+Land | 194 | 14,068 | 926 | 14,942
+Subtotal | 1,147,642 | 798,495 | 3,177,569 | 2,429,001
+Selling, general and administrative expenses | 144,325 | 107,710 | 411,445 | 348,082
+Total | 1,291,967 | 906,205 | 3,589,014 | 2,777,083
+Interest expense:
+Interest incurred | 29,605 | 31,054 | 91,807 | 93,071
+Interest capitalized | (29,605) | (31,054) | (91,807) | (93,071)
+Total | — | — | — | —
+Other information:
+Amortization of previously capitalized interest | 37,544 | 30,628 | 109,794 | 93,949
+Depreciation and amortization | 7,707 | 7,701 | 23,499 | 23,445
+Average selling price:
+West Coast | 641,100 | 605,400 | 616,700 | 596,200
+Southwest | 375,300 | 330,700 | 363,000 | 321,700
+Central | 327,500 | 310,000 | 317,500 | 300,100
+Southeast | 302,700 | 286,500 | 295,600 | 290,500
+Total | 426,800 | 384,700 | 412,000 | 379,800
+
+7
+
+KB HOME SUPPLEMENTAL INFORMATION For the Three Months and Nine Months Ended August 31, 2021 and 2020 (Dollars in Thousands - Unaudited)
+Three Months Ended August 31, | Nine Months Ended August 31,
+2021 | 2020 | 2021 | 2020
+Homes delivered:
+West Coast | 1,035 | 626 | 2,925 | 2,005
+Southwest | 626 | 628 | 1,875 | 1,783
+Central | 1,174 | 958 | 3,417 | 2,881
+Southeast | 590 | 333 | 1,576 | 1,127
+Total | 3,425 | 2,545 | 9,793 | 7,796
+Net orders:
+West Coast | 1,078 | 1,329 | 3,538 | 2,863
+Southwest | 818 | 857 | 2,609 | 1,927
+Central | 1,382 | 1,469 | 4,272 | 3,405
+Southeast | 807 | 559 | 2,258 | 1,272
+Total | 4,085 | 4,214 | 12,677 | 9,467
+Net order value:
+West Coast | 785,430 | 761,742 | 2,502,397 | 1,685,094
+Southwest | 350,806 | 285,917 | 1,059,425 | 642,601
+Central | 575,737 | 438,697 | 1,592,424 | 1,024,623
+Southeast | 297,219 | 157,404 | 760,851 | 362,540
+Total | 2,009,192 | 1,643,760 | 5,915,097 | 3,714,858
+August 31, 2021 | August 31, 2020
+Homes | Value | Homes | Value
+Backlog data:
+West Coast | 2,637 | 1,851,237 | 1,901 | 1,088,096
+Southwest | 2,255 | 902,451 | 1,382 | 458,681
+Central | 3,892 | 1,440,443 | 2,512 | 750,831
+Southeast | 1,910 | 648,336 | 954 | 270,056
+Total | 10,694 | <mark id="c_kbh-2021q2-2021-09-22/backlog">4,842,467</mark> | 6,749 | 2,567,664
+
+8
+
+KB HOME
+RECONCILIATION OF NON-GAAP FINANCIAL MEASURES
+(In Thousands, Except Percentages - Unaudited)
+
+This press release contains, and Company management’s discussion of the results presented in this press release may include, information about the Company’s adjusted housing gross profit margin, which is not calculated in accordance with generally accepted accounting principles (“GAAP”). The Company believes this non-GAAP financial measure is relevant and useful to investors in understanding its operations, and may be helpful in comparing the Company with other companies in the homebuilding industry to the extent they provide similar information. However, because it is not calculated in accordance with GAAP, this non-GAAP financial measure may not be completely comparable to other companies in the homebuilding industry and, thus, should not be considered in isolation or as an alternative to operating performance and/or financial measures prescribed by GAAP. Rather, this non-GAAP financial measure should be used to supplement the most directly comparable GAAP financial measure in order to provide a greater understanding of the factors and trends affecting the Company’s operations.
+Adjusted Housing Gross Profit Margin
+The following table reconciles the Company’s housing gross profit margin calculated in accordance with GAAP to the non-GAAP financial measure of the Company’s adjusted housing gross profit margin:
+
+Three Months Ended August 31, | Nine Months Ended August 31,
+2021 | 2020 | 2021 | 2020
+Housing revenues | 1,461,648 | 979,113 | 4,035,033 | 2,960,901
+Housing construction and land costs | (1,147,448) | (784,427) | (3,176,643) | (2,414,059)
+Housing gross profits | 314,200 | 194,686 | 858,390 | 546,842
+Add: Inventory-related charges (a) | 6,701 | 6,888 | 11,222 | 16,939
+Housing gross profits excluding inventory-related charges | 320,901 | 201,574 | 869,612 | 563,781
+Add: Amortization of previously capitalized interest (b) | 37,544 | 30,186 | 109,640 | 93,507
+Adjusted housing gross profits | 358,445 | 231,760 | 979,252 | 657,288
+Housing gross profit margin | 21.5 | 19.9 | 21.3 | 18.5
+Housing gross profit margin excluding inventory-related charges | 22.0 | 20.6 | 21.6 | 19.0
+Adjusted housing gross profit margin | 24.5 | 23.7 | 24.3 | 22.2
+
+(a) Represents inventory impairment and land option contract abandonment charges associated with housing operations.
+(b) Represents the amortization of previously capitalized interest associated with housing operations.
+Adjusted housing gross profit margin is a non-GAAP financial measure, which the Company calculates by dividing housing revenues less housing construction and land costs excluding (1) housing inventory impairment and land option contract abandonment charges (as applicable) recorded during a given period and (2) amortization of previously capitalized interest associated with housing operations, by housing revenues. The most directly comparable GAAP financial measure is housing gross profit margin. The Company believes adjusted housing gross profit margin is a relevant and useful financial measure to investors in evaluating the Company’s performance as it measures the gross profits the Company generated specifically on the homes delivered during a given period. This non-GAAP financial measure isolates the impact that housing inventory impairment and land option contract abandonment charges, and the amortization of previously capitalized interest associated with housing operations, have on housing gross profit margins, and allows investors to make comparisons with the Company’s competitors that adjust housing gross profit margins in a similar manner. The Company also believes investors will find adjusted housing gross profit margin relevant and useful because it represents a profitability measure that may be compared to a prior period without regard to variability of housing inventory impairment and land option contract abandonment charges, and amortization of previously capitalized interest associated with housing operations. This financial measure assists management in making strategic decisions regarding community location and product mix, product pricing and construction pace.
+9</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

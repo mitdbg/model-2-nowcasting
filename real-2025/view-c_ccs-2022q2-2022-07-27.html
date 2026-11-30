@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2022 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036271"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2022</h1><div class="wkv"><div class="k">Source</div><div>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2022</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_ccs/c_ccs-2022q2-2022-07-27.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>60791e361623f328868f4a7b381e564a91ef80d37c2b10384786c066175b0fc8</code></div><div class="k">Size</div><div>27,319 bytes</div><div class="k">The file</div><div><a href="sources/c_ccs-2022q2-2022-07-27.txt" target="_blank" rel="noopener">c_ccs-2022q2-2022-07-27.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_ccs-2022q2-2022-07-27/production">Homes closed in the quarter (number of homes): 2,713</a> <span class="key">→ production of Century Communities, Inc., 2022-04 to 2022-06</span></li><li><a href="#c_ccs-2022q2-2022-07-27/backlog">Backlog at quarter end, dollar value (in thousands of dollars): 1,977,560</a> <span class="key">→ backlog of Century Communities, Inc., end of 2022-06</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+ccs-20220727xex99_1.htm
+EX-99.1
+
+CCS 06.30.2022 Earnings Release 8-K Exhibit 99.1
+
+﻿
+
+﻿
+
+﻿
+
+Century Communities Reports Record Second Quarter 2022 Results
+
+﻿
+
+- Record Second Quarter Net Income of $ 158.7 Million or $ 4. 78 per D iluted S hare -
+
+- Return on Equity of 3 3.7 % -
+
+- Gross Margin of 28. 2 % and Adjusted Gross Margin of 29.4% -
+
+- Pre-Tax Income Margin 1 8. 3% -
+
+﻿
+
+Greenwood Village, Colorado ( July 27 , 202 2 ) – Century Communities, Inc. (NYSE: CCS), a top 10 national homebuilder, today announced financial results for its second quarter ended June 3 0 , 202 2 .
+
+﻿
+
+Second Quarter 202 2 Highlights Compared to Second Quarter 20 2 1
+
+· | Net income increased 35 % to $ 1 58.7 million or $ 4. 78 per diluted share , both second quarter records
+
+· | Pre-tax income improved 4 0 % to a Company record $ 213.6 million
+
+· | Total revenues increased to a second quarter record $ 1. 2 b illion
+
+· | Return on equity improved by 610 basis points to 33.7% , equaling a Company record
+
+· | Deliveries of 2, 713 homes , led by Century Complete and the West region
+
+· | Net new home contracts of 2, 23 3
+
+· | Homebuilding gross margin increased to 28. 2 % from 2 3.9 %, a 430 - basis point increase
+
+· | Adjusted h omebuilding gross margin increased to 29. 4 %, a 370 -basis point increase
+
+· | Homes in backlog i ncreased 7 % to 4,767 homes valued a t $ 2. 0 billion
+
+· | Selling communities increased 16% to 213 from 1 8 4 communities
+
+“We delivered strong results in the second quarter, reporting record earnings per share and pre-tax income while maintaining our record return on equity of 33.7% for the second quarter in a row,” said Dale Francescon, Chairman and Co-Chief Executive Officer. “While rising interest rates created buyer uncertainty and led to an industry-wide slowdown in current activity as the quarter progressed , we believe that Century is well positioned to navigate these near-term challenges. T he flexibility of our operating model gives us the ability to adjust our home starts and product offerings to stay aligned with market changes and maintain our focus on delivering affordab ly priced homes . ”
+
+Rob Francescon, Co-Chief Executive Officer and President, said, “Given the recent volatility in the market, we reduced our controlled lot inventory and land spend commitments in the quarter, and will continue to focus on projects that meet our stringent investment criteria . While the homebuilding industry remains impacted by supply chain issues, we saw an improvement in our cycle times and input costs during the quarter and expect further gains as the year progresses. Our homebuyer s continue to have a healthy financial profile, and inventories across our 45 plus markets are still at low levels. Our balance sheet remains strong, and we intend to continue invest ing in our business and return ing capital to shareholders throughout the various cycles in the market.”
+
+Second Quarter 202 2 Results
+
+Net income for the second quarter 202 2 increased 35 % to $ 158.7 million, or $ 4. 78 per diluted share , as compared to $ 1 17.9 million or $ 3. 47 per diluted share , in the prior year quarter.
+
+Total revenues rose to $1.2 billion, a second quarter record and a 12% year over year increase. Home sales revenues for the second quarter 202 2 increased to $ 1.1 b illion, compared to $ 1.0 b illion for the prior year quarter. D eliveries de creased slightly to 2, 713 homes compared to 2, 7 71 in the prior year qua rter. The a verage sales price of home deliveries for the second quarter 202 2 increased to $ 4 18 , 2 00 , compared to $ 3 62,600 in the prior year quarter, primarily due to home price appreciation across all of our markets .
+
+Net new home contracts in the second quarter 202 2 were 2, 233 contracts , compared to 3, 120 contracts in the prior year quarter. At the end of the second quarter 202 2 , the Company had 4,767 homes in backlog, representing $ 2. 0 billion of backlog dollar value , and year over year increases of 7% and 12%, respectively.
+
+Adjusted homebuilding gross margin percentage, excluding interest, was 29. 4 % in the second quarter of 202 2 , compared to 2 5.7 % in the prior year quarter . Homebuilding gross margin percentage in the second quarter 202 2 was 28. 2 % , as compared to 2 3.9 % in the prior year quarter , an improvement of 430 basis points . Homebuilding and adjusted gross margins were only 10 basis points lower than the Company records established in the first quarter of 2022. S elling, general, and administrative expenses as a percent of home sales revenu es was 9.6 %, compared to 9. 9 % in the prior year quarter . Pre-tax income margin was 1 8. 3 % in the second quarter of 202 2 compared t o 1 4.6 % in the prior year quarter .
+
+Selling communities at the end of the second quarter increased 16% to 213 from 1 8 4 communities in the prior year quarter .
+
+Return on equity for the second quarter of 202 2 was 3 3.7 % , compared to 2 7.6 % in the prior year period , and equaling the Company record established in the first quarter of 2022.
+
+Financial services revenues were $ 2 2.8 million compared to $ 29.9 million in the prior year quarter, and financial services pre - tax income decreased to $ 8.6 million from $ 1 1.7 million , primarily as a result of lower originations and normalization of gain on sale premiums .
+
+Strengthened Balance Sheet and Liquidity
+
+The Company ended the quarter with a strong financial position , including $ 2.0 billion of stockholders’ equity, a 3 1 % year over year increase, and $8 19 .5 m illion of total liquidity , including $ 160.5 million of cash .
+
+During the second quarter, the Company maintained its quarterly cash dividend of $0.20 per share and repurchased 790,558 shares of its common stock for $35.9 million , for an average per share price of $45.42 or 75% of ending book value as of June 30, 2022 .
+
+As of June 3 0 , 202 2 , homebuilding debt to capital in creased to 3 7.1 %, from 36.1% at December 31, 2021. As of June 3 0 , 2022, net homebuilding debt to net capital increased to 3 3. 6 %, from 26.3% at December 31, 2021 primarily due to increased investments in inventory .
+
+﻿
+
+Full Year 202 2 Outlook
+
+﻿
+
+David Messenger, Chief Financial Officer of the Company, commented, “ Given the industry-wide slowdown in current activity, we are reducing our full year home delivery guidance to 10,750 to 11,750 homes . We are reaffirming our full year home sales revenues to be in the range of $4.3 billion to $4.9 billion , and depending on market conditions, we expect our year end selling communities to be in the range of 240 to 250. ”
+
+﻿
+
+Webcast and Conference Call
+
+﻿
+
+The Company will host a webcast and conference call on Wedne sday , July 2 7 , 202 2 , at 5:00 p.m. Eastern time, 3:00 p.m. Mountain time, to review the Company’s second quarter 2022 results, provide commentary, and conduct a question-and-answer session . To participate in the call, please dial 877-451-6152 (domestic) or 201-389-0879 (international). The live webcast will be available at www.centurycommunities.com in the Investors section. A replay of the conference call will be available through August 27 , 202 2 , by dialing 844-512-2921 (domestic) or 412-317-6671 (international) and entering the passcode 13731050 . A replay of the webcast will be available on the Company’s website.
+
+﻿
+
+About Century Communities
+
+﻿
+
+Century Communities, Inc. (NYSE: CCS) is a top 10 national homebuilder, offering new homes under the Century Communities and Century Complete brands. Century is engaged in all aspects of homebuilding — including the acquisition, entitlement and development of land, along with the construction, innovative marketing and sale of quality homes designed to appeal to a wide range of homebuyers. The Colorado-based company operates in 17 states and over 4 5 markets across the U.S., and also offers title, insurance and lending services in select markets through its Parkway Title, IHL Home Insurance Agency, and Inspire Home Loans subsidiaries. To learn more about Century Communities, please visit www.centurycommunities.com .
+
+Non-GAAP Financial Measures
+
+﻿
+
+In addition to the Company’s operating results presented in accordance with generally accepted accounting principles (GAAP), this press release includes the following non-GAAP financial measures: Adjusted Net Income, Adjusted Diluted Earnings per Common Share (Adjusted Diluted EPS), Adjusted Homebuilding Gross Margin, Adjusted EBITDA, and Ratio of Homebuilding Net Debt to Net Capital. These non-GAAP financial measures should not be used as a substitute for the Company’s operating results presented in accordance with GAAP, and an analysis of any non-GAAP financial measure should be used in conjunction with results presented in accordance with GAAP. Please refer to the reconciliation of each of the above referenced non-GAAP financial measures following the historical financial information presented in this press release.
+
+﻿
+
+Forward-Looking Statements
+
+﻿
+
+This press release contains forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended, and, as such, may involve known and unknown risks, uncertainties and assumptions. Forward-looking statements may be identified by the use of words such as “anticipate,” “believe,” “expect,” “intend,” “estimate,” “plan,” “continue,” “will,” “may,” “potential,” “looking ahead,” “outlook,” and “project” and other similar expressions that predict or indicate future events or trends or that are not statements of historical matters. Forward-looking statements in this release include the Company’s operating and financial guidance for 2022 , management’s belief that Century is well positioned to navigate near-term challenges and that the flexibility of its operating model gives it the ability to adjust its product offerings to stay aligned with market changes and maintain its focus on affordably priced homes, and management’s expectations for further supply chain cycle gains as the year progresses. Forward-looking statements should not be read as a guarantee of future performance or results, and will not necessarily be accurate indications of the times at, or by, which such performance or results will be achieved. Forward-looking statements are based on historical information available at the time the statements are made and are based on management’s reasonable belief or expectations with respect to future events, and are subject to risks and uncertainties, many of which are beyond the Company’s control, that could cause actual performance or results to differ materially from the belief or expectations expressed in or suggested by the forward-looking statements. The following important factors could cause actual results to differ materially from those expressed in the forward-looking statement: adverse changes in general economic conditions , including inflation and interest rate increases; the potential impact of global supply chain disruptions, labor, land and raw material shortages and delays, municipal and utility delays, and COVID-19 on the Company’s business, industry and the broader economy ; the ability to identify and acquire desirable land ; availability and cost of financing ; the effect of tax changes ; reliance on contractors and key personnel ; availability and pricing for land, labor and raw materials ; and the other factors included in the Company’s most recent Annual Report on Form 10-K and subsequent Quarterly Reports on Form 10-Q. Forward-looking statements speak only as of the date on which they are made and the Company undertakes no obligation to update any forward-looking statement to reflect future events, developments or otherwise, except as may be required by applicable law .
+
+﻿
+
+Century Communities, Inc.
+
+Consolidated Statements of Operations
+
+(Unaudited)
+
+(in thousands, except share and per share amounts)
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended June 30, | Six Months Ended June 30,
+﻿ | 2022 | 2021 | 2022 | 2021
+Revenues
+Home sales revenues | 1,134,535 | 1,004,789 | 2,122,950 | 1,964,068
+Land sales and other revenues | 8,810 | 8,258 | 10,440 | 23,928
+Total homebuilding revenues | 1,143,345 | 1,013,047 | 2,133,390 | 1,987,996
+Financial services revenues | 22,797 | 29,865 | 49,102 | 63,485
+Total revenues | 1,166,142 | 1,042,912 | 2,182,492 | 2,051,481
+Homebuilding Cost of Revenues
+Cost of home sales revenues | (814,895) | (764,668) | (1,523,968) | (1,521,175)
+Cost of land sales and other revenues | (8,012) | (7,000) | (8,858) | (17,020)
+Total homebuilding cost of revenues | (822,907) | (771,668) | (1,532,826) | (1,538,195)
+Financial services costs | (14,186) | (18,168) | (29,340) | (36,469)
+Selling, general, and administrative | (109,158) | (99,656) | (210,797) | (191,807)
+Inventory impairment and other | — | (41) | — | (41)
+Other income (expense) | (6,243) | (1,245) | (7,105) | (1,786)
+Income before income tax expense | 213,648 | 152,134 | 402,424 | 283,183
+Income tax expense | (54,980) | (34,224) | (101,260) | (63,621)
+Net income | 158,668 | 117,910 | 301,164 | 219,562
+﻿
+Earnings per share:
+Basic | 4.83 | 3.49 | 9.08 | 6.52
+Diluted | 4.78 | 3.47 | 8.97 | 6.47
+Weighted average common shares outstanding:
+Basic | 32,839,402 | 33,738,586 | 33,183,097 | 33,651,727
+Diluted | 33,227,383 | 33,956,638 | 33,582,900 | 33,920,939
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+C onsolidated Balance Sheet s
+
+(Unaudited)
+
+(in thousands, except share amounts)
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+﻿
+﻿ | June 30, | December 31,
+﻿ | 2022 | 2021
+Assets | (unaudited) | (audited)
+Cash and cash equivalents | 78,011 | 316,310
+Cash held in escrow | 82,494 | 52,297
+Accounts receivable | 58,755 | 41,932
+Inventories | 3,002,338 | 2,456,614
+Mortgage loans held for sale | 216,367 | 353,063
+Prepaid expenses and other assets | 257,715 | 200,087
+Property and equipment, net | 27,304 | 24,939
+Deferred tax assets, net | 19,356 | 21,239
+Goodwill | 30,395 | 30,395
+Total assets | 3,772,735 | 3,496,876
+Liabilities and stockholders&#x27; equity
+Liabilities:
+Accounts payable | 117,390 | 84,679
+Accrued expenses and other liabilities | 344,549 | 316,877
+Notes payable | 1,009,631 | 998,936
+Revolving line of credit | 141,000 | —
+Mortgage repurchase facilities | 209,001 | 331,876
+Total liabilities | 1,821,571 | 1,732,368
+Stockholders&#x27; equity:
+Preferred stock, $0.01 par value, 50,000,000 shares authorized, none outstanding | — | —
+Common stock, $0.01 par value, 100,000,000 shares authorized, 32,273,160 and 33,760,940 shares issued and outstanding at June 30, 2022 and December 31, 2021, respectively | 323 | 338
+Additional paid-in capital | 596,727 | 697,845
+Retained earnings | 1,354,114 | 1,066,325
+Total stockholders&#x27; equity | 1,951,164 | 1,764,508
+Total liabilities and stockholders&#x27; equity | 3,772,735 | 3,496,876
+
+﻿
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Homebuilding Operational Data
+
+(Unaudited)
+
+﻿
+
+Net New Home Contracts
+
+﻿
+﻿ | Three Months Ended June 30, | Six Months Ended June 30,
+﻿ | 2022 | 2021 | % Change | 2022 | 2021 | % Change
+West | 248 | 497 | (50.1) | 665 | 891 | (25.4)
+Mountain | 478 | 617 | (22.5) | 1,064 | 1,564 | (32.0)
+Texas | 274 | 399 | (31.3) | 686 | 917 | (25.2)
+Southeast | 415 | 288 | 44.1 | 824 | 764 | 7.9
+Century Complete | 818 | 1,319 | (38.0) | 1,938 | 2,439 | (20.5)
+Total | 2,233 | 3,120 | (28.4) | 5,177 | 6,575 | (21.3)
+
+﻿
+
+Home Deliveries
+
+﻿
+
+(dollars in thousands)
+
+﻿
+﻿ | Three Months Ended June 30,
+﻿ | 2022 | 2021 | % Change
+﻿ | Homes | Average Sales Price | Homes | Average Sales Price | Homes | Average Sales Price
+West | 426 | 689.4 | 385 | 616.5 | 10.6 | 11.8
+Mountain | 458 | 600.9 | 611 | 473.1 | (25.0) | 27.0
+Texas | 363 | 337.5 | 477 | 273.9 | (23.9) | 23.2
+Southeast | 404 | 446.5 | 429 | 392.7 | (5.8) | 13.7
+Century Complete | 1,062 | 247.4 | 869 | 206.3 | 22.2 | 19.9
+Total / Weighted Average | <mark id="c_ccs-2022q2-2022-07-27/production">2,713</mark> | 418.2 | 2,771 | 362.6 | (2.1) | 15.3
+﻿
+﻿ | Six Months Ended June 30,
+﻿ | 2022 | 2021 | % Change
+﻿ | Homes | Average Sales Price | Homes | Average Sales Price | Homes | Average Sales Price
+West | 822 | 676.9 | 704 | 601.1 | 16.8 | 12.6
+Mountain | 972 | 571.9 | 1,296 | 446.9 | (25.0) | 28.0
+Texas | 729 | 338.5 | 805 | 271.3 | (9.4) | 24.8
+Southeast | 770 | 428.4 | 997 | 389.7 | (22.8) | 9.9
+Century Complete | 1,768 | 245.5 | 1,766 | 201.0 | 0.1 | 22.1
+Total / Weighted Average | 5,061 | 419.5 | 5,568 | 352.7 | (9.1) | 18.9
+
+﻿
+
+Century Communities, Inc.
+
+Homebuilding Operational Data
+
+(Unaudited)
+
+﻿
+
+﻿
+
+Selling Communities
+
+﻿
+﻿
+Selling communities at period end | As of June 30, | Increase/(Decrease)
+﻿ | 2022 | 2021 | Amount | % Change
+﻿
+West | 22 | 17 | 5 | 29.4
+Mountain | 33 | 27 | 6 | 22.2
+Texas | 22 | 14 | 8 | 57.1
+Southeast | 23 | 22 | 1 | 4.5
+Century Complete | 113 | 104 | 9 | 8.7
+Total | 213 | 184 | 29 | 15.8
+
+﻿
+
+﻿
+
+Backlog
+
+﻿
+
+(dollars in thousands)
+
+﻿
+﻿
+﻿ | As of June 30,
+﻿ | 2022 | 2021 | % Change
+﻿ | Homes | Dollar Value | Average Sales Price | Homes | Dollar Value | Average Sales Price | Homes | Dollar Value | Average Sales Price
+West | 367 | 294,274 | 801.8 | 673 | 440,008 | 653.8 | (45.5) | (33.1) | 22.6
+Mountain | 1,137 | 632,865 | 556.6 | 1,057 | 544,365 | 515.0 | 7.6 | 16.3 | 8.1
+Texas | 343 | 128,574 | 374.9 | 497 | 182,080 | 366.4 | (31.0) | (29.4) | 2.3
+Southeast | 767 | 349,120 | 455.2 | 568 | 230,558 | 405.9 | 35.0 | 51.4 | 12.1
+Century Complete | 2,153 | 572,727 | 266.0 | 1,651 | 365,454 | 221.4 | 30.4 | 56.7 | 20.1
+Total / Weighted Average | 4,767 | <mark id="c_ccs-2022q2-2022-07-27/backlog">1,977,560</mark> | 414.8 | 4,446 | 1,762,465 | 396.4 | 7.2 | 12.2 | 4.6
+
+﻿
+
+Lot Inventory
+
+﻿
+
+﻿
+﻿
+﻿ | As of June 30,
+﻿ | 2022 | 2021 | % Change
+﻿
+﻿ | Owned | Controlled | Total | Owned | Controlled | Total | Owned | Controlled | Total
+﻿
+West | 5,129 | 2,453 | 7,582 | 3,833 | 5,532 | 9,365 | 33.8 | (55.7) | (19.0)
+Mountain | 11,706 | 3,653 | 15,359 | 7,800 | 8,046 | 15,846 | 50.1 | (54.6) | (3.1)
+Texas | 6,708 | 6,741 | 13,449 | 3,468 | 6,767 | 10,235 | 93.4 | (0.4) | 31.4
+Southeast | 6,123 | 14,209 | 20,332 | 2,973 | 12,567 | 15,540 | 106.0 | 13.1 | 30.8
+Century Complete | 5,467 | 13,362 | 18,829 | 4,487 | 10,137 | 14,624 | 21.8 | 31.8 | 28.8
+Total | 35,133 | 40,418 | 75,551 | 22,561 | 43,049 | 65,610 | 55.7 | (6.1) | 15.2
+% of Total | 46.5% | 53.5% | 100.0% | 34.4% | 65.6% | 100.0%
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+﻿
+
+Adjusted Net Income and Adjusted Diluted Earnings per Share (Adjusted Diluted EPS) are non-GAAP financial measures that we believe are useful to management, investors and other users of the Company’s financial information in evaluating its operating results and understanding its operating trends without the effect of certain non-recurring items. The Company believes excluding certain non-recurring items provides more comparable assessment of its financial results from period to period. We define Adjusted Net Income as consolidated net income before (i) income tax expense, (ii) inventory impairment and other (iii) restructuring costs, and (iv) loss on debt extinguishment, less adjusted income tax expense, calculated using the Company’s GAAP tax rate for the applicable period. Adjusted Diluted EPS is calculated by excluding the effect of inventory impairment, restructuring costs and loss on debt extinguishment from the calculation of reported EPS.
+
+﻿
+
+Adjusted Net Income and Adjusted Diluted Earnings Per Common Share
+
+(in thousands, exce pt share and per share amounts)
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended June 30, | Six Months Ended June 30,
+﻿ | 2022 | 2021 | 2022 | 2021
+Numerator
+Net income | 158,668 | 117,910 | 301,164 | 219,562
+Denominator
+Weighted average common shares outstanding - basic | 32,839,402 | 33,738,586 | 33,183,097 | 33,651,727
+Dilutive effect of restricted stock units | 387,981 | 218,052 | 399,803 | 269,212
+Weighted average common shares outstanding - diluted | 33,227,383 | 33,956,638 | 33,582,900 | 33,920,939
+Earnings per share:
+Basic | 4.83 | 3.49 | 9.08 | 6.52
+Diluted | 4.78 | 3.47 | 8.97 | 6.47
+﻿
+Adjusted earnings per share
+Numerator
+Net income | 158,668 | 117,910 | 301,164 | 219,562
+Income tax expense | 54,980 | 34,224 | 101,260 | 63,621
+Income before income tax expense | 213,648 | 152,134 | 402,424 | 283,183
+Inventory impairment and other | — | 41 | — | 41
+Adjusted income before income tax expense | 213,648 | 152,175 | 402,424 | 283,224
+Adjusted income tax expense (1) | (54,980) | (34,188) | (101,260) | (63,630)
+Adjusted net income | 158,668 | 117,987 | 301,164 | 219,594
+﻿
+Denominator - Diluted | 33,227,383 | 33,956,638 | 33,582,900 | 33,920,939
+﻿
+Adjusted diluted earnings per share | 4.78 | 3.47 | 8.97 | 6.47
+
+﻿
+
+(1) The tax rates used in calculating adjusted net income for the three and six months ended June 3 0 , 2022 was 25.7% % and 2 5.2 %, respectively, and for the three and six months ended June 3 0 , 202 1 was 22.5 % , which are reflective of the Company’s GAAP tax rates for the applicable periods.
+
+﻿
+
+C entury Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+Adjusted homebuilding gross margin excluding inventory impairment and other and interest is not a measurement of financial performance under United States generally accepted accounting principles; however, the Company’s management believes that this information is meaningful as it isolates the impact that inventory impairment and indebtedness have on homebuilding gross margin and permits the Company’s stockholders to make better comparisons with the Company’s competitors, who adjust gross margins in a similar fashion. This non-GAAP financial measure should not be used as a substitute for the Company’s operating results. An analysis of any non-GAAP financial measure should be used in conjunction with results presented in accordance with GAAP .
+
+﻿
+
+Adjusted Homebuilding Gross Margin
+
+(in thousands)
+
+﻿
+
+﻿
+﻿
+﻿ | Three Months Ended June 30,
+﻿ | 2022 | 2021
+﻿
+Home sales revenues | 1,134,535 | 100.0 | 1,004,789 | 100.0
+Cost of home sales revenues | (814,895) | (71.8) | (764,668) | (76.1)
+Inventory impairment and other | — | — | (41) | (0.0)
+Gross margin from home sales | 319,640 | 28.2 | 240,080 | 23.9
+Add: Inventory impairment and other | — | — | 41 | 0.0
+Add: Interest in cost of home sales revenues | 13,473 | 1.2 | 18,406 | 1.8
+Adjusted homebuilding gross margin excluding interest and inventory impairment and other | 333,113 | 29.4 | 258,527 | 25.7
+﻿
+﻿
+﻿
+﻿ | Six Months Ended June 30,
+﻿ | 2022 | 2021
+﻿
+Home sales revenues | 2,122,950 | 100.0 | 1,964,068 | 100.0
+Cost of home sales revenues | (1,523,968) | (71.8) | (1,521,175) | (77.5)
+Inventory impairment and other | — | — | (41) | (0.0)
+Gross margin from home sales | 598,982 | 28.2 | 442,852 | 22.5
+Add: Inventory impairment and other | — | — | 41 | 0.0
+Add: Interest in cost of home sales revenues | 25,619 | 1.2 | 36,783 | 1.9
+Adjusted homebuilding gross margin excluding interest and inventory impairment and other | 624,601 | 29.4 | 479,676 | 24.4
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+C entury Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+Adjusted EBITDA
+
+﻿
+
+Adjusted EBITDA is a non-GAAP financial measure we use as a supplemental measure in evaluating operating performance. We define Adjusted EBITDA as consolidated net income before (i) income tax expense, (ii) interest in cost of home sales revenues, (iii) other interest expense, (iv) depreciation and amortization expense, (v) loss on debt extinguishment, (vi) inventory impairment and other. We believe Adjusted EBITDA provides an indicator of general economic performance that is not affected by fluctuations in interest rates or effective tax rates, levels of depreciation or amortization, and items considered to be non-recurring. Accordingly, our management believes that this measurement is useful for comparing general operating performance from period to period. Adjusted EBITDA should be considered in addition to, and not as a substitute for, consolidated net income in accordance with GAAP as a measure of performance. Our presentation of Adjusted EBITDA should not be construed as an indication that our future results will be unaffected by unusual or non-recurring items. Our Adjusted EBITDA is limited as an analytical tool, and should not be considered in isolation or as a substitute for analysis of our results as reported under GAAP.
+
+﻿
+
+(in thousands)
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended June 30, | Six Months Ended June 30,
+﻿ | 2022 | 2021 | % Change | 2022 | 2021 | % Change
+Net income | 158,668 | 117,910 | 34.6 | 301,164 | 219,562 | 37.2
+Income tax expense | 54,980 | 34,224 | 60.6 | 101,260 | 63,621 | 59.2
+Interest in cost of home sales revenues | 13,473 | 18,406 | (26.8) | 25,619 | 36,783 | (30.4)
+Interest expense (income) | (147) | (172) | (14.5) | (12) | (283) | (95.8)
+Depreciation and amortization expense | 2,746 | 2,849 | (3.6) | 5,352 | 5,655 | (5.4)
+EBITDA | 229,720 | 173,217 | 32.6 | 433,383 | 325,338 | 33.2
+Inventory impairment and other | — | 41 | NM | — | 41 | NM
+Adjusted EBITDA | 229,720 | 173,258 | 32.6 | 433,383 | 325,379 | 33.2
+
+﻿
+
+NM – Not Meaningful
+
+Century Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+Ratio of Net Homebuilding Debt to Net Capital
+
+The following table presents the Company’s ratio of net homebuilding debt to net capital, which is a non-GAAP financial measure. The Company calculates this by dividing net homebuilding debt ( homebuilding debt less cash and cash equivalents , and cash held in escrow ) by net capital (net homebuilding debt plus total stockholders’ equity). Homebuilding debt is our total debt minus outstanding borrowings under our construction loan agreement and mortgage repurchase facilities. The most directly comparable GAAP measure is the ratio of debt to capital. The Company believes the ratio of net homebuilding debt to net capital is a relevant and useful financial measure to investors in understanding the leverage employed in its operations and as an indicator of the Company’s ability to obtain external financing .
+
+(in thousands)
+
+﻿
+
+﻿
+
+﻿
+﻿ | June 30, | December 31,
+﻿ | 2022 | 2021
+Notes payable | 1,009,631 | 998,936
+Revolving line of credit | 141,000 | —
+Construction loan agreement | (917) | —
+Total homebuilding debt | 1,149,714 | 998,936
+Total stockholders&#x27; equity | 1,951,164 | 1,764,508
+Total capital | 3,100,878 | 2,763,444
+Homebuilding debt to capital | 37.1% | 36.1%
+﻿
+Total homebuilding debt | 1,149,714 | 998,936
+Cash and cash equivalents | (78,011) | (316,310)
+Cash held in escrow | (82,494) | (52,297)
+Net homebuilding debt | 989,209 | 630,329
+Total stockholders&#x27; equity | 1,951,164 | 1,764,508
+Net capital | 2,940,373 | 2,394,837
+﻿
+Net homebuilding debt to net capital | 33.6% | 26.3%
+
+﻿
+
+﻿
+
+Contact Information:
+
+Tyler Langton, Senior Vice President of Investor Relations
+
+303-268-8345
+
+Investorrelations @CenturyCommunities.com
+
+﻿
+
+Category:
+Earnings
+
+﻿
+
+﻿</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

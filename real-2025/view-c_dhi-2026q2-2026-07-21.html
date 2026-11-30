@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horton D R Inc /De/: A homebuilder&#x27;s quarterly earnings release, period ending June 2026 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036271"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real/index.html">Fitted as of 2026-11-29</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Horton D R Inc /De/: A homebuilder&#x27;s quarterly earnings release, period ending June 2026</h1><div class="wkv"><div class="k">Source</div><div>Horton D R Inc /De/: A homebuilder&#x27;s quarterly earnings release, period ending June 2026</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_dhi/c_dhi-2026q2-2026-07-21.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>676b2cf6955cd6b895cd2aa5604adee677dc08fbdf1df5f5520cc4b824bb8028</code></div><div class="k">Size</div><div>31,953 bytes</div><div class="k">The file</div><div><a href="sources/c_dhi-2026q2-2026-07-21.txt" target="_blank" rel="noopener">c_dhi-2026q2-2026-07-21.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_dhi-2026q2-2026-07-21/production">Homes closed in the quarter (number of homes): 23,983</a> <span class="key">(outside the window)</span></li><li><a href="#c_dhi-2026q2-2026-07-21/backlog">Backlog at quarter end, dollar value (in millions of dollars): 6,179.4</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+a6302026exhibit991.htm
+EX-99.1
+
+Document
+
+Exhibit 99.1
+
+D.R. HORTON, INC., AMERICA’S BUILDER, REPORTS FISCAL 2026 THIRD QUARTER EARNINGS AND DECLARES QUARTERLY DIVIDEND OF $0.45 PER SHARE
+
+ARLINGTON, Texas (Business Wire) - July 21, 2026 - D.R. Horton, Inc. (NYSE:DHI), America’s Builder, today reported its third fiscal quarter results. All comparisons in this release are to the respective prior year period, unless noted otherwise.
+
+Fiscal 2026 Third Quarter Highlights
+As of or for the quarter ended June 30, 2026
+• Net income attributable to D.R. Horton of $904.9 million or $3.20 per diluted share
+• Consolidated pre-tax income of $1.2 billion, with a pre-tax profit margin of 13.3%
+• Consolidated revenues of $9.2 billion
+• Home sales revenues increased 1% to $8.7 billion and homes closed increased 4% to 23,983 homes
+• Net sales orders of 23,084 homes with an order value of $8.4 billion
+• Book value per share increased 5% to $84.85
+• Repurchased 4.2 million shares of common stock for $615.7 million and paid cash dividends of $127.1 million
+
+Consolidated Results
+Three months ended June 30, 2026
+Net income attributable to D.R. Horton for its third fiscal quarter decreased 12% to $904.9 million, and earnings per diluted share decreased 5% to $3.20. Consolidated pre-tax income totaled $1.2 billion on revenues of $9.2 billion, resulting in a pre-tax profit margin of 13.3%.
+
+Nine months ended June 30, 2026
+Net income attributable to D.R. Horton for the first nine months of fiscal 2026 decreased 20% to $2.1 billion, and earnings per diluted share decreased 13% to $7.45. Consolidated pre-tax income totaled $2.9 billion on revenues of $23.7 billion, resulting in a pre-tax profit margin of 12.2%.
+
+Cash provided by operations was $880.8 million during the nine months ended June 30, 2026. Total liquidity at quarter end was $6.1 billion, and the Company&#x27;s debt to total capital ratio was 23.0%. Debt to total capital ratio consists of notes payable divided by stockholders&#x27; equity plus notes payable. The Company has $600 million of homebuilding senior notes maturing in the next twelve months.
+
+For the trailing twelve months ended June 30, 2026, the Company&#x27;s return on equity (ROE) was 12.8% and return on assets (ROA) was 8.5%. ROE is calculated as net income attributable to D.R. Horton for the trailing twelve months divided by average stockholders&#x27; equity, where average stockholders&#x27; equity is the sum of ending stockholders&#x27; equity balances of the trailing five quarters divided by five. ROA is calculated as net income attributable to D.R. Horton for the trailing twelve months divided by average consolidated assets, where average consolidated assets is the sum of total asset balances for the trailing five quarters divided by five.
+
+David Auld, Executive Chairman, said:
+“The D.R. Horton team delivered a solid third quarter, highlighted by earnings per diluted share of $3.20, consolidated pre-tax income of $1.2 billion, revenues of $9.2 billion and a pre-tax profit margin of 13.3%. We closed 23,983 homes, which was at the high end of our guidance range, while achieving a home sales gross margin of 20.7%. Consistent with our balanced approach to capital allocation and strong cash flow generation, we returned $742.8 million to shareholders through share repurchases and dividends during the quarter.
+
+“Our teams are managing each community with discipline, balancing pace, price, incentives and inventory levels to maximize returns. Affordability constraints and cautious consumer sentiment continue to impact new home demand, and we expect sales incentives to remain elevated during the fourth quarter, with incentive levels dependent on demand, mortgage rates and other market conditions.
+
+“Our experienced local operators, broad national footprint, flexible lot supply and strong balance sheet position us to compete effectively and capture demand across our markets. We remain focused on disciplined capital allocation and are committed to delivering value to our homebuyers while enhancing long-term returns for our shareholders.”
+
+Homebuilding
+Three months ended June 30, 2026
+Homebuilding revenue for the third quarter increased 1% to $8.7 billion, and homes closed increased 4% to 23,983 homes. Homebuilding pre-tax income decreased 10% to $1.1 billion, and pre-tax profit margin was 12.3%. Net sales orders totaled 23,084 homes with an order value of $8.4 billion, flat with the same quarter of fiscal 2025. The Company’s cancellation rate (cancelled sales orders divided by gross sales orders) for the quarter was 20% compared to 17% in the prior year quarter.
+
+Nine months ended June 30, 2026
+Homebuilding revenue for the first nine months of fiscal 2026 decreased 3% to $22.3 billion, and homes closed of 61,287 homes were flat with the same period of fiscal 2025. Homebuilding pre-tax income decreased 19% to $2.5 billion, and pre-tax profit margin was 11.4%. Net sales orders increased 5% to 66,376 homes, and sales order value increased 4% to $24.3 billion. The cancellation rate for the first nine months of fiscal 2026 was 18% compared to 17% in the prior year period.
+
+At quarter end, the Company had 38,000 homes in inventory, of which 23,300 were unsold. 7,600 of the Company’s unsold homes were completed, including 600 that had been completed for greater than six months. Of the Company’s homes closed during the nine months ended June 30, 2026, 67% were on lots developed by Forestar or third parties, up from 65% during the prior year period.
+
+The Company’s homebuilding return on inventory (ROI) for the trailing twelve months ended June 30, 2026 was 17.0%. Homebuilding ROI is calculated as homebuilding pre-tax income for the trailing twelve months divided by average inventory, where average inventory is the sum of ending homebuilding inventory balances for the trailing five quarters divided by five.
+
+Non-Homebuilding Segments
+Three months ended June 30, 2026
+• Rental: Rental operations revenues were $266.1 million from the sale of 601 single-family rental homes and 339 multi-family rental units with pre-tax income of $31.0 million, resulting in a pre-tax profit margin of 11.6%.
+• Forestar: Forestar sold 3,659 lots and generated $407.0 million of revenue and $48.7 million of pre-tax income, resulting in a pre-tax profit margin of 12.0%.
+• Financial Services: Financial services revenues were $220.7 million with pre-tax income of $70.3 million, resulting in a pre-tax profit margin of 31.9%.
+
+Nine months ended June 30, 2026
+• Rental: Rental operations revenues were $587.4 million from the sale of 1,564 single-family rental homes and 555 multi-family rental units with pre-tax income of $43.5 million, resulting in a pre-tax profit margin of 7.4%.
+• Forestar: Forestar sold 8,541 lots and generated $1.1 billion of revenue and $113.4 million of pre-tax income, resulting in a pre-tax profit margin of 10.8%.
+• Financial Services: Financial services revenues were $598.2 million with pre-tax income of $180.0 million, resulting in a pre-tax profit margin of 30.1%.
+
+Share Repurchases and Dividends
+During the third quarter of fiscal 2026, the Company repurchased 4.2 million shares of common stock for $615.7 million, for a total of 14.6 million shares repurchased for $2.2 billion during the nine months ended June 30, 2026. Common shares outstanding at June 30, 2026 totaled 280.7 million, down 6% from a year ago, and the Company’s remaining stock repurchase authorization was $1.1 billion.
+
+The Company paid cash dividends of $127.1 million during the third quarter of fiscal 2026, for a total of $388.3 million of dividends paid during the nine months ended June 30, 2026. Subsequent to quarter end, the Company declared a quarterly cash dividend of $0.45 per share payable on August 13, 2026 to stockholders of record on August 6, 2026.
+
+Guidance
+Based on the Company’s results for the first nine months of fiscal 2026 and current market conditions, D.R. Horton is updating its guidance for fiscal 2026 as follows:
+• Consolidated revenues in the range of $32.5 billion to $33.0 billion
+• Homes closed by homebuilding operations of 83,800 homes to 84,300 homes
+• Income tax rate of approximately 25.0%
+The Company is reiterating its fiscal 2026 guidance as follows:
+• Consolidated cash flow provided by operations of at least $3.0 billion
+• Share repurchases of approximately $2.5 billion
+• Dividend payments of approximately $500 million
+The Company plans to also provide guidance for its fourth quarter of fiscal 2026 on its conference call today.
+
+Conference Call and Webcast Details
+The Company will host a conference call today (Tuesday, July 21) at 8:30 a.m. Eastern Time. The dial-in number is 888-506-0062 (reference entry code 832533), and the call will also be webcast from the Company’s website at investor.drhorton.com.
+
+Fourth Quarter Conference Call
+As previously announced, the Company plans to release financial results for its fourth quarter and fiscal year 2026 on Thursday, October 29, 2026 before the market opens, with a conference call at 8:30 a.m. Eastern Time. Details on how to access the call will be available at a later date.
+
+About D.R. Horton, Inc.
+D.R. Horton, Inc., America’s Builder, has been the largest homebuilder by volume in the United States since 2002 and has closed 1.3 million homes in its 47-year history. D.R. Horton has operations in 126 markets in 36 states across the United States and is engaged in the construction and sale of high-quality homes through its diverse product portfolio with sales prices generally ranging from $200,000 to over $1,000,000. The Company also constructs and sells both single-family and multi-family rental properties. During the twelve-month period ended June 30, 2026, D.R. Horton closed 84,655 homes in its homebuilding operations, in addition to 3,129 single-family rental homes and 2,370 multi-family rental units in its rental operations. D.R. Horton also provides mortgage financing, title services and insurance agency services for its homebuyers and is the majority-owner of Forestar Group Inc., a publicly traded national residential lot development company.
+
+Forward-Looking Statements
+Portions of this document may constitute “forward-looking statements” as defined by the Private Securities Litigation Reform Act of 1995. Although D.R. Horton believes any such statements are based on reasonable assumptions, there is no assurance that actual outcomes will not be materially different. All forward-looking statements are based upon information available to D.R. Horton on the date this release was issued. D.R. Horton does not undertake any obligation to publicly update or revise any forward-looking statements, whether as a result of new information, future events or otherwise. Forward-looking statements in this release include that affordability constraints and cautious consumer sentiment continue to impact new home demand, and we expect sales incentives to remain elevated during the fourth quarter, with incentive levels dependent on demand, mortgage rates and other market conditions; our experienced local operators, broad national footprint, flexible lot supply and strong balance sheet position us to compete effectively and capture demand across our markets; and we remain focused on disciplined capital allocation and are committed to delivering value to our homebuyers while enhancing long-term returns for our shareholders. The forward-looking statements also include all metrics in the Guidance section.
+
+Factors that may cause the actual results to be materially different from the future results expressed by the forward-looking statements include, but are not limited to:
+• the cyclical nature of the homebuilding, rental and lot development industries and changes in economic, real estate or other conditions;
+• adverse developments affecting the capital markets and financial institutions, which could limit our ability to access capital, increase our cost of capital and impact our liquidity and capital resources;
+• reductions in the availability of mortgage financing provided by government agencies, changes in government financing programs, a decrease in our ability to sell mortgage loans on attractive terms or an increase in mortgage interest rates;
+• the risks associated with our land, lot and rental inventory;
+• our ability to effect our growth strategies, acquisitions, investments or other strategic initiatives successfully;
+• the impact of an inflationary, deflationary or higher interest rate environment;
+• risks of acquiring land, building materials and skilled labor and challenges obtaining regulatory approvals;
+• the effects of public health issues such as a major epidemic or pandemic on the economy and our businesses;
+• the effects of weather conditions and natural disasters on our business and financial results;
+• home warranty and construction defect claims;
+• the effects of health and safety incidents;
+• reductions in the availability of performance bonds;
+• increases in the costs of owning a home;
+• the effects of information technology failures, cybersecurity incidents, and the failure to satisfy privacy and data protection laws and regulations;
+• the effects of governmental regulations and environmental matters on our land development and housing operations;
+• the effects of changes in income tax and securities laws;
+• the effects of governmental regulations on our financial services operations;
+• the effects of competitive conditions within the industries in which we operate;
+• our ability to manage and service our debt and comply with related debt covenants, restrictions and limitations;
+• the effects of negative publicity;
+• the effects of the loss of key personnel; and
+• the effects of actions by activist stockholders.
+
+Additional information about issues that could lead to material changes in performance is contained in D.R. Horton’s annual report on Form 10-K and its most recent quarterly report on Form 10-Q, both of which are filed with the Securities and Exchange Commission.
+
+Contact
+D.R. Horton, Inc.
+Jessica Hansen, 817-390-8200
+Senior Vice President - Communications
+InvestorRelations@drhorton.com
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+CONSOLIDATED BALANCE SHEETS
+(UNAUDITED)
+
+June 30, 2026 | September 30, 2025
+(In millions)
+ASSETS
+Cash and cash equivalents | 2,078.7 | 2,985.4
+Restricted cash | 56.2 | 47.9
+Total cash, cash equivalents and restricted cash | 2,134.9 | 3,033.3
+Inventories:
+Construction in progress and finished homes | 9,083.9 | 7,648.5
+Residential land and lots — developed, under development, held for development and held for sale | 14,557.2 | 14,935.5
+Rental properties | 3,045.8 | 2,703.3
+Total inventory | 26,686.9 | 25,287.3
+Mortgage loans held for sale | 2,990.6 | 2,566.5
+Deferred tax asset, net | — | 44.5
+Property and equipment, net | 607.5 | 578.9
+Other assets | 3,927.9 | 3,797.2
+Goodwill | 163.5 | 163.5
+Total assets | 36,511.3 | 35,471.2
+LIABILITIES
+Accounts payable | 1,388.4 | 1,221.9
+Deferred tax liability, net | 43.4 | —
+Accrued expenses and other liabilities | 3,560.4 | 3,541.6
+Notes payable | 7,112.6 | 5,965.5
+Total liabilities | 12,104.8 | 10,729.0
+EQUITY
+Common stock, $.01 par value, 1,000,000,000 shares authorized, 404,898,495 shares issued and 280,730,194 shares outstanding at June 30, 2026 and 404,031,443 shares issued and 294,475,153 shares outstanding at September 30, 2025 | 4.0 | 4.0
+Additional paid-in capital | 3,634.9 | 3,576.1
+Retained earnings | 32,800.7 | 31,041.4
+Treasury stock, 124,168,301 shares and 109,556,290 shares at June 30, 2026 and September 30, 2025, respectively, at cost | (12,620.1) | (10,431.1)
+Stockholders’ equity | 23,819.5 | 24,190.4
+Noncontrolling interests | 587.0 | 551.8
+Total equity | 24,406.5 | 24,742.2
+Total liabilities and equity | 36,511.3 | 35,471.2
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+CONSOLIDATED STATEMENTS OF OPERATIONS
+(UNAUDITED)
+
+Three Months Ended June 30, | Nine Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+(In millions, except per share data)
+Revenues | 9,227.1 | 9,225.7 | 23,672.2 | 24,572.6
+Cost of sales | 7,080.9 | 7,016.5 | 18,227.9 | 18,553.1
+Selling, general and administrative expense | 991.2 | 944.3 | 2,759.7 | 2,721.1
+Other (income) expense | (71.2) | (93.2) | (207.0) | (236.7)
+Income before income taxes | 1,226.2 | 1,358.1 | 2,891.6 | 3,535.1
+Income tax expense | 307.5 | 325.0 | 713.5 | 831.0
+Net income | 918.7 | 1,033.1 | 2,178.1 | 2,704.1
+Net income attributable to noncontrolling interests | 13.8 | 8.5 | 30.5 | 24.2
+Net income attributable to D.R. Horton, Inc. | 904.9 | 1,024.6 | 2,147.6 | 2,679.9
+Net income per share attributable to D.R. Horton, Inc.
+Basic | 3.21 | 3.37 | 7.47 | 8.57
+Diluted | 3.20 | 3.36 | 7.45 | 8.53
+Weighted average shares outstanding
+Basic | 282.2 | 304.1 | 287.5 | 312.7
+Diluted | 283.0 | 304.9 | 288.4 | 314.1
+Other Consolidated Financial Data
+Interest charged to cost of sales | 46.1 | 38.4 | 115.5 | 100.9
+Depreciation and amortization | 29.0 | 25.2 | 84.8 | 73.9
+Interest incurred | 73.4 | 71.3 | 189.9 | 173.2
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+CONSOLIDATED STATEMENTS OF CASH FLOWS
+(UNAUDITED)
+
+Nine Months Ended June 30,
+2026 | 2025
+(In millions)
+OPERATING ACTIVITIES
+Net income | 2,178.1 | 2,704.1
+Adjustments to reconcile net income to net cash provided by operating activities:
+Depreciation and amortization | 84.8 | 73.9
+Stock-based compensation expense | 107.5 | 101.1
+Deferred income taxes | 88.0 | 101.2
+Inventory and land option charges | 65.2 | 100.8
+Changes in operating assets and liabilities:
+Increase in construction in progress and finished homes | (1,417.2) | (146.1)
+Decrease (increase) in residential land and lots – developed, under development, held for development and held for sale | 372.3 | (1,481.1)
+Increase in rental properties | (342.9) | (230.8)
+Increase in other assets | (108.8) | (136.5)
+Increase in mortgage loans held for sale | (424.1) | (290.2)
+Increase in accounts payable, accrued expenses and other liabilities | 277.9 | 152.7
+Net cash provided by operating activities | 880.8 | 949.1
+INVESTING ACTIVITIES
+Expenditures for property and equipment | (106.6) | (93.6)
+Proceeds from sale of assets | — | 18.4
+Payments related to business acquisitions, net of cash acquired | (87.9) | (53.1)
+Other investing activities | (19.0) | 4.8
+Net cash used in investing activities | (213.5) | (123.5)
+FINANCING ACTIVITIES
+Proceeds from notes payable | 3,495.0 | 3,012.0
+Repayment of notes payable | (2,789.9) | (1,891.1)
+Borrowings on mortgage repurchase facilities, net | 404.9 | 170.4
+Proceeds from stock associated with certain employee benefit plans | 8.9 | 8.5
+Cash paid for shares withheld for taxes | (55.2) | (64.2)
+Cash dividends paid | (388.3) | (376.4)
+Repurchases of common stock | (2,209.4) | (3,576.3)
+Net other financing activities | (31.7) | 12.4
+Net cash used in financing activities | (1,565.7) | (2,704.7)
+Net decrease in cash, cash equivalents and restricted cash | (898.4) | (1,879.1)
+Cash, cash equivalents and restricted cash at beginning of period | 3,033.3 | 4,544.0
+Cash, cash equivalents and restricted cash at end of period | 2,134.9 | 2,664.9
+SUPPLEMENTAL DISCLOSURES OF NON-CASH ACTIVITIES
+Notes payable issued for inventory | — | 5.5
+Stock issued under employee incentive plans | 114.0 | 147.2
+Repurchases of common stock not settled | — | 23.2
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+SEGMENT INFORMATION
+(UNAUDITED)
+
+June 30, 2026
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Assets
+Cash and cash equivalents | 1,268.8 | 118.4 | 394.9 | 255.5 | 41.1 | 2,078.7
+Restricted cash | 25.5 | 4.3 | — | 26.4 | — | 56.2
+Inventories:
+Construction in progress and finished homes | 9,218.1 | — | — | — | (134.2) | 9,083.9
+Residential land and lots | 12,096.7 | — | 2,711.5 | — | (251.0) | 14,557.2
+Rental properties | — | 3,054.9 | — | — | (9.1) | 3,045.8
+21,314.8 | 3,054.9 | 2,711.5 | — | (394.3) | 26,686.9
+Mortgage loans held for sale | — | — | — | 2,990.6 | — | 2,990.6
+Deferred tax asset, net | 45.4 | (42.2) | — | — | (3.2) | —
+Property and equipment, net | 572.8 | 0.6 | 7.3 | 3.9 | 22.9 | 607.5
+Other assets | 3,528.5 | 55.8 | 106.9 | 213.5 | 23.2 | 3,927.9
+Goodwill | 134.3 | — | — | — | 29.2 | 163.5
+26,890.1 | 3,191.8 | 3,220.6 | 3,489.9 | (281.1) | 36,511.3
+Liabilities
+Accounts payable | 1,212.8 | 217.0 | 65.3 | 0.3 | (107.0) | 1,388.4
+Deferred tax liability, net | — | — | 92.8 | — | (49.4) | 43.4
+Accrued expenses and other liabilities | 3,145.4 | 47.7 | 410.9 | 339.3 | (382.9) | 3,560.4
+Notes payable | 3,685.3 | 820.3 | 793.8 | 1,813.2 | — | 7,112.6
+8,043.5 | 1,085.0 | 1,362.8 | 2,152.8 | (539.3) | 12,104.8
+
+September 30, 2025
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Assets
+Cash and cash equivalents | 2,210.5 | 140.8 | 379.2 | 244.5 | 10.4 | 2,985.4
+Restricted cash | 25.5 | 2.5 | — | 19.9 | — | 47.9
+Inventories:
+Construction in progress and finished homes | 7,743.7 | — | — | — | (95.2) | 7,648.5
+Residential land and lots | 12,572.8 | — | 2,645.1 | — | (282.4) | 14,935.5
+Rental properties | — | 2,710.4 | — | — | (7.1) | 2,703.3
+20,316.5 | 2,710.4 | 2,645.1 | — | (384.7) | 25,287.3
+Mortgage loans held for sale | — | — | — | 2,566.5 | — | 2,566.5
+Deferred tax asset, net | 125.7 | (42.2) | — | — | (39.0) | 44.5
+Property and equipment, net | 543.0 | 0.6 | 8.1 | 4.3 | 22.9 | 578.9
+Other assets | 3,344.1 | 38.9 | 104.6 | 220.6 | 89.0 | 3,797.2
+Goodwill | 134.3 | — | — | — | 29.2 | 163.5
+26,699.6 | 2,851.0 | 3,137.0 | 3,055.8 | (272.2) | 35,471.2
+Liabilities
+Accounts payable | 1,016.8 | 230.6 | 71.0 | 0.7 | (97.2) | 1,221.9
+Accrued expenses and other liabilities | 3,122.1 | 34.7 | 494.3 | 294.7 | (404.2) | 3,541.6
+Notes payable | 3,154.4 | 600.0 | 802.8 | 1,408.3 | — | 5,965.5
+7,293.3 | 865.3 | 1,368.1 | 1,703.7 | (501.4) | 10,729.0
+
+_________________
+(1) Amounts include the balances of the Company&#x27;s other businesses and the elimination of intercompany transactions.
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+SEGMENT INFORMATION
+(UNAUDITED)
+
+Three Months Ended June 30, 2026
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Revenues
+Home sales | 8,681.9 | — | — | — | — | 8,681.9
+Land/lot sales and other | 4.3 | — | 407.0 | — | (352.9) | 58.4
+Rental property sales | — | 266.1 | — | — | — | 266.1
+Financial services | — | — | — | 220.7 | — | 220.7
+8,686.2 | 266.1 | 407.0 | 220.7 | (352.9) | 9,227.1
+Cost of sales
+Home sales (2) | 6,884.6 | — | — | — | (75.0) | 6,809.6
+Land/lot sales and other | 3.0 | — | 322.1 | — | (290.5) | 34.6
+Rental property sales | — | 218.0 | — | — | (3.2) | 214.8
+Inventory and land option charges | 21.0 | 0.1 | 0.8 | — | — | 21.9
+6,908.6 | 218.1 | 322.9 | — | (368.7) | 7,080.9
+Selling, general and administrative expense | 720.6 | 55.5 | 38.3 | 172.1 | 4.7 | 991.2
+Other (income) expense (3) | (9.6) | (38.5) | (2.9) | (21.7) | 1.5 | (71.2)
+Income before income taxes | 1,066.6 | 31.0 | 48.7 | 70.3 | 9.6 | 1,226.2
+
+Nine Months Ended June 30, 2026
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Revenues
+Home sales | 22,240.1 | — | — | — | — | 22,240.1
+Land/lot sales and other | 38.2 | — | 1,054.3 | — | (846.0) | 246.5
+Rental property sales | — | 587.4 | — | — | — | 587.4
+Financial services | — | — | — | 598.2 | — | 598.2
+22,278.3 | 587.4 | 1,054.3 | 598.2 | (846.0) | 23,672.2
+Cost of sales
+Home sales (2) | 17,695.3 | — | — | — | (191.1) | 17,504.2
+Land/lot sales and other | 29.6 | — | 827.1 | — | (688.2) | 168.5
+Rental property sales | — | 493.8 | — | — | (3.8) | 490.0
+Inventory and land option charges | 56.7 | 0.4 | 7.9 | — | 0.2 | 65.2
+17,781.6 | 494.2 | 835.0 | — | (882.9) | 18,227.9
+Selling, general and administrative expense | 2,002.0 | 154.4 | 112.7 | 477.0 | 13.6 | 2,759.7
+Other (income) expense (3) | (37.9) | (104.7) | (6.8) | (58.8) | 1.2 | (207.0)
+Income before income taxes | 2,532.6 | 43.5 | 113.4 | 180.0 | 22.1 | 2,891.6
+Summary Cash Flow Information
+Cash provided by (used in) operating activities | 1,349.5 | (324.6) | 27.6 | (221.7) | 50.0 | 880.8
+
+__________
+(1) Amounts include the results of the Company&#x27;s other businesses and the elimination of intercompany transactions.
+(2) Amount in the Eliminations and Other column represents the recognition of profit on lots sold from Forestar to the homebuilding segment. Intercompany profit is eliminated in the consolidated financial statements when Forestar sells lots to the homebuilding segment and is recognized in the consolidated financial statements when the homebuilding segment closes homes on the lots to homebuyers.
+(3) Other (income) expense primarily includes interest and rental income but also consists of various other types of ancillary income, gains, expenses and losses not directly associated with sales of homes, land and lots.
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+SEGMENT INFORMATION
+(UNAUDITED)
+
+Three Months Ended June 30, 2025
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Revenues
+Home sales | 8,561.0 | — | — | — | — | 8,561.0
+Land/lot sales and other | 19.8 | — | 390.5 | — | (354.1) | 56.2
+Rental property sales | — | 380.7 | — | — | — | 380.7
+Financial services | — | — | — | 227.8 | — | 227.8
+8,580.8 | 380.7 | 390.5 | 227.8 | (354.1) | 9,225.7
+Cost of sales
+Home sales (2) | 6,691.6 | — | — | — | (62.2) | 6,629.4
+Land/lot sales and other | 17.0 | — | 308.9 | — | (288.0) | 37.9
+Rental property sales | — | 295.6 | — | — | (0.6) | 295.0
+Inventory and land option charges | 51.9 | 0.4 | 1.9 | — | — | 54.2
+6,760.5 | 296.0 | 310.8 | — | (350.8) | 7,016.5
+Selling, general and administrative expense | 670.0 | 61.4 | 37.4 | 171.0 | 4.5 | 944.3
+Other (income) expense (3) | (36.0) | (31.5) | (1.3) | (24.5) | 0.1 | (93.2)
+Income before income taxes | 1,186.3 | 54.8 | 43.6 | 81.3 | (7.9) | 1,358.1
+
+Nine Months Ended June 30, 2025
+Homebuilding | Rental | Forestar | Financial Services | Eliminations and Other (1) | Consolidated
+(In millions)
+Revenues
+Home sales | 22,887.9 | — | — | — | — | 22,887.9
+Land/lot sales and other | 63.1 | — | 991.9 | — | (828.3) | 226.7
+Rental property sales | — | 835.0 | — | — | — | 835.0
+Financial services | — | — | — | 623.0 | — | 623.0
+22,951.0 | 835.0 | 991.9 | 623.0 | (828.3) | 24,572.6
+Cost of sales
+Home sales (2) | 17,828.4 | — | — | — | (165.3) | 17,663.1
+Land/lot sales and other | 33.7 | — | 774.1 | — | (675.8) | 132.0
+Rental property sales | — | 657.8 | — | — | (0.6) | 657.2
+Inventory and land option charges | 93.2 | 4.3 | 3.9 | — | (0.6) | 100.8
+17,955.3 | 662.1 | 778.0 | — | (842.3) | 18,553.1
+Selling, general and administrative expense | 1,944.5 | 165.8 | 111.8 | 485.4 | 13.6 | 2,721.1
+Other (income) expense (3) | (83.0) | (82.3) | (4.1) | (65.4) | (1.9) | (236.7)
+Income before income taxes | 3,134.2 | 89.4 | 106.2 | 203.0 | 2.3 | 3,535.1
+Summary Cash Flow Information
+Cash provided by (used in) operating activities | 1,738.6 | (294.5) | (453.9) | (20.1) | (21.0) | 949.1
+
+__________
+(1) Amounts include the results of the Company&#x27;s other businesses and the elimination of intercompany transactions.
+(2) Amount in the Eliminations and Other column represents the recognition of profit on lots sold from Forestar to the homebuilding segment. Intercompany profit is eliminated in the consolidated financial statements when Forestar sells lots to the homebuilding segment and is recognized in the consolidated financial statements when the homebuilding segment closes homes on the lots to homebuyers.
+(3) Other (income) expense primarily includes interest and rental income but also consists of various other types of ancillary income, gains, expenses and losses not directly associated with sales of homes, land and lots.
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+SALES, CLOSINGS AND BACKLOG
+HOMEBUILDING SEGMENT
+(Dollars in millions)
+
+NET SALES ORDERS
+Three Months Ended June 30, | Nine Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Homes | Value | Homes | Value | Homes | Value | Homes | Value
+Northwest | 1,183 | 617.6 | 1,294 | 683.6 | 3,340 | 1,777.1 | 3,703 | 1,980.1
+Southwest | 2,376 | 1,171.4 | 2,396 | 1,129.3 | 7,044 | 3,414.1 | 6,941 | 3,322.4
+South Central | 6,011 | 1,804.7 | 6,131 | 1,868.0 | 17,763 | 5,322.3 | 16,648 | 5,152.2
+Southeast | 5,456 | 1,862.0 | 5,475 | 1,830.1 | 15,427 | 5,223.9 | 15,077 | 5,094.2
+East | 4,857 | 1,653.8 | 4,887 | 1,696.5 | 13,877 | 4,778.8 | 13,228 | 4,579.8
+North | 3,201 | 1,330.2 | 2,888 | 1,214.8 | 8,925 | 3,738.9 | 7,748 | 3,305.8
+23,084 | 8,439.7 | 23,071 | 8,422.3 | 66,376 | 24,255.1 | 63,345 | 23,434.5
+
+HOMES CLOSED
+Three Months Ended June 30, | Nine Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Homes | Value | Homes | Value | Homes | Value | Homes | Value
+Northwest | 1,239 | 652.0 | 1,270 | 698.8 | 3,227 | 1,737.9 | 3,549 | 1,892.3
+Southwest | 2,438 | 1,171.6 | 2,396 | 1,166.2 | 6,498 | 3,086.6 | 6,937 | 3,369.7
+South Central | 6,660 | 1,967.1 | 6,239 | 1,938.2 | 16,399 | 4,867.9 | 15,943 | 4,954.7
+Southeast | 5,652 | 1,916.5 | 5,682 | 1,923.2 | 14,697 | 4,921.1 | 15,339 | 5,255.5
+East | 5,061 | 1,754.5 | 4,835 | 1,668.3 | 12,714 | 4,386.7 | 12,507 | 4,336.5
+North | 2,933 | 1,220.2 | 2,738 | 1,166.3 | 7,752 | 3,239.9 | 7,220 | 3,079.2
+23,983 | 8,681.9 | 23,160 | 8,561.0 | 61,287 | 22,240.1 | 61,495 | 22,887.9
+
+SALES ORDER BACKLOG
+As of June 30,
+2026 | 2025
+Homes | Value | Homes | Value
+Northwest | 589 | 316.9 | 689 | 372.0
+Southwest | 1,581 | 813.9 | 1,218 | 576.3
+South Central | 3,799 | 1,207.5 | 3,459 | 1,091.2
+Southeast | 3,135 | 1,124.7 | 2,833 | 974.1
+East | 3,595 | 1,276.0 | 3,465 | 1,255.7
+North | 3,284 | 1,440.4 | 2,411 | 1,068.8
+15,983 | <mark id="c_dhi-2026q2-2026-07-21/backlog">6,179.4</mark> | 14,075 | 5,338.1
+
+D.R. HORTON, INC. AND SUBSIDIARIES
+LAND AND LOT POSITION AND HOMES IN INVENTORY
+HOMEBUILDING SEGMENT
+
+LAND AND LOT POSITION
+June 30, 2026 | September 30, 2025
+Land/Lots Owned | Lots Controlled Through Land and Lot Purchase Contracts (1) | Total Land/Lots Owned and Controlled | Land/Lots Owned | Lots Controlled Through Land and Lot Purchase Contracts (1) | Total Land/Lots Owned and Controlled
+Northwest | 10,700 | 17,100 | 27,800 | 12,200 | 17,100 | 29,300
+Southwest | 16,800 | 31,400 | 48,200 | 19,600 | 31,200 | 50,800
+South Central | 29,500 | 119,300 | 148,800 | 35,900 | 111,900 | 147,800
+Southeast | 27,100 | 104,100 | 131,200 | 31,500 | 113,600 | 145,100
+East | 27,800 | 107,900 | 135,700 | 31,500 | 111,100 | 142,600
+North | 14,700 | 62,100 | 76,800 | 16,300 | 60,000 | 76,300
+126,600 | 441,900 | 568,500 | 147,000 | 444,900 | 591,900
+22 | 78 | 100 | 25 | 75 | 100
+
+_____________
+(1) Lots controlled at June 30, 2026 included approximately 41,000 lots owned or controlled by Forestar, 21,800 of which our homebuilding divisions had under contract to purchase and 19,200 of which our homebuilding divisions had a right of first offer to purchase. Lots controlled at September 30, 2025 included approximately 40,400 lots owned or controlled by Forestar, 22,800 of which our homebuilding divisions had under contract to purchase and 17,600 of which our homebuilding divisions had a right of first offer to purchase.
+
+HOMES IN INVENTORY (1)
+June 30, 2026 | September 30, 2025
+Northwest | 2,000 | 1,700
+Southwest | 3,800 | 3,200
+South Central | 9,500 | 7,700
+Southeast | 8,200 | 6,300
+East | 8,800 | 6,300
+North | 5,700 | 4,400
+38,000 | 29,600
+
+_____________
+(1) Homes in inventory exclude model homes and homes related to our rental operations.</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>
