@@ -1,4 +1,4 @@
-<!-- Inputs › Sector input delivery, for forecast c288b02e-1d8d-5a88-89a8-2b7bb3a5ca84; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_bundle.html?set=c288b02e-1d8d-5a88-89a8-2b7bb3a5ca84; inputs 866547bae21fec43 -->
+<!-- Inputs › Sector input delivery, for forecast c288b02e-1d8d-5a88-89a8-2b7bb3a5ca84; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_bundle.html?set=c288b02e-1d8d-5a88-89a8-2b7bb3a5ca84; inputs 2741d051ff836e1f -->
 
 World shown  5 of 5 worlds in this bundle
 

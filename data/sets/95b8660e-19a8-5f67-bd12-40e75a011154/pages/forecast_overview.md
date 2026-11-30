@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Introduction, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_overview.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs 6325c6bd5c8d8035 -->
+<!-- Model and Forecast › Introduction, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_overview.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs d877286f4a999056 -->
 
 # Overview of Forecast Bundle 38a0cf1a-8b2f-579f-8d7b-c391036e3a7f
 

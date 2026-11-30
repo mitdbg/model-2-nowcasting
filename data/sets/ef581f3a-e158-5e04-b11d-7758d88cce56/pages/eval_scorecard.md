@@ -1,4 +1,4 @@
-<!-- Evaluation › Scorecard, for forecast ef581f3a-e158-5e04-b11d-7758d88cce56; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_scorecard.html?set=ef581f3a-e158-5e04-b11d-7758d88cce56; inputs 740c19377233c8f4 -->
+<!-- Evaluation › Scorecard, for forecast ef581f3a-e158-5e04-b11d-7758d88cce56; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_scorecard.html?set=ef581f3a-e158-5e04-b11d-7758d88cce56; inputs 4833ccb870715069 -->
 
 # Scorecard
 

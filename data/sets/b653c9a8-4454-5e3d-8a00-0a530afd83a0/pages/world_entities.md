@@ -1,4 +1,4 @@
-<!-- Inputs › Entities, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_entities.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs 37bd17a9b0363e11 -->
+<!-- Inputs › Entities, for forecast b653c9a8-4454-5e3d-8a00-0a530afd83a0; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_entities.html?set=b653c9a8-4454-5e3d-8a00-0a530afd83a0; inputs 2f0a03c80b9545e6 -->
 
 World shown World seed 20261107 (the bundle's only world)
 

@@ -1,4 +1,4 @@
-<!-- Inputs › Observations, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_observations.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs 495564edea843252 -->
+<!-- Inputs › Observations, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_observations.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs 2b8bb68d18592584 -->
 
 World shown  5 of 5 worlds in this bundle
 

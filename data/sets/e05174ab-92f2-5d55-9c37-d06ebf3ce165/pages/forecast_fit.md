@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Fitted Parameters, for forecast e05174ab-92f2-5d55-9c37-d06ebf3ce165; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_fit.html?set=e05174ab-92f2-5d55-9c37-d06ebf3ce165; inputs c4d6ca16351f4161 -->
+<!-- Model and Forecast › Fitted Parameters, for forecast e05174ab-92f2-5d55-9c37-d06ebf3ce165; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_fit.html?set=e05174ab-92f2-5d55-9c37-d06ebf3ce165; inputs dd4984b5a55e871b -->
 
 Forecast shown  one forecast for each of the bundle's 5 worlds
 

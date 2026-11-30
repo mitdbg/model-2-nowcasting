@@ -1,4 +1,4 @@
-<!-- Inputs › Entities, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_entities.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs b97ea6d98e35f972 -->
+<!-- Inputs › Entities, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_entities.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs 46cfb031e3555c1f -->
 
 World shown  5 of 5 worlds in this bundle
 

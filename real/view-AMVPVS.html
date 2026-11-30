@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value of shipments, motor vehicles and parts (M3; the companies&#x27; revenue is worldwide, so a loose spread) (FRED series AMVPVS) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003052"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Value of shipments, motor vehicles and parts (M3; the companies&#x27; revenue is worldwide, so a loose spread) (FRED series AMVPVS)</h1><div class="wkv"><div class="k">Source</div><div>Value of shipments, motor vehicles and parts (M3; the companies&#x27; revenue is worldwide, so a loose spread) (FRED series AMVPVS)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/AMVPVS.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>e8df79243f6a88c09fa9210b7ae04b8ceb356406f23090884e674a52cf509433</code></div><div class="k">Size</div><div>7,130 bytes</div><div class="k">The file</div><div><a href="sources/AMVPVS.csv" target="_blank" rel="noopener">AMVPVS.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#AMVPVS/349">AMVPVS, 2021-01: 56622</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/350">AMVPVS, 2021-02: 52302</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/351">AMVPVS, 2021-03: 52610</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/352">AMVPVS, 2021-04: 48544</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/353">AMVPVS, 2021-05: 49684</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/354">AMVPVS, 2021-06: 49467</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/355">AMVPVS, 2021-07: 53206</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/356">AMVPVS, 2021-08: 52311</a> <span class="key">(outside the window)</span></li><li><a href="#AMVPVS/357">AMVPVS, 2021-09: 50284</a> <span class="key">→ sector shipments value of autos, 2021-09</span></li><li><a href="#AMVPVS/358">AMVPVS, 2021-10: 54255</a> <span class="key">→ sector shipments value of autos, 2021-10</span></li><li><a href="#AMVPVS/359">AMVPVS, 2021-11: 55220</a> <span class="key">→ sector shipments value of autos, 2021-11</span></li><li><a href="#AMVPVS/360">AMVPVS, 2021-12: 56742</a> <span class="key">→ sector shipments value of autos, 2021-12</span></li><li><a href="#AMVPVS/361">AMVPVS, 2022-01: 57868</a> <span class="key">→ sector shipments value of autos, 2022-01</span></li><li><a href="#AMVPVS/362">AMVPVS, 2022-02: 57826</a> <span class="key">→ sector shipments value of autos, 2022-02</span></li><li><a href="#AMVPVS/363">AMVPVS, 2022-03: 59789</a> <span class="key">→ sector shipments value of autos, 2022-03</span></li><li><a href="#AMVPVS/364">AMVPVS, 2022-04: 60253</a> <span class="key">→ sector shipments value of autos, 2022-04</span></li><li><a href="#AMVPVS/365">AMVPVS, 2022-05: 60538</a> <span class="key">→ sector shipments value of autos, 2022-05</span></li><li><a href="#AMVPVS/366">AMVPVS, 2022-06: 61061</a> <span class="key">→ sector shipments value of autos, 2022-06</span></li><li><a href="#AMVPVS/367">AMVPVS, 2022-07: 62167</a> <span class="key">→ sector shipments value of autos, 2022-07</span></li><li><a href="#AMVPVS/368">AMVPVS, 2022-08: 62661</a> <span class="key">→ sector shipments value of autos, 2022-08</span></li><li><a href="#AMVPVS/369">AMVPVS, 2022-09: 64290</a> <span class="key">→ sector shipments value of autos, 2022-09</span></li><li><a href="#AMVPVS/370">AMVPVS, 2022-10: 64550</a> <span class="key">→ sector shipments value of autos, 2022-10</span></li><li><a href="#AMVPVS/371">AMVPVS, 2022-11: 64422</a> <span class="key">→ sector shipments value of autos, 2022-11</span></li><li><a href="#AMVPVS/372">AMVPVS, 2022-12: 65078</a> <span class="key">→ sector shipments value of autos, 2022-12</span></li><li><a href="#AMVPVS/373">AMVPVS, 2023-01: 66538</a> <span class="key">→ sector shipments value of autos, 2023-01</span></li><li><a href="#AMVPVS/374">AMVPVS, 2023-02: 65031</a> <span class="key">→ sector shipments value of autos, 2023-02</span></li><li><a href="#AMVPVS/375">AMVPVS, 2023-03: 63178</a> <span class="key">→ sector shipments value of autos, 2023-03</span></li><li><a href="#AMVPVS/376">AMVPVS, 2023-04: 63401</a> <span class="key">→ sector shipments value of autos, 2023-04</span></li><li><a href="#AMVPVS/377">AMVPVS, 2023-05: 64871</a> <span class="key">→ sector shipments value of autos, 2023-05</span></li><li><a href="#AMVPVS/378">AMVPVS, 2023-06: 65058</a> <span class="key">→ sector shipments value of autos, 2023-06</span></li><li><a href="#AMVPVS/379">AMVPVS, 2023-07: 65995</a> <span class="key">→ sector shipments value of autos, 2023-07</span></li><li><a href="#AMVPVS/380">AMVPVS, 2023-08: 66319</a> <span class="key">→ sector shipments value of autos, 2023-08</span></li><li><a href="#AMVPVS/381">AMVPVS, 2023-09: 65496</a> <span class="key">→ sector shipments value of autos, 2023-09</span></li><li><a href="#AMVPVS/382">AMVPVS, 2023-10: 62664</a> <span class="key">→ sector shipments value of autos, 2023-10</span></li><li><a href="#AMVPVS/383">AMVPVS, 2023-11: 64331</a> <span class="key">→ sector shipments value of autos, 2023-11</span></li><li><a href="#AMVPVS/384">AMVPVS, 2023-12: 64995</a> <span class="key">→ sector shipments value of autos, 2023-12</span></li><li><a href="#AMVPVS/385">AMVPVS, 2024-01: 65706</a> <span class="key">→ sector shipments value of autos, 2024-01</span></li><li><a href="#AMVPVS/386">AMVPVS, 2024-02: 64996</a> <span class="key">→ sector shipments value of autos, 2024-02</span></li><li><a href="#AMVPVS/387">AMVPVS, 2024-03: 65880</a> <span class="key">→ sector shipments value of autos, 2024-03</span></li><li><a href="#AMVPVS/388">AMVPVS, 2024-04: 67044</a> <span class="key">→ sector shipments value of autos, 2024-04</span></li><li><a href="#AMVPVS/389">AMVPVS, 2024-05: 66986</a> <span class="key">→ sector shipments value of autos, 2024-05</span></li><li><a href="#AMVPVS/390">AMVPVS, 2024-06: 66345</a> <span class="key">→ sector shipments value of autos, 2024-06</span></li><li><a href="#AMVPVS/391">AMVPVS, 2024-07: 64629</a> <span class="key">→ sector shipments value of autos, 2024-07</span></li><li><a href="#AMVPVS/392">AMVPVS, 2024-08: 64604</a> <span class="key">→ sector shipments value of autos, 2024-08</span></li><li><a href="#AMVPVS/393">AMVPVS, 2024-09: 65069</a> <span class="key">→ sector shipments value of autos, 2024-09</span></li><li><a href="#AMVPVS/394">AMVPVS, 2024-10: 64609</a> <span class="key">→ sector shipments value of autos, 2024-10</span></li><li><a href="#AMVPVS/395">AMVPVS, 2024-11: 64622</a> <span class="key">→ sector shipments value of autos, 2024-11</span></li><li><a href="#AMVPVS/396">AMVPVS, 2024-12: 64431</a> <span class="key">→ sector shipments value of autos, 2024-12</span></li><li><a href="#AMVPVS/397">AMVPVS, 2025-01: 62894</a> <span class="key">→ sector shipments value of autos, 2025-01</span></li><li><a href="#AMVPVS/398">AMVPVS, 2025-02: 65680</a> <span class="key">→ sector shipments value of autos, 2025-02</span></li><li><a href="#AMVPVS/399">AMVPVS, 2025-03: 66903</a> <span class="key">→ sector shipments value of autos, 2025-03</span></li><li><a href="#AMVPVS/400">AMVPVS, 2025-04: 64952</a> <span class="key">→ sector shipments value of autos, 2025-04</span></li><li><a href="#AMVPVS/401">AMVPVS, 2025-05: 65342</a> <span class="key">→ sector shipments value of autos, 2025-05</span></li><li><a href="#AMVPVS/402">AMVPVS, 2025-06: 66171</a> <span class="key">→ sector shipments value of autos, 2025-06</span></li><li><a href="#AMVPVS/403">AMVPVS, 2025-07: 66773</a> <span class="key">→ sector shipments value of autos, 2025-07</span></li><li><a href="#AMVPVS/404">AMVPVS, 2025-08: 67218</a> <span class="key">→ sector shipments value of autos, 2025-08</span></li><li><a href="#AMVPVS/405">AMVPVS, 2025-09: 67584</a> <span class="key">→ sector shipments value of autos, 2025-09</span></li><li><a href="#AMVPVS/406">AMVPVS, 2025-10: 67261</a> <span class="key">→ sector shipments value of autos, 2025-10</span></li><li><a href="#AMVPVS/407">AMVPVS, 2025-11: 67411</a> <span class="key">→ sector shipments value of autos, 2025-11</span></li><li><a href="#AMVPVS/408">AMVPVS, 2025-12: 68304</a> <span class="key">→ sector shipments value of autos, 2025-12</span></li><li><a href="#AMVPVS/409">AMVPVS, 2026-01: 68901</a> <span class="key">→ sector shipments value of autos, 2026-01</span></li><li><a href="#AMVPVS/410">AMVPVS, 2026-02: 71287</a> <span class="key">→ sector shipments value of autos, 2026-02</span></li><li><a href="#AMVPVS/411">AMVPVS, 2026-03: 72113</a> <span class="key">→ sector shipments value of autos, 2026-03</span></li><li><a href="#AMVPVS/412">AMVPVS, 2026-04: 72438</a> <span class="key">→ sector shipments value of autos, 2026-04</span></li><li><a href="#AMVPVS/413">AMVPVS, 2026-05: 73232</a> <span class="key">→ sector shipments value of autos, 2026-05</span></li><li><a href="#AMVPVS/414">AMVPVS, 2026-06: 73066</a> <span class="key">→ sector shipments value of autos, 2026-06</span></li><li><a href="#AMVPVS/415">AMVPVS, 2026-07: 73734</a> <span class="key">→ sector shipments value of autos, 2026-07</span></li><li><a href="#AMVPVS/416">AMVPVS, 2026-08: 73244</a> <span class="key">→ sector shipments value of autos, 2026-08</span></li><li><a href="#AMVPVS/417">AMVPVS, 2026-09: 73693</a> <span class="key">→ sector shipments value of autos, 2026-09</span></li><li><a href="#AMVPVS/418">AMVPVS, 2026-10: 73897</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,AMVPVS
+1992-01-01,19589
+1992-02-01,20956
+1992-03-01,22722
+1992-04-01,23079
+1992-05-01,24483
+1992-06-01,23643
+1992-07-01,25360
+1992-08-01,24138
+1992-09-01,22800
+1992-10-01,24081
+1992-11-01,24352
+1992-12-01,23858
+1993-01-01,24773
+1993-02-01,25237
+1993-03-01,25339
+1993-04-01,25408
+1993-05-01,25534
+1993-06-01,25977
+1993-07-01,24837
+1993-08-01,24263
+1993-09-01,25718
+1993-10-01,27571
+1993-11-01,27126
+1993-12-01,27299
+1994-01-01,29372
+1994-02-01,29178
+1994-03-01,28847
+1994-04-01,29504
+1994-05-01,30218
+1994-06-01,30357
+1994-07-01,30752
+1994-08-01,31572
+1994-09-01,30359
+1994-10-01,30516
+1994-11-01,31686
+1994-12-01,32813
+1995-01-01,32009
+1995-02-01,32045
+1995-03-01,32122
+1995-04-01,31848
+1995-05-01,30442
+1995-06-01,30686
+1995-07-01,29845
+1995-08-01,30785
+1995-09-01,32652
+1995-10-01,31949
+1995-11-01,31124
+1995-12-01,33072
+1996-01-01,30846
+1996-02-01,30715
+1996-03-01,29207
+1996-04-01,32433
+1996-05-01,33144
+1996-06-01,33807
+1996-07-01,34080
+1996-08-01,32386
+1996-09-01,33658
+1996-10-01,31377
+1996-11-01,32878
+1996-12-01,31596
+1997-01-01,33739
+1997-02-01,34516
+1997-03-01,33933
+1997-04-01,35048
+1997-05-01,33750
+1997-06-01,34279
+1997-07-01,37137
+1997-08-01,35761
+1997-09-01,35016
+1997-10-01,35697
+1997-11-01,37195
+1997-12-01,36316
+1998-01-01,33602
+1998-02-01,37146
+1998-03-01,37120
+1998-04-01,36518
+1998-05-01,37766
+1998-06-01,30705
+1998-07-01,30518
+1998-08-01,36600
+1998-09-01,37669
+1998-10-01,39371
+1998-11-01,40136
+1998-12-01,39964
+1999-01-01,41061
+1999-02-01,41961
+1999-03-01,41240
+1999-04-01,40881
+1999-05-01,42117
+1999-06-01,41294
+1999-07-01,39729
+1999-08-01,41866
+1999-09-01,41749
+1999-10-01,42170
+1999-11-01,41351
+1999-12-01,41879
+2000-01-01,43954
+2000-02-01,40041
+2000-03-01,40892
+2000-04-01,41239
+2000-05-01,39008
+2000-06-01,40395
+2000-07-01,38620
+2000-08-01,35935
+2000-09-01,40023
+2000-10-01,37441
+2000-11-01,35640
+2000-12-01,36420
+2001-01-01,33073
+2001-02-01,35477
+2001-03-01,36773
+2001-04-01,35037
+2001-05-01,37085
+2001-06-01,36162
+2001-07-01,35736
+2001-08-01,35825
+2001-09-01,33592
+2001-10-01,34360
+2001-11-01,36219
+2001-12-01,36697
+2002-01-01,37440
+2002-02-01,36611
+2002-03-01,35788
+2002-04-01,40866
+2002-05-01,40049
+2002-06-01,39204
+2002-07-01,40684
+2002-08-01,41636
+2002-09-01,39665
+2002-10-01,41263
+2002-11-01,40145
+2002-12-01,36557
+2003-01-01,41262
+2003-02-01,40853
+2003-03-01,40631
+2003-04-01,39205
+2003-05-01,40215
+2003-06-01,40274
+2003-07-01,42142
+2003-08-01,39575
+2003-09-01,42736
+2003-10-01,42070
+2003-11-01,41838
+2003-12-01,41228
+2004-01-01,41065
+2004-02-01,42244
+2004-03-01,43523
+2004-04-01,41571
+2004-05-01,40031
+2004-06-01,40628
+2004-07-01,37562
+2004-08-01,40422
+2004-09-01,40640
+2004-10-01,40270
+2004-11-01,40941
+2004-12-01,41891
+2005-01-01,42042
+2005-02-01,41524
+2005-03-01,38466
+2005-04-01,42377
+2005-05-01,41608
+2005-06-01,41634
+2005-07-01,40211
+2005-08-01,42008
+2005-09-01,44362
+2005-10-01,43504
+2005-11-01,41175
+2005-12-01,42334
+2006-01-01,42446
+2006-02-01,41619
+2006-03-01,42929
+2006-04-01,41140
+2006-05-01,43458
+2006-06-01,43105
+2006-07-01,37831
+2006-08-01,41500
+2006-09-01,39596
+2006-10-01,40534
+2006-11-01,40687
+2006-12-01,43849
+2007-01-01,40189
+2007-02-01,41253
+2007-03-01,42616
+2007-04-01,41836
+2007-05-01,42741
+2007-06-01,42158
+2007-07-01,43640
+2007-08-01,43076
+2007-09-01,40855
+2007-10-01,40851
+2007-11-01,40935
+2007-12-01,39927
+2008-01-01,40497
+2008-02-01,40301
+2008-03-01,36898
+2008-04-01,37540
+2008-05-01,35764
+2008-06-01,35814
+2008-07-01,33643
+2008-08-01,31925
+2008-09-01,32464
+2008-10-01,30561
+2008-11-01,29513
+2008-12-01,27097
+2009-01-01,24413
+2009-02-01,24273
+2009-03-01,24295
+2009-04-01,24033
+2009-05-01,22362
+2009-06-01,21579
+2009-07-01,23328
+2009-08-01,25529
+2009-09-01,26741
+2009-10-01,27159
+2009-11-01,29024
+2009-12-01,30238
+2010-01-01,31660
+2010-02-01,28451
+2010-03-01,30148
+2010-04-01,31160
+2010-05-01,32394
+2010-06-01,33693
+2010-07-01,35435
+2010-08-01,35509
+2010-09-01,36367
+2010-10-01,35732
+2010-11-01,34616
+2010-12-01,36066
+2011-01-01,36434
+2011-02-01,36525
+2011-03-01,39385
+2011-04-01,35778
+2011-05-01,35998
+2011-06-01,36125
+2011-07-01,38616
+2011-08-01,36839
+2011-09-01,36488
+2011-10-01,38834
+2011-11-01,38197
+2011-12-01,39026
+2012-01-01,41057
+2012-02-01,40768
+2012-03-01,40874
+2012-04-01,43150
+2012-05-01,43670
+2012-06-01,43335
+2012-07-01,42979
+2012-08-01,42303
+2012-09-01,41690
+2012-10-01,41775
+2012-11-01,43096
+2012-12-01,43261
+2013-01-01,43228
+2013-02-01,45111
+2013-03-01,44407
+2013-04-01,46032
+2013-05-01,45346
+2013-06-01,45295
+2013-07-01,43390
+2013-08-01,45503
+2013-09-01,46003
+2013-10-01,47084
+2013-11-01,48908
+2013-12-01,45826
+2014-01-01,45633
+2014-02-01,48711
+2014-03-01,48542
+2014-04-01,48065
+2014-05-01,50040
+2014-06-01,49172
+2014-07-01,52998
+2014-08-01,49932
+2014-09-01,49937
+2014-10-01,51189
+2014-11-01,50225
+2014-12-01,52352
+2015-01-01,50017
+2015-02-01,49880
+2015-03-01,54541
+2015-04-01,52925
+2015-05-01,53298
+2015-06-01,53617
+2015-07-01,55137
+2015-08-01,53957
+2015-09-01,54528
+2015-10-01,53099
+2015-11-01,54070
+2015-12-01,53881
+2016-01-01,55465
+2016-02-01,55824
+2016-03-01,53853
+2016-04-01,55167
+2016-05-01,53161
+2016-06-01,53593
+2016-07-01,53276
+2016-08-01,53600
+2016-09-01,54583
+2016-10-01,53086
+2016-11-01,52893
+2016-12-01,53971
+2017-01-01,54315
+2017-02-01,52747
+2017-03-01,52408
+2017-04-01,51894
+2017-05-01,53809
+2017-06-01,53037
+2017-07-01,50589
+2017-08-01,52652
+2017-09-01,51853
+2017-10-01,53284
+2017-11-01,53468
+2017-12-01,53173
+2018-01-01,54580
+2018-02-01,55130
+2018-03-01,54379
+2018-04-01,57119
+2018-05-01,53418
+2018-06-01,55447
+2018-07-01,56325
+2018-08-01,56478
+2018-09-01,56399
+2018-10-01,57542
+2018-11-01,56932
+2018-12-01,56870
+2019-01-01,56940
+2019-02-01,57071
+2019-03-01,56809
+2019-04-01,55531
+2019-05-01,55756
+2019-06-01,56566
+2019-07-01,55334
+2019-08-01,55175
+2019-09-01,54115
+2019-10-01,52779
+2019-11-01,52437
+2019-12-01,51986
+2020-01-01,52879
+2020-02-01,54290
+2020-03-01,42809
+2020-04-01,19405
+2020-05-01,24846
+2020-06-01,47217
+2020-07-01,57511
+2020-08-01,55168
+2020-09-01,55794
+2020-10-01,54661
+2020-11-01,55483
+2020-12-01,55773
+<mark id="AMVPVS/349">2021-01-01,56622</mark>
+<mark id="AMVPVS/350">2021-02-01,52302</mark>
+<mark id="AMVPVS/351">2021-03-01,52610</mark>
+<mark id="AMVPVS/352">2021-04-01,48544</mark>
+<mark id="AMVPVS/353">2021-05-01,49684</mark>
+<mark id="AMVPVS/354">2021-06-01,49467</mark>
+<mark id="AMVPVS/355">2021-07-01,53206</mark>
+<mark id="AMVPVS/356">2021-08-01,52311</mark>
+<mark id="AMVPVS/357">2021-09-01,50284</mark>
+<mark id="AMVPVS/358">2021-10-01,54255</mark>
+<mark id="AMVPVS/359">2021-11-01,55220</mark>
+<mark id="AMVPVS/360">2021-12-01,56742</mark>
+<mark id="AMVPVS/361">2022-01-01,57868</mark>
+<mark id="AMVPVS/362">2022-02-01,57826</mark>
+<mark id="AMVPVS/363">2022-03-01,59789</mark>
+<mark id="AMVPVS/364">2022-04-01,60253</mark>
+<mark id="AMVPVS/365">2022-05-01,60538</mark>
+<mark id="AMVPVS/366">2022-06-01,61061</mark>
+<mark id="AMVPVS/367">2022-07-01,62167</mark>
+<mark id="AMVPVS/368">2022-08-01,62661</mark>
+<mark id="AMVPVS/369">2022-09-01,64290</mark>
+<mark id="AMVPVS/370">2022-10-01,64550</mark>
+<mark id="AMVPVS/371">2022-11-01,64422</mark>
+<mark id="AMVPVS/372">2022-12-01,65078</mark>
+<mark id="AMVPVS/373">2023-01-01,66538</mark>
+<mark id="AMVPVS/374">2023-02-01,65031</mark>
+<mark id="AMVPVS/375">2023-03-01,63178</mark>
+<mark id="AMVPVS/376">2023-04-01,63401</mark>
+<mark id="AMVPVS/377">2023-05-01,64871</mark>
+<mark id="AMVPVS/378">2023-06-01,65058</mark>
+<mark id="AMVPVS/379">2023-07-01,65995</mark>
+<mark id="AMVPVS/380">2023-08-01,66319</mark>
+<mark id="AMVPVS/381">2023-09-01,65496</mark>
+<mark id="AMVPVS/382">2023-10-01,62664</mark>
+<mark id="AMVPVS/383">2023-11-01,64331</mark>
+<mark id="AMVPVS/384">2023-12-01,64995</mark>
+<mark id="AMVPVS/385">2024-01-01,65706</mark>
+<mark id="AMVPVS/386">2024-02-01,64996</mark>
+<mark id="AMVPVS/387">2024-03-01,65880</mark>
+<mark id="AMVPVS/388">2024-04-01,67044</mark>
+<mark id="AMVPVS/389">2024-05-01,66986</mark>
+<mark id="AMVPVS/390">2024-06-01,66345</mark>
+<mark id="AMVPVS/391">2024-07-01,64629</mark>
+<mark id="AMVPVS/392">2024-08-01,64604</mark>
+<mark id="AMVPVS/393">2024-09-01,65069</mark>
+<mark id="AMVPVS/394">2024-10-01,64609</mark>
+<mark id="AMVPVS/395">2024-11-01,64622</mark>
+<mark id="AMVPVS/396">2024-12-01,64431</mark>
+<mark id="AMVPVS/397">2025-01-01,62894</mark>
+<mark id="AMVPVS/398">2025-02-01,65680</mark>
+<mark id="AMVPVS/399">2025-03-01,66903</mark>
+<mark id="AMVPVS/400">2025-04-01,64952</mark>
+<mark id="AMVPVS/401">2025-05-01,65342</mark>
+<mark id="AMVPVS/402">2025-06-01,66171</mark>
+<mark id="AMVPVS/403">2025-07-01,66773</mark>
+<mark id="AMVPVS/404">2025-08-01,67218</mark>
+<mark id="AMVPVS/405">2025-09-01,67584</mark>
+<mark id="AMVPVS/406">2025-10-01,67261</mark>
+<mark id="AMVPVS/407">2025-11-01,67411</mark>
+<mark id="AMVPVS/408">2025-12-01,68304</mark>
+<mark id="AMVPVS/409">2026-01-01,68901</mark>
+<mark id="AMVPVS/410">2026-02-01,71287</mark>
+<mark id="AMVPVS/411">2026-03-01,72113</mark>
+<mark id="AMVPVS/412">2026-04-01,72438</mark>
+<mark id="AMVPVS/413">2026-05-01,73232</mark>
+<mark id="AMVPVS/414">2026-06-01,73066</mark>
+<mark id="AMVPVS/415">2026-07-01,73734</mark>
+<mark id="AMVPVS/416">2026-08-01,73244</mark>
+<mark id="AMVPVS/417">2026-09-01,73693</mark>
+<mark id="AMVPVS/418">2026-10-01,73897</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

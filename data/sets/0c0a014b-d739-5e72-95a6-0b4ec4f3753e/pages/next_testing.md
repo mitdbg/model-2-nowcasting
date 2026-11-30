@@ -1,4 +1,4 @@
-<!-- Next Version › Improvement Testing, for forecast 0c0a014b-d739-5e72-95a6-0b4ec4f3753e; the page: https://mitdbg.github.io/model-2-nowcasting/previous/next_testing.html?set=0c0a014b-d739-5e72-95a6-0b4ec4f3753e; inputs e8064aa896d543b1 -->
+<!-- Next Version › Improvement Testing, for forecast 0c0a014b-d739-5e72-95a6-0b4ec4f3753e; the page: https://mitdbg.github.io/model-2-nowcasting/previous/next_testing.html?set=0c0a014b-d739-5e72-95a6-0b4ec4f3753e; inputs 8ef482772b18f986 -->
 
 # Improvement Testing
 

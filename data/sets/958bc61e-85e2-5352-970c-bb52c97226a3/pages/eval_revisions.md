@@ -1,4 +1,4 @@
-<!-- Evaluation › Forecasts against later estimates, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_revisions.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 08caa844dd39738b -->
+<!-- Evaluation › Forecasts against later estimates, for forecast 958bc61e-85e2-5352-970c-bb52c97226a3; the page: https://mitdbg.github.io/model-2-nowcasting/previous/eval_revisions.html?set=958bc61e-85e2-5352-970c-bb52c97226a3; inputs 1b7f65c0c9128884 -->
 
 World shown World seed 20261117 (the bundle's only world)
 

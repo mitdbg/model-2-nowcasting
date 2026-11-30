@@ -1,4 +1,4 @@
-<!-- Next Version › Possible Improvements, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/next_improvements.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs f54cd57de1cd919f -->
+<!-- Next Version › Possible Improvements, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/next_improvements.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs 77fca69d0e760583 -->
 
 # Possible Improvements
 

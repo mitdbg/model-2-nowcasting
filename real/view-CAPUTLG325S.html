@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacity utilization, chemicals (FRED series CAPUTLG325S) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003052"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Capacity utilization, chemicals (FRED series CAPUTLG325S)</h1><div class="wkv"><div class="k">Source</div><div>Capacity utilization, chemicals (FRED series CAPUTLG325S)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/CAPUTLG325S.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>f5bea013f155b6b532f8ed02e7e69177a30c961c38a3b9f2044d88f9e539c971</code></div><div class="k">Size</div><div>18,003 bytes</div><div class="k">The file</div><div><a href="sources/CAPUTLG325S.csv" target="_blank" rel="noopener">CAPUTLG325S.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#CAPUTLG325S/877">CAPUTLG325S, 2021-01: 79.7258</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/878">CAPUTLG325S, 2021-02: 73.7473</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/879">CAPUTLG325S, 2021-03: 77.8329</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/880">CAPUTLG325S, 2021-04: 81.1018</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/881">CAPUTLG325S, 2021-05: 82.8737</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/882">CAPUTLG325S, 2021-06: 83.0944</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/883">CAPUTLG325S, 2021-07: 82.5373</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/884">CAPUTLG325S, 2021-08: 81.1573</a> <span class="key">(outside the window)</span></li><li><a href="#CAPUTLG325S/885">CAPUTLG325S, 2021-09: 79.0357</a> <span class="key">→ sector utilization of chemicals, 2021-09</span></li><li><a href="#CAPUTLG325S/886">CAPUTLG325S, 2021-10: 80.2639</a> <span class="key">→ sector utilization of chemicals, 2021-10</span></li><li><a href="#CAPUTLG325S/887">CAPUTLG325S, 2021-11: 79.9266</a> <span class="key">→ sector utilization of chemicals, 2021-11</span></li><li><a href="#CAPUTLG325S/888">CAPUTLG325S, 2021-12: 79.6965</a> <span class="key">→ sector utilization of chemicals, 2021-12</span></li><li><a href="#CAPUTLG325S/889">CAPUTLG325S, 2022-01: 77.993</a> <span class="key">→ sector utilization of chemicals, 2022-01</span></li><li><a href="#CAPUTLG325S/890">CAPUTLG325S, 2022-02: 77.2893</a> <span class="key">→ sector utilization of chemicals, 2022-02</span></li><li><a href="#CAPUTLG325S/891">CAPUTLG325S, 2022-03: 76.9764</a> <span class="key">→ sector utilization of chemicals, 2022-03</span></li><li><a href="#CAPUTLG325S/892">CAPUTLG325S, 2022-04: 75.8825</a> <span class="key">→ sector utilization of chemicals, 2022-04</span></li><li><a href="#CAPUTLG325S/893">CAPUTLG325S, 2022-05: 75.5324</a> <span class="key">→ sector utilization of chemicals, 2022-05</span></li><li><a href="#CAPUTLG325S/894">CAPUTLG325S, 2022-06: 74.6726</a> <span class="key">→ sector utilization of chemicals, 2022-06</span></li><li><a href="#CAPUTLG325S/895">CAPUTLG325S, 2022-07: 74.1953</a> <span class="key">→ sector utilization of chemicals, 2022-07</span></li><li><a href="#CAPUTLG325S/896">CAPUTLG325S, 2022-08: 73.7922</a> <span class="key">→ sector utilization of chemicals, 2022-08</span></li><li><a href="#CAPUTLG325S/897">CAPUTLG325S, 2022-09: 73.1229</a> <span class="key">→ sector utilization of chemicals, 2022-09</span></li><li><a href="#CAPUTLG325S/898">CAPUTLG325S, 2022-10: 73.0333</a> <span class="key">→ sector utilization of chemicals, 2022-10</span></li><li><a href="#CAPUTLG325S/899">CAPUTLG325S, 2022-11: 72.7753</a> <span class="key">→ sector utilization of chemicals, 2022-11</span></li><li><a href="#CAPUTLG325S/900">CAPUTLG325S, 2022-12: 70.3516</a> <span class="key">→ sector utilization of chemicals, 2022-12</span></li><li><a href="#CAPUTLG325S/901">CAPUTLG325S, 2023-01: 73.0538</a> <span class="key">→ sector utilization of chemicals, 2023-01</span></li><li><a href="#CAPUTLG325S/902">CAPUTLG325S, 2023-02: 74.3865</a> <span class="key">→ sector utilization of chemicals, 2023-02</span></li><li><a href="#CAPUTLG325S/903">CAPUTLG325S, 2023-03: 74.3516</a> <span class="key">→ sector utilization of chemicals, 2023-03</span></li><li><a href="#CAPUTLG325S/904">CAPUTLG325S, 2023-04: 75.039</a> <span class="key">→ sector utilization of chemicals, 2023-04</span></li><li><a href="#CAPUTLG325S/905">CAPUTLG325S, 2023-05: 74.233</a> <span class="key">→ sector utilization of chemicals, 2023-05</span></li><li><a href="#CAPUTLG325S/906">CAPUTLG325S, 2023-06: 74.5522</a> <span class="key">→ sector utilization of chemicals, 2023-06</span></li><li><a href="#CAPUTLG325S/907">CAPUTLG325S, 2023-07: 74.4894</a> <span class="key">→ sector utilization of chemicals, 2023-07</span></li><li><a href="#CAPUTLG325S/908">CAPUTLG325S, 2023-08: 75.0144</a> <span class="key">→ sector utilization of chemicals, 2023-08</span></li><li><a href="#CAPUTLG325S/909">CAPUTLG325S, 2023-09: 75.4867</a> <span class="key">→ sector utilization of chemicals, 2023-09</span></li><li><a href="#CAPUTLG325S/910">CAPUTLG325S, 2023-10: 75.3361</a> <span class="key">→ sector utilization of chemicals, 2023-10</span></li><li><a href="#CAPUTLG325S/911">CAPUTLG325S, 2023-11: 75.4698</a> <span class="key">→ sector utilization of chemicals, 2023-11</span></li><li><a href="#CAPUTLG325S/912">CAPUTLG325S, 2023-12: 76.1848</a> <span class="key">→ sector utilization of chemicals, 2023-12</span></li><li><a href="#CAPUTLG325S/913">CAPUTLG325S, 2024-01: 74.3104</a> <span class="key">→ sector utilization of chemicals, 2024-01</span></li><li><a href="#CAPUTLG325S/914">CAPUTLG325S, 2024-02: 75.8755</a> <span class="key">→ sector utilization of chemicals, 2024-02</span></li><li><a href="#CAPUTLG325S/915">CAPUTLG325S, 2024-03: 75.7849</a> <span class="key">→ sector utilization of chemicals, 2024-03</span></li><li><a href="#CAPUTLG325S/916">CAPUTLG325S, 2024-04: 75.7615</a> <span class="key">→ sector utilization of chemicals, 2024-04</span></li><li><a href="#CAPUTLG325S/917">CAPUTLG325S, 2024-05: 76.5267</a> <span class="key">→ sector utilization of chemicals, 2024-05</span></li><li><a href="#CAPUTLG325S/918">CAPUTLG325S, 2024-06: 76.6499</a> <span class="key">→ sector utilization of chemicals, 2024-06</span></li><li><a href="#CAPUTLG325S/919">CAPUTLG325S, 2024-07: 75.9531</a> <span class="key">→ sector utilization of chemicals, 2024-07</span></li><li><a href="#CAPUTLG325S/920">CAPUTLG325S, 2024-08: 75.8253</a> <span class="key">→ sector utilization of chemicals, 2024-08</span></li><li><a href="#CAPUTLG325S/921">CAPUTLG325S, 2024-09: 75.8776</a> <span class="key">→ sector utilization of chemicals, 2024-09</span></li><li><a href="#CAPUTLG325S/922">CAPUTLG325S, 2024-10: 76.2776</a> <span class="key">→ sector utilization of chemicals, 2024-10</span></li><li><a href="#CAPUTLG325S/923">CAPUTLG325S, 2024-11: 76.9426</a> <span class="key">→ sector utilization of chemicals, 2024-11</span></li><li><a href="#CAPUTLG325S/924">CAPUTLG325S, 2024-12: 76.9424</a> <span class="key">→ sector utilization of chemicals, 2024-12</span></li><li><a href="#CAPUTLG325S/925">CAPUTLG325S, 2025-01: 75.4156</a> <span class="key">→ sector utilization of chemicals, 2025-01</span></li><li><a href="#CAPUTLG325S/926">CAPUTLG325S, 2025-02: 75.6969</a> <span class="key">→ sector utilization of chemicals, 2025-02</span></li><li><a href="#CAPUTLG325S/927">CAPUTLG325S, 2025-03: 75.8093</a> <span class="key">→ sector utilization of chemicals, 2025-03</span></li><li><a href="#CAPUTLG325S/928">CAPUTLG325S, 2025-04: 75.3917</a> <span class="key">→ sector utilization of chemicals, 2025-04</span></li><li><a href="#CAPUTLG325S/929">CAPUTLG325S, 2025-05: 74.3577</a> <span class="key">→ sector utilization of chemicals, 2025-05</span></li><li><a href="#CAPUTLG325S/930">CAPUTLG325S, 2025-06: 75.0499</a> <span class="key">→ sector utilization of chemicals, 2025-06</span></li><li><a href="#CAPUTLG325S/931">CAPUTLG325S, 2025-07: 75.5615</a> <span class="key">→ sector utilization of chemicals, 2025-07</span></li><li><a href="#CAPUTLG325S/932">CAPUTLG325S, 2025-08: 75.3755</a> <span class="key">→ sector utilization of chemicals, 2025-08</span></li><li><a href="#CAPUTLG325S/933">CAPUTLG325S, 2025-09: 75.0132</a> <span class="key">→ sector utilization of chemicals, 2025-09</span></li><li><a href="#CAPUTLG325S/934">CAPUTLG325S, 2025-10: 74.2744</a> <span class="key">→ sector utilization of chemicals, 2025-10</span></li><li><a href="#CAPUTLG325S/935">CAPUTLG325S, 2025-11: 73.3762</a> <span class="key">→ sector utilization of chemicals, 2025-11</span></li><li><a href="#CAPUTLG325S/936">CAPUTLG325S, 2025-12: 72.7028</a> <span class="key">→ sector utilization of chemicals, 2025-12</span></li><li><a href="#CAPUTLG325S/937">CAPUTLG325S, 2026-01: 72.6163</a> <span class="key">→ sector utilization of chemicals, 2026-01</span></li><li><a href="#CAPUTLG325S/938">CAPUTLG325S, 2026-02: 72.954</a> <span class="key">→ sector utilization of chemicals, 2026-02</span></li><li><a href="#CAPUTLG325S/939">CAPUTLG325S, 2026-03: 73.3717</a> <span class="key">→ sector utilization of chemicals, 2026-03</span></li><li><a href="#CAPUTLG325S/940">CAPUTLG325S, 2026-04: 72.5632</a> <span class="key">→ sector utilization of chemicals, 2026-04</span></li><li><a href="#CAPUTLG325S/941">CAPUTLG325S, 2026-05: 71.837</a> <span class="key">→ sector utilization of chemicals, 2026-05</span></li><li><a href="#CAPUTLG325S/942">CAPUTLG325S, 2026-06: 71.9559</a> <span class="key">→ sector utilization of chemicals, 2026-06</span></li><li><a href="#CAPUTLG325S/943">CAPUTLG325S, 2026-07: 71.1652</a> <span class="key">→ sector utilization of chemicals, 2026-07</span></li><li><a href="#CAPUTLG325S/944">CAPUTLG325S, 2026-08: 70.8497</a> <span class="key">→ sector utilization of chemicals, 2026-08</span></li><li><a href="#CAPUTLG325S/945">CAPUTLG325S, 2026-09: 71.8004</a> <span class="key">→ sector utilization of chemicals, 2026-09</span></li><li><a href="#CAPUTLG325S/946">CAPUTLG325S, 2026-10: 71.4499</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,CAPUTLG325S
+1948-01-01,84.9742
+1948-02-01,84.0457
+1948-03-01,84.0393
+1948-04-01,82.6135
+1948-05-01,82.9027
+1948-06-01,83.7426
+1948-07-01,82.9131
+1948-08-01,81.8270
+1948-09-01,81.3024
+1948-10-01,80.2528
+1948-11-01,79.2231
+1948-12-01,77.5436
+1949-01-01,76.6729
+1949-02-01,76.0745
+1949-03-01,73.5409
+1949-04-01,72.0610
+1949-05-01,71.1072
+1949-06-01,70.6700
+1949-07-01,69.7365
+1949-08-01,71.8062
+1949-09-01,73.3554
+1949-10-01,74.6394
+1949-11-01,75.1736
+1949-12-01,75.8914
+1950-01-01,77.0830
+1950-02-01,78.4990
+1950-03-01,80.0797
+1950-04-01,81.8745
+1950-05-01,83.6438
+1950-06-01,84.4551
+1950-07-01,86.1817
+1950-08-01,88.1144
+1950-09-01,88.6497
+1950-10-01,89.1775
+1950-11-01,89.2474
+1950-12-01,89.9413
+1951-01-01,88.8480
+1951-02-01,89.9758
+1951-03-01,90.6037
+1951-04-01,89.7017
+1951-05-01,89.6754
+1951-06-01,90.0775
+1951-07-01,89.4118
+1951-08-01,87.9125
+1951-09-01,86.0164
+1951-10-01,85.3945
+1951-11-01,85.6065
+1951-12-01,85.3959
+1952-01-01,86.4082
+1952-02-01,85.3873
+1952-03-01,84.3712
+1952-04-01,83.9664
+1952-05-01,83.1723
+1952-06-01,82.9779
+1952-07-01,84.1497
+1952-08-01,83.9513
+1952-09-01,84.5239
+1952-10-01,85.6611
+1952-11-01,85.0775
+1952-12-01,84.8595
+1953-01-01,84.4578
+1953-02-01,85.1750
+1953-03-01,85.6797
+1953-04-01,86.5434
+1953-05-01,86.8498
+1953-06-01,85.8891
+1953-07-01,86.0167
+1953-08-01,84.3627
+1953-09-01,83.0847
+1953-10-01,81.9995
+1953-11-01,81.1033
+1953-12-01,79.0775
+1954-01-01,78.4542
+1954-02-01,79.0383
+1954-03-01,79.3454
+1954-04-01,78.6306
+1954-05-01,78.5986
+1954-06-01,78.5669
+1954-07-01,79.0378
+1954-08-01,78.8377
+1954-09-01,80.1327
+1954-10-01,80.7551
+1954-11-01,81.2075
+1954-12-01,82.3020
+1955-01-01,83.2199
+1955-02-01,84.4482
+1955-03-01,86.2848
+1955-04-01,85.8721
+1955-05-01,86.4091
+1955-06-01,86.4697
+1955-07-01,86.0657
+1955-08-01,84.7489
+1955-09-01,86.6456
+1955-10-01,86.2501
+1955-11-01,86.9079
+1955-12-01,87.6660
+1956-01-01,86.2048
+1956-02-01,85.4972
+1956-03-01,85.1995
+1956-04-01,85.0503
+1956-05-01,84.3347
+1956-06-01,83.4900
+1956-07-01,82.6593
+1956-08-01,82.3970
+1956-09-01,82.0015
+1956-10-01,82.1583
+1956-11-01,81.5003
+1956-12-01,82.0038
+1957-01-01,83.1678
+1957-02-01,82.7248
+1957-03-01,82.2316
+1957-04-01,80.6963
+1957-05-01,81.3928
+1957-06-01,79.4920
+1957-07-01,81.3459
+1957-08-01,81.1309
+1957-09-01,80.6640
+1957-10-01,82.0998
+1957-11-01,79.7459
+1957-12-01,79.2199
+1958-01-01,78.2044
+1958-02-01,76.4621
+1958-03-01,75.1630
+1958-04-01,73.5184
+1958-05-01,74.5516
+1958-06-01,75.3304
+1958-07-01,76.9304
+1958-08-01,77.9172
+1958-09-01,79.3591
+1958-10-01,79.9659
+1958-11-01,80.5642
+1958-12-01,80.5191
+1959-01-01,81.5019
+1959-02-01,82.6995
+1959-03-01,83.2603
+1959-04-01,85.2736
+1959-05-01,85.1447
+1959-06-01,84.3514
+1959-07-01,84.1184
+1959-08-01,84.1076
+1959-09-01,84.9707
+1959-10-01,82.8913
+1959-11-01,82.2388
+1959-12-01,83.5730
+1960-01-01,84.3574
+1960-02-01,83.3281
+1960-03-01,83.7268
+1960-04-01,82.8631
+1960-05-01,82.1147
+1960-06-01,81.9964
+1960-07-01,80.9550
+1960-08-01,80.2332
+1960-09-01,79.4192
+1960-10-01,78.6154
+1960-11-01,77.4211
+1960-12-01,76.3191
+1961-01-01,76.3189
+1961-02-01,76.2205
+1961-03-01,76.7848
+1961-04-01,77.6323
+1961-05-01,78.6613
+1961-06-01,78.6246
+1961-07-01,78.4933
+1961-08-01,79.1191
+1961-09-01,78.0483
+1961-10-01,79.8806
+1961-11-01,81.3192
+1961-12-01,81.6614
+1962-01-01,79.7117
+1962-02-01,82.1518
+1962-03-01,81.6044
+1962-04-01,81.1530
+1962-05-01,81.4224
+1962-06-01,81.5998
+1962-07-01,81.8638
+1962-08-01,81.4207
+1962-09-01,80.7199
+1962-10-01,80.8973
+1962-11-01,80.9862
+1962-12-01,80.8452
+1963-01-01,81.0483
+1963-02-01,81.9296
+1963-03-01,82.6592
+1963-04-01,83.2114
+1963-05-01,82.5050
+1963-06-01,82.1393
+1963-07-01,82.6018
+1963-08-01,82.8948
+1963-09-01,82.6961
+1963-10-01,83.7120
+1963-11-01,83.1093
+1963-12-01,82.6392
+1964-01-01,82.8092
+1964-02-01,83.2919
+1964-03-01,82.7178
+1964-04-01,84.0152
+1964-05-01,83.6753
+1964-06-01,83.8762
+1964-07-01,83.5418
+1964-08-01,83.5898
+1964-09-01,84.4630
+1964-10-01,83.8330
+1964-11-01,83.5077
+1964-12-01,84.5397
+1965-01-01,85.6286
+1965-02-01,85.2531
+1965-03-01,86.2729
+1965-04-01,85.0002
+1965-05-01,85.0884
+1965-06-01,85.5242
+1965-07-01,85.3986
+1965-08-01,85.4811
+1965-09-01,84.3379
+1965-10-01,83.8210
+1965-11-01,83.5135
+1965-12-01,83.5801
+1966-01-01,84.2369
+1966-02-01,83.5796
+1966-03-01,84.7133
+1966-04-01,83.0752
+1966-05-01,83.8764
+1966-06-01,83.5317
+1966-07-01,83.2550
+1966-08-01,83.9107
+1966-09-01,83.2678
+1966-10-01,82.2708
+1966-11-01,82.8579
+1966-12-01,82.1597
+1967-01-01,81.9138
+1967-02-01,80.0875
+1967-03-01,79.8459
+1967-04-01,78.1947
+1967-05-01,77.7454
+1967-06-01,77.6067
+1967-07-01,77.0444
+1967-08-01,77.3212
+1967-09-01,77.7799
+1967-10-01,78.4989
+1967-11-01,80.8136
+1967-12-01,79.7406
+1968-01-01,80.1773
+1968-02-01,79.7595
+1968-03-01,79.5431
+1968-04-01,79.8647
+1968-05-01,80.6340
+1968-06-01,79.9139
+1968-07-01,80.2172
+1968-08-01,80.3376
+1968-09-01,80.2371
+1968-10-01,79.9918
+1968-11-01,81.6884
+1968-12-01,79.5971
+1969-01-01,80.1346
+1969-02-01,81.2063
+1969-03-01,79.2544
+1969-04-01,80.4074
+1969-05-01,79.1941
+1969-06-01,79.1334
+1969-07-01,79.0234
+1969-08-01,79.1695
+1969-09-01,78.6854
+1969-10-01,78.5391
+1969-11-01,77.4338
+1969-12-01,77.9685
+1970-01-01,76.8616
+1970-02-01,77.1936
+1970-03-01,77.2783
+1970-04-01,76.8806
+1970-05-01,77.0109
+1970-06-01,77.0018
+1970-07-01,77.7423
+1970-08-01,74.9048
+1970-09-01,75.9029
+1970-10-01,75.4252
+1970-11-01,74.4730
+1970-12-01,74.6568
+1971-01-01,73.5637
+1971-02-01,73.2919
+1971-03-01,73.6319
+1971-04-01,74.1719
+1971-05-01,74.2519
+1971-06-01,75.9252
+1971-07-01,76.1256
+1971-08-01,75.6866
+1971-09-01,76.8906
+1971-10-01,77.0688
+1971-11-01,78.0087
+1971-12-01,78.4618
+1972-01-01,79.1069
+1972-02-01,79.6898
+1972-03-01,79.5120
+1972-04-01,79.5207
+1972-05-01,79.8219
+1972-06-01,80.5908
+1972-07-01,79.9432
+1972-08-01,80.1717
+1972-09-01,80.4406
+1972-10-01,80.7129
+1972-11-01,81.8344
+1972-12-01,82.3655
+1973-01-01,83.0734
+1973-02-01,83.9938
+1973-03-01,83.3664
+1973-04-01,83.6222
+1973-05-01,83.6993
+1973-06-01,82.9662
+1973-07-01,83.2512
+1973-08-01,83.6045
+1973-09-01,83.1466
+1973-10-01,85.0918
+1973-11-01,85.1590
+1973-12-01,85.0453
+1974-01-01,85.9714
+1974-02-01,86.2665
+1974-03-01,86.0875
+1974-04-01,86.2043
+1974-05-01,85.2989
+1974-06-01,84.6475
+1974-07-01,85.7689
+1974-08-01,83.9522
+1974-09-01,84.1031
+1974-10-01,82.9401
+1974-11-01,79.6294
+1974-12-01,75.5775
+1975-01-01,74.6831
+1975-02-01,72.1464
+1975-03-01,70.1294
+1975-04-01,69.2457
+1975-05-01,69.0676
+1975-06-01,69.7388
+1975-07-01,70.3103
+1975-08-01,71.1681
+1975-09-01,72.4634
+1975-10-01,73.3925
+1975-11-01,73.4358
+1975-12-01,75.1705
+1976-01-01,75.0611
+1976-02-01,76.7940
+1976-03-01,76.8343
+1976-04-01,77.3944
+1976-05-01,76.9014
+1976-06-01,77.4529
+1976-07-01,77.7935
+1976-08-01,78.3383
+1976-09-01,78.8742
+1976-10-01,78.6191
+1976-11-01,78.8481
+1976-12-01,79.7832
+1977-01-01,79.2841
+1977-02-01,80.7025
+1977-03-01,80.9970
+1977-04-01,81.4045
+1977-05-01,82.1828
+1977-06-01,82.2721
+1977-07-01,81.5490
+1977-08-01,81.4555
+1977-09-01,81.3620
+1977-10-01,80.7737
+1977-11-01,80.8178
+1977-12-01,81.1683
+1978-01-01,81.8569
+1978-02-01,79.7391
+1978-03-01,79.3374
+1978-04-01,81.0725
+1978-05-01,82.7105
+1978-06-01,83.4213
+1978-07-01,83.1481
+1978-08-01,83.0143
+1978-09-01,83.4828
+1978-10-01,83.1595
+1978-11-01,83.8265
+1978-12-01,84.0718
+1979-01-01,83.6675
+1979-02-01,83.8219
+1979-03-01,84.0123
+1979-04-01,84.0927
+1979-05-01,83.6743
+1979-06-01,82.8731
+1979-07-01,83.3133
+1979-08-01,82.8512
+1979-09-01,80.8176
+1979-10-01,81.7859
+1979-11-01,81.9497
+1979-12-01,81.5370
+1980-01-01,81.2076
+1980-02-01,80.3045
+1980-03-01,79.1929
+1980-04-01,78.4671
+1980-05-01,75.5722
+1980-06-01,73.5920
+1980-07-01,71.8961
+1980-08-01,73.5740
+1980-09-01,74.9741
+1980-10-01,75.6073
+1980-11-01,76.8449
+1980-12-01,78.1629
+1981-01-01,77.7660
+1981-02-01,76.7017
+1981-03-01,77.3488
+1981-04-01,77.5159
+1981-05-01,77.5677
+1981-06-01,77.4076
+1981-07-01,77.5330
+1981-08-01,75.8477
+1981-09-01,76.0720
+1981-10-01,74.5749
+1981-11-01,72.9444
+1981-12-01,71.1805
+1982-01-01,70.0615
+1982-02-01,71.1410
+1982-03-01,70.5775
+1982-04-01,69.8138
+1982-05-01,68.8661
+1982-06-01,69.0796
+1982-07-01,69.0180
+1982-08-01,68.4656
+1982-09-01,69.2956
+1982-10-01,68.8877
+1982-11-01,68.0139
+1982-12-01,67.9794
+1983-01-01,68.7566
+1983-02-01,70.2589
+1983-03-01,70.5648
+1983-04-01,71.8114
+1983-05-01,72.3075
+1983-06-01,72.3717
+1983-07-01,73.4440
+1983-08-01,73.7801
+1983-09-01,74.8221
+1983-10-01,75.7980
+1983-11-01,76.1002
+1983-12-01,75.2421
+1984-01-01,76.4658
+1984-02-01,76.9618
+1984-03-01,77.3311
+1984-04-01,76.6137
+1984-05-01,76.7340
+1984-06-01,76.9005
+1984-07-01,76.1805
+1984-08-01,75.5907
+1984-09-01,75.1868
+1984-10-01,74.8034
+1984-11-01,75.1950
+1984-12-01,74.8380
+1985-01-01,73.9852
+1985-02-01,73.8341
+1985-03-01,74.0745
+1985-04-01,74.4959
+1985-05-01,74.4565
+1985-06-01,73.3473
+1985-07-01,72.8080
+1985-08-01,72.3285
+1985-09-01,73.4274
+1985-10-01,72.6902
+1985-11-01,73.7732
+1985-12-01,73.3923
+1986-01-01,74.8412
+1986-02-01,74.8365
+1986-03-01,74.1263
+1986-04-01,74.9742
+1986-05-01,76.2393
+1986-06-01,75.8242
+1986-07-01,76.0494
+1986-08-01,76.6498
+1986-09-01,77.2443
+1986-10-01,77.9636
+1986-11-01,77.1449
+1986-12-01,77.7833
+1987-01-01,78.2259
+1987-02-01,78.6079
+1987-03-01,78.9775
+1987-04-01,79.7438
+1987-05-01,79.9409
+1987-06-01,80.5420
+1987-07-01,82.4868
+1987-08-01,82.4896
+1987-09-01,83.3997
+1987-10-01,82.8301
+1987-11-01,83.8075
+1987-12-01,83.8540
+1988-01-01,84.1844
+1988-02-01,83.7856
+1988-03-01,84.1853
+1988-04-01,85.4887
+1988-05-01,84.6025
+1988-06-01,84.8531
+1988-07-01,85.3005
+1988-08-01,85.0616
+1988-09-01,84.4262
+1988-10-01,84.5808
+1988-11-01,84.3066
+1988-12-01,84.9637
+1989-01-01,84.6542
+1989-02-01,84.7624
+1989-03-01,84.9110
+1989-04-01,83.6803
+1989-05-01,82.8459
+1989-06-01,83.2597
+1989-07-01,82.6629
+1989-08-01,82.3710
+1989-09-01,82.7675
+1989-10-01,83.6620
+1989-11-01,83.3728
+1989-12-01,82.5247
+1990-01-01,83.3592
+1990-02-01,84.6188
+1990-03-01,83.7055
+1990-04-01,83.8923
+1990-05-01,82.3367
+1990-06-01,83.2041
+1990-07-01,82.5474
+1990-08-01,82.7855
+1990-09-01,82.6082
+1990-10-01,82.5650
+1990-11-01,82.7059
+1990-12-01,82.3485
+1991-01-01,81.7856
+1991-02-01,81.1508
+1991-03-01,80.9224
+1991-04-01,81.4986
+1991-05-01,81.4667
+1991-06-01,81.4603
+1991-07-01,81.6733
+1991-08-01,81.9356
+1991-09-01,81.5661
+1991-10-01,80.7534
+1991-11-01,80.2750
+1991-12-01,80.8214
+1992-01-01,79.9964
+1992-02-01,79.6586
+1992-03-01,80.1734
+1992-04-01,80.1777
+1992-05-01,79.2158
+1992-06-01,80.1336
+1992-07-01,80.5676
+1992-08-01,79.1979
+1992-09-01,79.6572
+1992-10-01,79.7594
+1992-11-01,79.8872
+1992-12-01,79.4810
+1993-01-01,79.7412
+1993-02-01,79.3810
+1993-03-01,79.2297
+1993-04-01,79.5162
+1993-05-01,79.3183
+1993-06-01,78.7873
+1993-07-01,79.0276
+1993-08-01,79.0834
+1993-09-01,79.4583
+1993-10-01,79.5465
+1993-11-01,79.0271
+1993-12-01,78.8280
+1994-01-01,78.2437
+1994-02-01,79.6473
+1994-03-01,80.4868
+1994-04-01,80.2252
+1994-05-01,81.4500
+1994-06-01,81.9105
+1994-07-01,80.8850
+1994-08-01,82.2211
+1994-09-01,80.3575
+1994-10-01,79.9808
+1994-11-01,81.0376
+1994-12-01,81.9416
+1995-01-01,81.8957
+1995-02-01,81.9195
+1995-03-01,81.2949
+1995-04-01,81.0468
+1995-05-01,80.7375
+1995-06-01,80.5580
+1995-07-01,80.3209
+1995-08-01,80.1121
+1995-09-01,80.9183
+1995-10-01,81.1872
+1995-11-01,80.9114
+1995-12-01,80.3713
+1996-01-01,80.4301
+1996-02-01,79.3895
+1996-03-01,79.6770
+1996-04-01,79.3471
+1996-05-01,80.1445
+1996-06-01,80.2982
+1996-07-01,81.1284
+1996-08-01,80.6286
+1996-09-01,80.6684
+1996-10-01,81.5119
+1996-11-01,80.8999
+1996-12-01,81.4806
+1997-01-01,81.5295
+1997-02-01,81.4733
+1997-03-01,81.6914
+1997-04-01,81.6213
+1997-05-01,81.3776
+1997-06-01,80.8693
+1997-07-01,81.4318
+1997-08-01,81.4842
+1997-09-01,82.1047
+1997-10-01,81.3523
+1997-11-01,80.8441
+1997-12-01,80.6881
+1998-01-01,81.3890
+1998-02-01,80.4757
+1998-03-01,80.0110
+1998-04-01,80.0485
+1998-05-01,79.5904
+1998-06-01,79.7094
+1998-07-01,78.6342
+1998-08-01,78.3422
+1998-09-01,77.2573
+1998-10-01,76.8616
+1998-11-01,76.5295
+1998-12-01,76.3820
+1999-01-01,76.7708
+1999-02-01,77.4357
+1999-03-01,77.5815
+1999-04-01,77.5957
+1999-05-01,78.0978
+1999-06-01,77.2289
+1999-07-01,75.8849
+1999-08-01,76.3096
+1999-09-01,76.3012
+1999-10-01,77.3994
+1999-11-01,78.6203
+1999-12-01,79.2710
+2000-01-01,77.1090
+2000-02-01,77.1231
+2000-03-01,77.5507
+2000-04-01,78.0041
+2000-05-01,77.8506
+2000-06-01,76.7982
+2000-07-01,76.0651
+2000-08-01,75.7889
+2000-09-01,76.0797
+2000-10-01,75.9906
+2000-11-01,75.6090
+2000-12-01,74.7616
+2001-01-01,73.9905
+2001-02-01,73.7786
+2001-03-01,73.1236
+2001-04-01,72.1769
+2001-05-01,71.5811
+2001-06-01,70.3978
+2001-07-01,70.7324
+2001-08-01,71.5374
+2001-09-01,71.8572
+2001-10-01,72.8107
+2001-11-01,72.6648
+2001-12-01,72.4612
+2002-01-01,74.4094
+2002-02-01,73.2357
+2002-03-01,73.3103
+2002-04-01,72.8931
+2002-05-01,74.3595
+2002-06-01,75.6946
+2002-07-01,75.3478
+2002-08-01,74.3162
+2002-09-01,74.3213
+2002-10-01,73.7061
+2002-11-01,74.1550
+2002-12-01,73.7189
+2003-01-01,74.7038
+2003-02-01,74.8901
+2003-03-01,74.6202
+2003-04-01,74.6429
+2003-05-01,73.4403
+2003-06-01,74.3611
+2003-07-01,74.4684
+2003-08-01,74.3212
+2003-09-01,74.6822
+2003-10-01,74.3680
+2003-11-01,75.0557
+2003-12-01,75.2311
+2004-01-01,75.4988
+2004-02-01,75.8326
+2004-03-01,76.2294
+2004-04-01,76.4954
+2004-05-01,76.9587
+2004-06-01,76.5277
+2004-07-01,77.3214
+2004-08-01,78.0751
+2004-09-01,78.4488
+2004-10-01,79.4706
+2004-11-01,79.5104
+2004-12-01,80.3771
+2005-01-01,79.4883
+2005-02-01,80.4952
+2005-03-01,80.4076
+2005-04-01,80.5033
+2005-05-01,80.5943
+2005-06-01,79.9571
+2005-07-01,80.0586
+2005-08-01,78.4292
+2005-09-01,73.4778
+2005-10-01,74.0031
+2005-11-01,76.3255
+2005-12-01,77.1372
+2006-01-01,77.8635
+2006-02-01,77.6354
+2006-03-01,77.8759
+2006-04-01,78.2510
+2006-05-01,78.2525
+2006-06-01,78.7572
+2006-07-01,79.0279
+2006-08-01,79.6094
+2006-09-01,79.7605
+2006-10-01,79.3332
+2006-11-01,78.8715
+2006-12-01,80.8070
+2007-01-01,80.2930
+2007-02-01,80.5347
+2007-03-01,81.0097
+2007-04-01,80.9245
+2007-05-01,80.5090
+2007-06-01,80.3788
+2007-07-01,80.4334
+2007-08-01,79.8121
+2007-09-01,79.8756
+2007-10-01,79.1474
+2007-11-01,79.1943
+2007-12-01,78.9053
+2008-01-01,78.2336
+2008-02-01,77.0316
+2008-03-01,76.1272
+2008-04-01,75.3887
+2008-05-01,74.7287
+2008-06-01,73.9659
+2008-07-01,73.4401
+2008-08-01,72.2272
+2008-09-01,67.4948
+2008-10-01,70.5782
+2008-11-01,68.6442
+2008-12-01,65.5285
+2009-01-01,65.7702
+2009-02-01,65.9998
+2009-03-01,65.8520
+2009-04-01,66.4643
+2009-05-01,66.3469
+2009-06-01,66.9195
+2009-07-01,67.3560
+2009-08-01,68.1925
+2009-09-01,68.1920
+2009-10-01,68.5596
+2009-11-01,69.8781
+2009-12-01,69.3061
+2010-01-01,70.4694
+2010-02-01,69.8799
+2010-03-01,70.4877
+2010-04-01,71.0901
+2010-05-01,71.3625
+2010-06-01,71.6307
+2010-07-01,71.6043
+2010-08-01,72.0709
+2010-09-01,72.1934
+2010-10-01,71.6013
+2010-11-01,72.4621
+2010-12-01,73.1794
+2011-01-01,73.1627
+2011-02-01,73.0311
+2011-03-01,74.0038
+2011-04-01,73.5732
+2011-05-01,72.6302
+2011-06-01,72.8190
+2011-07-01,72.8743
+2011-08-01,73.1371
+2011-09-01,73.4359
+2011-10-01,73.4228
+2011-11-01,72.5999
+2011-12-01,72.9811
+2012-01-01,73.4829
+2012-02-01,73.0861
+2012-03-01,72.7688
+2012-04-01,72.6014
+2012-05-01,71.4857
+2012-06-01,71.4663
+2012-07-01,70.6205
+2012-08-01,70.5312
+2012-09-01,70.6004
+2012-10-01,70.4067
+2012-11-01,70.2167
+2012-12-01,70.8486
+2013-01-01,70.0592
+2013-02-01,69.3026
+2013-03-01,69.3655
+2013-04-01,69.4790
+2013-05-01,70.0743
+2013-06-01,70.0537
+2013-07-01,70.0838
+2013-08-01,70.2892
+2013-09-01,69.8406
+2013-10-01,69.9213
+2013-11-01,70.0249
+2013-12-01,70.5617
+2014-01-01,70.3379
+2014-02-01,70.5365
+2014-03-01,71.3992
+2014-04-01,71.8254
+2014-05-01,71.4637
+2014-06-01,72.4279
+2014-07-01,72.8461
+2014-08-01,73.4648
+2014-09-01,73.5204
+2014-10-01,72.9849
+2014-11-01,73.2628
+2014-12-01,73.8461
+2015-01-01,73.7415
+2015-02-01,73.7538
+2015-03-01,73.3920
+2015-04-01,73.9516
+2015-05-01,73.3823
+2015-06-01,74.0868
+2015-07-01,74.2487
+2015-08-01,73.7445
+2015-09-01,74.3804
+2015-10-01,74.5708
+2015-11-01,74.8844
+2015-12-01,74.9665
+2016-01-01,75.8352
+2016-02-01,75.4291
+2016-03-01,76.2134
+2016-04-01,75.8128
+2016-05-01,75.6095
+2016-06-01,74.9655
+2016-07-01,74.8790
+2016-08-01,74.6616
+2016-09-01,75.3909
+2016-10-01,75.3312
+2016-11-01,75.6596
+2016-12-01,75.8336
+2017-01-01,75.4060
+2017-02-01,75.0332
+2017-03-01,75.6081
+2017-04-01,76.0477
+2017-05-01,76.7586
+2017-06-01,77.2308
+2017-07-01,77.7401
+2017-08-01,75.4089
+2017-09-01,74.1564
+2017-10-01,77.2761
+2017-11-01,77.2349
+2017-12-01,76.8501
+2018-01-01,75.7474
+2018-02-01,76.0602
+2018-03-01,76.2571
+2018-04-01,76.6569
+2018-05-01,76.4596
+2018-06-01,76.7679
+2018-07-01,77.4049
+2018-08-01,76.7652
+2018-09-01,76.8716
+2018-10-01,76.9247
+2018-11-01,77.7962
+2018-12-01,77.9164
+2019-01-01,77.4063
+2019-02-01,77.6649
+2019-03-01,77.8297
+2019-04-01,77.4124
+2019-05-01,76.7552
+2019-06-01,76.6707
+2019-07-01,77.4354
+2019-08-01,78.2059
+2019-09-01,78.1854
+2019-10-01,78.1755
+2019-11-01,77.9360
+2019-12-01,77.8110
+2020-01-01,78.0889
+2020-02-01,78.0505
+2020-03-01,79.5256
+2020-04-01,74.7477
+2020-05-01,74.6598
+2020-06-01,75.1822
+2020-07-01,76.5549
+2020-08-01,77.6172
+2020-09-01,77.7462
+2020-10-01,78.9933
+2020-11-01,79.3102
+2020-12-01,79.5124
+<mark id="CAPUTLG325S/877">2021-01-01,79.7258</mark>
+<mark id="CAPUTLG325S/878">2021-02-01,73.7473</mark>
+<mark id="CAPUTLG325S/879">2021-03-01,77.8329</mark>
+<mark id="CAPUTLG325S/880">2021-04-01,81.1018</mark>
+<mark id="CAPUTLG325S/881">2021-05-01,82.8737</mark>
+<mark id="CAPUTLG325S/882">2021-06-01,83.0944</mark>
+<mark id="CAPUTLG325S/883">2021-07-01,82.5373</mark>
+<mark id="CAPUTLG325S/884">2021-08-01,81.1573</mark>
+<mark id="CAPUTLG325S/885">2021-09-01,79.0357</mark>
+<mark id="CAPUTLG325S/886">2021-10-01,80.2639</mark>
+<mark id="CAPUTLG325S/887">2021-11-01,79.9266</mark>
+<mark id="CAPUTLG325S/888">2021-12-01,79.6965</mark>
+<mark id="CAPUTLG325S/889">2022-01-01,77.9930</mark>
+<mark id="CAPUTLG325S/890">2022-02-01,77.2893</mark>
+<mark id="CAPUTLG325S/891">2022-03-01,76.9764</mark>
+<mark id="CAPUTLG325S/892">2022-04-01,75.8825</mark>
+<mark id="CAPUTLG325S/893">2022-05-01,75.5324</mark>
+<mark id="CAPUTLG325S/894">2022-06-01,74.6726</mark>
+<mark id="CAPUTLG325S/895">2022-07-01,74.1953</mark>
+<mark id="CAPUTLG325S/896">2022-08-01,73.7922</mark>
+<mark id="CAPUTLG325S/897">2022-09-01,73.1229</mark>
+<mark id="CAPUTLG325S/898">2022-10-01,73.0333</mark>
+<mark id="CAPUTLG325S/899">2022-11-01,72.7753</mark>
+<mark id="CAPUTLG325S/900">2022-12-01,70.3516</mark>
+<mark id="CAPUTLG325S/901">2023-01-01,73.0538</mark>
+<mark id="CAPUTLG325S/902">2023-02-01,74.3865</mark>
+<mark id="CAPUTLG325S/903">2023-03-01,74.3516</mark>
+<mark id="CAPUTLG325S/904">2023-04-01,75.0390</mark>
+<mark id="CAPUTLG325S/905">2023-05-01,74.2330</mark>
+<mark id="CAPUTLG325S/906">2023-06-01,74.5522</mark>
+<mark id="CAPUTLG325S/907">2023-07-01,74.4894</mark>
+<mark id="CAPUTLG325S/908">2023-08-01,75.0144</mark>
+<mark id="CAPUTLG325S/909">2023-09-01,75.4867</mark>
+<mark id="CAPUTLG325S/910">2023-10-01,75.3361</mark>
+<mark id="CAPUTLG325S/911">2023-11-01,75.4698</mark>
+<mark id="CAPUTLG325S/912">2023-12-01,76.1848</mark>
+<mark id="CAPUTLG325S/913">2024-01-01,74.3104</mark>
+<mark id="CAPUTLG325S/914">2024-02-01,75.8755</mark>
+<mark id="CAPUTLG325S/915">2024-03-01,75.7849</mark>
+<mark id="CAPUTLG325S/916">2024-04-01,75.7615</mark>
+<mark id="CAPUTLG325S/917">2024-05-01,76.5267</mark>
+<mark id="CAPUTLG325S/918">2024-06-01,76.6499</mark>
+<mark id="CAPUTLG325S/919">2024-07-01,75.9531</mark>
+<mark id="CAPUTLG325S/920">2024-08-01,75.8253</mark>
+<mark id="CAPUTLG325S/921">2024-09-01,75.8776</mark>
+<mark id="CAPUTLG325S/922">2024-10-01,76.2776</mark>
+<mark id="CAPUTLG325S/923">2024-11-01,76.9426</mark>
+<mark id="CAPUTLG325S/924">2024-12-01,76.9424</mark>
+<mark id="CAPUTLG325S/925">2025-01-01,75.4156</mark>
+<mark id="CAPUTLG325S/926">2025-02-01,75.6969</mark>
+<mark id="CAPUTLG325S/927">2025-03-01,75.8093</mark>
+<mark id="CAPUTLG325S/928">2025-04-01,75.3917</mark>
+<mark id="CAPUTLG325S/929">2025-05-01,74.3577</mark>
+<mark id="CAPUTLG325S/930">2025-06-01,75.0499</mark>
+<mark id="CAPUTLG325S/931">2025-07-01,75.5615</mark>
+<mark id="CAPUTLG325S/932">2025-08-01,75.3755</mark>
+<mark id="CAPUTLG325S/933">2025-09-01,75.0132</mark>
+<mark id="CAPUTLG325S/934">2025-10-01,74.2744</mark>
+<mark id="CAPUTLG325S/935">2025-11-01,73.3762</mark>
+<mark id="CAPUTLG325S/936">2025-12-01,72.7028</mark>
+<mark id="CAPUTLG325S/937">2026-01-01,72.6163</mark>
+<mark id="CAPUTLG325S/938">2026-02-01,72.9540</mark>
+<mark id="CAPUTLG325S/939">2026-03-01,73.3717</mark>
+<mark id="CAPUTLG325S/940">2026-04-01,72.5632</mark>
+<mark id="CAPUTLG325S/941">2026-05-01,71.8370</mark>
+<mark id="CAPUTLG325S/942">2026-06-01,71.9559</mark>
+<mark id="CAPUTLG325S/943">2026-07-01,71.1652</mark>
+<mark id="CAPUTLG325S/944">2026-08-01,70.8497</mark>
+<mark id="CAPUTLG325S/945">2026-09-01,71.8004</mark>
+<mark id="CAPUTLG325S/946">2026-10-01,71.4499</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

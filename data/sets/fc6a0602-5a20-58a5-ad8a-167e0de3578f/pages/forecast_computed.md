@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Values Computed From Input Data, for forecast fc6a0602-5a20-58a5-ad8a-167e0de3578f; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_computed.html?set=fc6a0602-5a20-58a5-ad8a-167e0de3578f; inputs dfeddbb8a04a8207 -->
+<!-- Model and Forecast › Values Computed From Input Data, for forecast fc6a0602-5a20-58a5-ad8a-167e0de3578f; the page: https://mitdbg.github.io/model-2-nowcasting/previous/forecast_computed.html?set=fc6a0602-5a20-58a5-ad8a-167e0de3578f; inputs 6d35f88425137665 -->
 
 Forecast shown  one forecast for each of the bundle's 5 worlds
 

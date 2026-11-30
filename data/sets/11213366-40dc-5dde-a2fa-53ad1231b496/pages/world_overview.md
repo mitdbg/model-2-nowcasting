@@ -1,4 +1,4 @@
-<!-- Inputs › Introduction, for forecast 11213366-40dc-5dde-a2fa-53ad1231b496; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_overview.html?set=11213366-40dc-5dde-a2fa-53ad1231b496; inputs bbb7c2f5c4b174f3 -->
+<!-- Inputs › Introduction, for forecast 11213366-40dc-5dde-a2fa-53ad1231b496; the page: https://mitdbg.github.io/model-2-nowcasting/previous/world_overview.html?set=11213366-40dc-5dde-a2fa-53ad1231b496; inputs 51c7b98cf19a5059 -->
 
 # Overview of World Bundle 3642208d-0ec8-5fea-b09a-1e8cdcc35274
 

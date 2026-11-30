@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Housing units completed, thousands at an annual rate (a twelfth is the month&#x27;s) (FRED series COMPUTSA) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003052"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Housing units completed, thousands at an annual rate (a twelfth is the month&#x27;s) (FRED series COMPUTSA)</h1><div class="wkv"><div class="k">Source</div><div>Housing units completed, thousands at an annual rate (a twelfth is the month&#x27;s) (FRED series COMPUTSA)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/COMPUTSA.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>e0e0b727f8e6cfd9495e996cc6d406dd00702c38bd2215e657511257de0384c1</code></div><div class="k">Size</div><div>11,236 bytes</div><div class="k">The file</div><div><a href="sources/COMPUTSA.csv" target="_blank" rel="noopener">COMPUTSA.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#COMPUTSA/637">COMPUTSA, 2021-01: 1364</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/637">COMPUTSA, 2021-01: 1364</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/638">COMPUTSA, 2021-02: 1293</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/638">COMPUTSA, 2021-02: 1293</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/639">COMPUTSA, 2021-03: 1448</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/639">COMPUTSA, 2021-03: 1448</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/640">COMPUTSA, 2021-04: 1398</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/640">COMPUTSA, 2021-04: 1398</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/641">COMPUTSA, 2021-05: 1320</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/641">COMPUTSA, 2021-05: 1320</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/642">COMPUTSA, 2021-06: 1294</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/642">COMPUTSA, 2021-06: 1294</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/643">COMPUTSA, 2021-07: 1358</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/643">COMPUTSA, 2021-07: 1358</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/644">COMPUTSA, 2021-08: 1329</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/644">COMPUTSA, 2021-08: 1329</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/645">COMPUTSA, 2021-09: 1243</a> <span class="key">→ sector output of homebuilding, 2021-09</span></li><li><a href="#COMPUTSA/sector_shipments/645">COMPUTSA, 2021-09: 1243</a> <span class="key">→ sector shipments of homebuilding, 2021-09</span></li><li><a href="#COMPUTSA/646">COMPUTSA, 2021-10: 1292</a> <span class="key">→ sector output of homebuilding, 2021-10</span></li><li><a href="#COMPUTSA/sector_shipments/646">COMPUTSA, 2021-10: 1292</a> <span class="key">→ sector shipments of homebuilding, 2021-10</span></li><li><a href="#COMPUTSA/647">COMPUTSA, 2021-11: 1412</a> <span class="key">→ sector output of homebuilding, 2021-11</span></li><li><a href="#COMPUTSA/sector_shipments/647">COMPUTSA, 2021-11: 1412</a> <span class="key">→ sector shipments of homebuilding, 2021-11</span></li><li><a href="#COMPUTSA/648">COMPUTSA, 2021-12: 1334</a> <span class="key">→ sector output of homebuilding, 2021-12</span></li><li><a href="#COMPUTSA/sector_shipments/648">COMPUTSA, 2021-12: 1334</a> <span class="key">→ sector shipments of homebuilding, 2021-12</span></li><li><a href="#COMPUTSA/649">COMPUTSA, 2022-01: 1271</a> <span class="key">→ sector output of homebuilding, 2022-01</span></li><li><a href="#COMPUTSA/sector_shipments/649">COMPUTSA, 2022-01: 1271</a> <span class="key">→ sector shipments of homebuilding, 2022-01</span></li><li><a href="#COMPUTSA/650">COMPUTSA, 2022-02: 1336</a> <span class="key">→ sector output of homebuilding, 2022-02</span></li><li><a href="#COMPUTSA/sector_shipments/650">COMPUTSA, 2022-02: 1336</a> <span class="key">→ sector shipments of homebuilding, 2022-02</span></li><li><a href="#COMPUTSA/651">COMPUTSA, 2022-03: 1347</a> <span class="key">→ sector output of homebuilding, 2022-03</span></li><li><a href="#COMPUTSA/sector_shipments/651">COMPUTSA, 2022-03: 1347</a> <span class="key">→ sector shipments of homebuilding, 2022-03</span></li><li><a href="#COMPUTSA/652">COMPUTSA, 2022-04: 1327</a> <span class="key">→ sector output of homebuilding, 2022-04</span></li><li><a href="#COMPUTSA/sector_shipments/652">COMPUTSA, 2022-04: 1327</a> <span class="key">→ sector shipments of homebuilding, 2022-04</span></li><li><a href="#COMPUTSA/653">COMPUTSA, 2022-05: 1427</a> <span class="key">→ sector output of homebuilding, 2022-05</span></li><li><a href="#COMPUTSA/sector_shipments/653">COMPUTSA, 2022-05: 1427</a> <span class="key">→ sector shipments of homebuilding, 2022-05</span></li><li><a href="#COMPUTSA/654">COMPUTSA, 2022-06: 1377</a> <span class="key">→ sector output of homebuilding, 2022-06</span></li><li><a href="#COMPUTSA/sector_shipments/654">COMPUTSA, 2022-06: 1377</a> <span class="key">→ sector shipments of homebuilding, 2022-06</span></li><li><a href="#COMPUTSA/655">COMPUTSA, 2022-07: 1407</a> <span class="key">→ sector output of homebuilding, 2022-07</span></li><li><a href="#COMPUTSA/sector_shipments/655">COMPUTSA, 2022-07: 1407</a> <span class="key">→ sector shipments of homebuilding, 2022-07</span></li><li><a href="#COMPUTSA/656">COMPUTSA, 2022-08: 1365</a> <span class="key">→ sector output of homebuilding, 2022-08</span></li><li><a href="#COMPUTSA/sector_shipments/656">COMPUTSA, 2022-08: 1365</a> <span class="key">→ sector shipments of homebuilding, 2022-08</span></li><li><a href="#COMPUTSA/657">COMPUTSA, 2022-09: 1457</a> <span class="key">→ sector output of homebuilding, 2022-09</span></li><li><a href="#COMPUTSA/sector_shipments/657">COMPUTSA, 2022-09: 1457</a> <span class="key">→ sector shipments of homebuilding, 2022-09</span></li><li><a href="#COMPUTSA/658">COMPUTSA, 2022-10: 1387</a> <span class="key">→ sector output of homebuilding, 2022-10</span></li><li><a href="#COMPUTSA/sector_shipments/658">COMPUTSA, 2022-10: 1387</a> <span class="key">→ sector shipments of homebuilding, 2022-10</span></li><li><a href="#COMPUTSA/659">COMPUTSA, 2022-11: 1558</a> <span class="key">→ sector output of homebuilding, 2022-11</span></li><li><a href="#COMPUTSA/sector_shipments/659">COMPUTSA, 2022-11: 1558</a> <span class="key">→ sector shipments of homebuilding, 2022-11</span></li><li><a href="#COMPUTSA/660">COMPUTSA, 2022-12: 1390</a> <span class="key">→ sector output of homebuilding, 2022-12</span></li><li><a href="#COMPUTSA/sector_shipments/660">COMPUTSA, 2022-12: 1390</a> <span class="key">→ sector shipments of homebuilding, 2022-12</span></li><li><a href="#COMPUTSA/661">COMPUTSA, 2023-01: 1395</a> <span class="key">→ sector output of homebuilding, 2023-01</span></li><li><a href="#COMPUTSA/sector_shipments/661">COMPUTSA, 2023-01: 1395</a> <span class="key">→ sector shipments of homebuilding, 2023-01</span></li><li><a href="#COMPUTSA/662">COMPUTSA, 2023-02: 1527</a> <span class="key">→ sector output of homebuilding, 2023-02</span></li><li><a href="#COMPUTSA/sector_shipments/662">COMPUTSA, 2023-02: 1527</a> <span class="key">→ sector shipments of homebuilding, 2023-02</span></li><li><a href="#COMPUTSA/663">COMPUTSA, 2023-03: 1513</a> <span class="key">→ sector output of homebuilding, 2023-03</span></li><li><a href="#COMPUTSA/sector_shipments/663">COMPUTSA, 2023-03: 1513</a> <span class="key">→ sector shipments of homebuilding, 2023-03</span></li><li><a href="#COMPUTSA/664">COMPUTSA, 2023-04: 1390</a> <span class="key">→ sector output of homebuilding, 2023-04</span></li><li><a href="#COMPUTSA/sector_shipments/664">COMPUTSA, 2023-04: 1390</a> <span class="key">→ sector shipments of homebuilding, 2023-04</span></li><li><a href="#COMPUTSA/665">COMPUTSA, 2023-05: 1506</a> <span class="key">→ sector output of homebuilding, 2023-05</span></li><li><a href="#COMPUTSA/sector_shipments/665">COMPUTSA, 2023-05: 1506</a> <span class="key">→ sector shipments of homebuilding, 2023-05</span></li><li><a href="#COMPUTSA/666">COMPUTSA, 2023-06: 1477</a> <span class="key">→ sector output of homebuilding, 2023-06</span></li><li><a href="#COMPUTSA/sector_shipments/666">COMPUTSA, 2023-06: 1477</a> <span class="key">→ sector shipments of homebuilding, 2023-06</span></li><li><a href="#COMPUTSA/667">COMPUTSA, 2023-07: 1339</a> <span class="key">→ sector output of homebuilding, 2023-07</span></li><li><a href="#COMPUTSA/sector_shipments/667">COMPUTSA, 2023-07: 1339</a> <span class="key">→ sector shipments of homebuilding, 2023-07</span></li><li><a href="#COMPUTSA/668">COMPUTSA, 2023-08: 1360</a> <span class="key">→ sector output of homebuilding, 2023-08</span></li><li><a href="#COMPUTSA/sector_shipments/668">COMPUTSA, 2023-08: 1360</a> <span class="key">→ sector shipments of homebuilding, 2023-08</span></li><li><a href="#COMPUTSA/669">COMPUTSA, 2023-09: 1488</a> <span class="key">→ sector output of homebuilding, 2023-09</span></li><li><a href="#COMPUTSA/sector_shipments/669">COMPUTSA, 2023-09: 1488</a> <span class="key">→ sector shipments of homebuilding, 2023-09</span></li><li><a href="#COMPUTSA/670">COMPUTSA, 2023-10: 1398</a> <span class="key">→ sector output of homebuilding, 2023-10</span></li><li><a href="#COMPUTSA/sector_shipments/670">COMPUTSA, 2023-10: 1398</a> <span class="key">→ sector shipments of homebuilding, 2023-10</span></li><li><a href="#COMPUTSA/671">COMPUTSA, 2023-11: 1453</a> <span class="key">→ sector output of homebuilding, 2023-11</span></li><li><a href="#COMPUTSA/sector_shipments/671">COMPUTSA, 2023-11: 1453</a> <span class="key">→ sector shipments of homebuilding, 2023-11</span></li><li><a href="#COMPUTSA/672">COMPUTSA, 2023-12: 1555</a> <span class="key">→ sector output of homebuilding, 2023-12</span></li><li><a href="#COMPUTSA/sector_shipments/672">COMPUTSA, 2023-12: 1555</a> <span class="key">→ sector shipments of homebuilding, 2023-12</span></li><li><a href="#COMPUTSA/673">COMPUTSA, 2024-01: 1505</a> <span class="key">→ sector output of homebuilding, 2024-01</span></li><li><a href="#COMPUTSA/sector_shipments/673">COMPUTSA, 2024-01: 1505</a> <span class="key">→ sector shipments of homebuilding, 2024-01</span></li><li><a href="#COMPUTSA/674">COMPUTSA, 2024-02: 1692</a> <span class="key">→ sector output of homebuilding, 2024-02</span></li><li><a href="#COMPUTSA/sector_shipments/674">COMPUTSA, 2024-02: 1692</a> <span class="key">→ sector shipments of homebuilding, 2024-02</span></li><li><a href="#COMPUTSA/675">COMPUTSA, 2024-03: 1495</a> <span class="key">→ sector output of homebuilding, 2024-03</span></li><li><a href="#COMPUTSA/sector_shipments/675">COMPUTSA, 2024-03: 1495</a> <span class="key">→ sector shipments of homebuilding, 2024-03</span></li><li><a href="#COMPUTSA/676">COMPUTSA, 2024-04: 1655</a> <span class="key">→ sector output of homebuilding, 2024-04</span></li><li><a href="#COMPUTSA/sector_shipments/676">COMPUTSA, 2024-04: 1655</a> <span class="key">→ sector shipments of homebuilding, 2024-04</span></li><li><a href="#COMPUTSA/677">COMPUTSA, 2024-05: 1548</a> <span class="key">→ sector output of homebuilding, 2024-05</span></li><li><a href="#COMPUTSA/sector_shipments/677">COMPUTSA, 2024-05: 1548</a> <span class="key">→ sector shipments of homebuilding, 2024-05</span></li><li><a href="#COMPUTSA/678">COMPUTSA, 2024-06: 1719</a> <span class="key">→ sector output of homebuilding, 2024-06</span></li><li><a href="#COMPUTSA/sector_shipments/678">COMPUTSA, 2024-06: 1719</a> <span class="key">→ sector shipments of homebuilding, 2024-06</span></li><li><a href="#COMPUTSA/679">COMPUTSA, 2024-07: 1654</a> <span class="key">→ sector output of homebuilding, 2024-07</span></li><li><a href="#COMPUTSA/sector_shipments/679">COMPUTSA, 2024-07: 1654</a> <span class="key">→ sector shipments of homebuilding, 2024-07</span></li><li><a href="#COMPUTSA/680">COMPUTSA, 2024-08: 1733</a> <span class="key">→ sector output of homebuilding, 2024-08</span></li><li><a href="#COMPUTSA/sector_shipments/680">COMPUTSA, 2024-08: 1733</a> <span class="key">→ sector shipments of homebuilding, 2024-08</span></li><li><a href="#COMPUTSA/681">COMPUTSA, 2024-09: 1695</a> <span class="key">→ sector output of homebuilding, 2024-09</span></li><li><a href="#COMPUTSA/sector_shipments/681">COMPUTSA, 2024-09: 1695</a> <span class="key">→ sector shipments of homebuilding, 2024-09</span></li><li><a href="#COMPUTSA/682">COMPUTSA, 2024-10: 1653</a> <span class="key">→ sector output of homebuilding, 2024-10</span></li><li><a href="#COMPUTSA/sector_shipments/682">COMPUTSA, 2024-10: 1653</a> <span class="key">→ sector shipments of homebuilding, 2024-10</span></li><li><a href="#COMPUTSA/683">COMPUTSA, 2024-11: 1602</a> <span class="key">→ sector output of homebuilding, 2024-11</span></li><li><a href="#COMPUTSA/sector_shipments/683">COMPUTSA, 2024-11: 1602</a> <span class="key">→ sector shipments of homebuilding, 2024-11</span></li><li><a href="#COMPUTSA/684">COMPUTSA, 2024-12: 1526</a> <span class="key">→ sector output of homebuilding, 2024-12</span></li><li><a href="#COMPUTSA/sector_shipments/684">COMPUTSA, 2024-12: 1526</a> <span class="key">→ sector shipments of homebuilding, 2024-12</span></li><li><a href="#COMPUTSA/685">COMPUTSA, 2025-01: 1648</a> <span class="key">→ sector output of homebuilding, 2025-01</span></li><li><a href="#COMPUTSA/sector_shipments/685">COMPUTSA, 2025-01: 1648</a> <span class="key">→ sector shipments of homebuilding, 2025-01</span></li><li><a href="#COMPUTSA/686">COMPUTSA, 2025-02: 1565</a> <span class="key">→ sector output of homebuilding, 2025-02</span></li><li><a href="#COMPUTSA/sector_shipments/686">COMPUTSA, 2025-02: 1565</a> <span class="key">→ sector shipments of homebuilding, 2025-02</span></li><li><a href="#COMPUTSA/687">COMPUTSA, 2025-03: 1584</a> <span class="key">→ sector output of homebuilding, 2025-03</span></li><li><a href="#COMPUTSA/sector_shipments/687">COMPUTSA, 2025-03: 1584</a> <span class="key">→ sector shipments of homebuilding, 2025-03</span></li><li><a href="#COMPUTSA/688">COMPUTSA, 2025-04: 1479</a> <span class="key">→ sector output of homebuilding, 2025-04</span></li><li><a href="#COMPUTSA/sector_shipments/688">COMPUTSA, 2025-04: 1479</a> <span class="key">→ sector shipments of homebuilding, 2025-04</span></li><li><a href="#COMPUTSA/689">COMPUTSA, 2025-05: 1530</a> <span class="key">→ sector output of homebuilding, 2025-05</span></li><li><a href="#COMPUTSA/sector_shipments/689">COMPUTSA, 2025-05: 1530</a> <span class="key">→ sector shipments of homebuilding, 2025-05</span></li><li><a href="#COMPUTSA/690">COMPUTSA, 2025-06: 1372</a> <span class="key">→ sector output of homebuilding, 2025-06</span></li><li><a href="#COMPUTSA/sector_shipments/690">COMPUTSA, 2025-06: 1372</a> <span class="key">→ sector shipments of homebuilding, 2025-06</span></li><li><a href="#COMPUTSA/691">COMPUTSA, 2025-07: 1456</a> <span class="key">→ sector output of homebuilding, 2025-07</span></li><li><a href="#COMPUTSA/sector_shipments/691">COMPUTSA, 2025-07: 1456</a> <span class="key">→ sector shipments of homebuilding, 2025-07</span></li><li><a href="#COMPUTSA/692">COMPUTSA, 2025-08: 1548</a> <span class="key">→ sector output of homebuilding, 2025-08</span></li><li><a href="#COMPUTSA/sector_shipments/692">COMPUTSA, 2025-08: 1548</a> <span class="key">→ sector shipments of homebuilding, 2025-08</span></li><li><a href="#COMPUTSA/693">COMPUTSA, 2025-09: 1386</a> <span class="key">→ sector output of homebuilding, 2025-09</span></li><li><a href="#COMPUTSA/sector_shipments/693">COMPUTSA, 2025-09: 1386</a> <span class="key">→ sector shipments of homebuilding, 2025-09</span></li><li><a href="#COMPUTSA/694">COMPUTSA, 2025-10: 1419</a> <span class="key">→ sector output of homebuilding, 2025-10</span></li><li><a href="#COMPUTSA/sector_shipments/694">COMPUTSA, 2025-10: 1419</a> <span class="key">→ sector shipments of homebuilding, 2025-10</span></li><li><a href="#COMPUTSA/695">COMPUTSA, 2025-11: 1443</a> <span class="key">→ sector output of homebuilding, 2025-11</span></li><li><a href="#COMPUTSA/sector_shipments/695">COMPUTSA, 2025-11: 1443</a> <span class="key">→ sector shipments of homebuilding, 2025-11</span></li><li><a href="#COMPUTSA/696">COMPUTSA, 2025-12: 1463</a> <span class="key">→ sector output of homebuilding, 2025-12</span></li><li><a href="#COMPUTSA/sector_shipments/696">COMPUTSA, 2025-12: 1463</a> <span class="key">→ sector shipments of homebuilding, 2025-12</span></li><li><a href="#COMPUTSA/697">COMPUTSA, 2026-01: 1439</a> <span class="key">→ sector output of homebuilding, 2026-01</span></li><li><a href="#COMPUTSA/sector_shipments/697">COMPUTSA, 2026-01: 1439</a> <span class="key">→ sector shipments of homebuilding, 2026-01</span></li><li><a href="#COMPUTSA/698">COMPUTSA, 2026-02: 1324</a> <span class="key">→ sector output of homebuilding, 2026-02</span></li><li><a href="#COMPUTSA/sector_shipments/698">COMPUTSA, 2026-02: 1324</a> <span class="key">→ sector shipments of homebuilding, 2026-02</span></li><li><a href="#COMPUTSA/699">COMPUTSA, 2026-03: 1373</a> <span class="key">→ sector output of homebuilding, 2026-03</span></li><li><a href="#COMPUTSA/sector_shipments/699">COMPUTSA, 2026-03: 1373</a> <span class="key">→ sector shipments of homebuilding, 2026-03</span></li><li><a href="#COMPUTSA/700">COMPUTSA, 2026-04: 1454</a> <span class="key">→ sector output of homebuilding, 2026-04</span></li><li><a href="#COMPUTSA/sector_shipments/700">COMPUTSA, 2026-04: 1454</a> <span class="key">→ sector shipments of homebuilding, 2026-04</span></li><li><a href="#COMPUTSA/701">COMPUTSA, 2026-05: 1328</a> <span class="key">→ sector output of homebuilding, 2026-05</span></li><li><a href="#COMPUTSA/sector_shipments/701">COMPUTSA, 2026-05: 1328</a> <span class="key">→ sector shipments of homebuilding, 2026-05</span></li><li><a href="#COMPUTSA/702">COMPUTSA, 2026-06: 1345</a> <span class="key">→ sector output of homebuilding, 2026-06</span></li><li><a href="#COMPUTSA/sector_shipments/702">COMPUTSA, 2026-06: 1345</a> <span class="key">→ sector shipments of homebuilding, 2026-06</span></li><li><a href="#COMPUTSA/703">COMPUTSA, 2026-07: 1283</a> <span class="key">→ sector output of homebuilding, 2026-07</span></li><li><a href="#COMPUTSA/sector_shipments/703">COMPUTSA, 2026-07: 1283</a> <span class="key">→ sector shipments of homebuilding, 2026-07</span></li><li><a href="#COMPUTSA/704">COMPUTSA, 2026-08: 1177</a> <span class="key">→ sector output of homebuilding, 2026-08</span></li><li><a href="#COMPUTSA/sector_shipments/704">COMPUTSA, 2026-08: 1177</a> <span class="key">→ sector shipments of homebuilding, 2026-08</span></li><li><a href="#COMPUTSA/705">COMPUTSA, 2026-09: 1194</a> <span class="key">→ sector output of homebuilding, 2026-09</span></li><li><a href="#COMPUTSA/sector_shipments/705">COMPUTSA, 2026-09: 1194</a> <span class="key">→ sector shipments of homebuilding, 2026-09</span></li><li><a href="#COMPUTSA/706">COMPUTSA, 2026-10: 1272</a> <span class="key">(outside the window)</span></li><li><a href="#COMPUTSA/sector_shipments/706">COMPUTSA, 2026-10: 1272</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,COMPUTSA
+1968-01-01,1257
+1968-02-01,1174
+1968-03-01,1323
+1968-04-01,1328
+1968-05-01,1367
+1968-06-01,1184
+1968-07-01,1370
+1968-08-01,1279
+1968-09-01,1397
+1968-10-01,1348
+1968-11-01,1367
+1968-12-01,1390
+1969-01-01,1257
+1969-02-01,1414
+1969-03-01,1558
+1969-04-01,1318
+1969-05-01,1430
+1969-06-01,1455
+1969-07-01,1432
+1969-08-01,1393
+1969-09-01,1367
+1969-10-01,1406
+1969-11-01,1404
+1969-12-01,1402
+1970-01-01,1434
+1970-02-01,1430
+1970-03-01,1317
+1970-04-01,1354
+1970-05-01,1334
+1970-06-01,1431
+1970-07-01,1384
+1970-08-01,1609
+1970-09-01,1383
+1970-10-01,1437
+1970-11-01,1457
+1970-12-01,1437
+1971-01-01,1471
+1971-02-01,1448
+1971-03-01,1489
+1971-04-01,1709
+1971-05-01,1637
+1971-06-01,1637
+1971-07-01,1699
+1971-08-01,1896
+1971-09-01,1804
+1971-10-01,1815
+1971-11-01,1844
+1971-12-01,1895
+1972-01-01,1942
+1972-02-01,2061
+1972-03-01,1981
+1972-04-01,1970
+1972-05-01,1896
+1972-06-01,1936
+1972-07-01,1930
+1972-08-01,2102
+1972-09-01,2053
+1972-10-01,1995
+1972-11-01,1985
+1972-12-01,2121
+1973-01-01,2162
+1973-02-01,2124
+1973-03-01,2196
+1973-04-01,2195
+1973-05-01,2299
+1973-06-01,2258
+1973-07-01,2066
+1973-08-01,2056
+1973-09-01,2061
+1973-10-01,2052
+1973-11-01,1925
+1973-12-01,1869
+1974-01-01,1932
+1974-02-01,1938
+1974-03-01,1806
+1974-04-01,1830
+1974-05-01,1715
+1974-06-01,1897
+1974-07-01,1695
+1974-08-01,1634
+1974-09-01,1651
+1974-10-01,1630
+1974-11-01,1590
+1974-12-01,1540
+1975-01-01,1588
+1975-02-01,1346
+1975-03-01,1293
+1975-04-01,1278
+1975-05-01,1349
+1975-06-01,1234
+1975-07-01,1276
+1975-08-01,1290
+1975-09-01,1333
+1975-10-01,1134
+1975-11-01,1383
+1975-12-01,1306
+1976-01-01,1258
+1976-02-01,1311
+1976-03-01,1347
+1976-04-01,1332
+1976-05-01,1440
+1976-06-01,1390
+1976-07-01,1322
+1976-08-01,1374
+1976-09-01,1371
+1976-10-01,1388
+1976-11-01,1428
+1976-12-01,1457
+1977-01-01,1457
+1977-02-01,1655
+1977-03-01,1619
+1977-04-01,1548
+1977-05-01,1555
+1977-06-01,1636
+1977-07-01,1687
+1977-08-01,1673
+1977-09-01,1865
+1977-10-01,1675
+1977-11-01,1770
+1977-12-01,1634
+1978-01-01,1777
+1978-02-01,1719
+1978-03-01,1785
+1978-04-01,1843
+1978-05-01,1850
+1978-06-01,1905
+1978-07-01,1957
+1978-08-01,1976
+1978-09-01,1944
+1978-10-01,1885
+1978-11-01,1877
+1978-12-01,1844
+1979-01-01,1850
+1979-02-01,1845
+1979-03-01,1946
+1979-04-01,1866
+1979-05-01,2007
+1979-06-01,1853
+1979-07-01,1759
+1979-08-01,1779
+1979-09-01,1983
+1979-10-01,1832
+1979-11-01,1892
+1979-12-01,1863
+1980-01-01,1794
+1980-02-01,1803
+1980-03-01,1701
+1980-04-01,1751
+1980-05-01,1532
+1980-06-01,1480
+1980-07-01,1472
+1980-08-01,1440
+1980-09-01,1267
+1980-10-01,1272
+1980-11-01,1313
+1980-12-01,1378
+1981-01-01,1270
+1981-02-01,1395
+1981-03-01,1377
+1981-04-01,1469
+1981-05-01,1246
+1981-06-01,1350
+1981-07-01,1337
+1981-08-01,1222
+1981-09-01,1221
+1981-10-01,1206
+1981-11-01,1074
+1981-12-01,1129
+1982-01-01,1052
+1982-02-01,935
+1982-03-01,965
+1982-04-01,979
+1982-05-01,1060
+1982-06-01,930
+1982-07-01,1006
+1982-08-01,985
+1982-09-01,947
+1982-10-01,1059
+1982-11-01,1079
+1982-12-01,1047
+1983-01-01,1187
+1983-02-01,1135
+1983-03-01,1168
+1983-04-01,1197
+1983-05-01,1300
+1983-06-01,1344
+1983-07-01,1410
+1983-08-01,1711
+1983-09-01,1493
+1983-10-01,1586
+1983-11-01,1462
+1983-12-01,1509
+1984-01-01,1595
+1984-02-01,1562
+1984-03-01,1600
+1984-04-01,1683
+1984-05-01,1732
+1984-06-01,1714
+1984-07-01,1692
+1984-08-01,1685
+1984-09-01,1642
+1984-10-01,1633
+1984-11-01,1611
+1984-12-01,1629
+1985-01-01,1646
+1985-02-01,1772
+1985-03-01,1715
+1985-04-01,1630
+1985-05-01,1665
+1985-06-01,1791
+1985-07-01,1693
+1985-08-01,1685
+1985-09-01,1806
+1985-10-01,1565
+1985-11-01,1749
+1985-12-01,1732
+1986-01-01,1723
+1986-02-01,1753
+1986-03-01,1756
+1986-04-01,1685
+1986-05-01,1833
+1986-06-01,1672
+1986-07-01,1722
+1986-08-01,1763
+1986-09-01,1732
+1986-10-01,1782
+1986-11-01,1793
+1986-12-01,1840
+1987-01-01,1862
+1987-02-01,1771
+1987-03-01,1694
+1987-04-01,1735
+1987-05-01,1713
+1987-06-01,1635
+1987-07-01,1685
+1987-08-01,1624
+1987-09-01,1587
+1987-10-01,1577
+1987-11-01,1578
+1987-12-01,1632
+1988-01-01,1554
+1988-02-01,1450
+1988-03-01,1600
+1988-04-01,1615
+1988-05-01,1483
+1988-06-01,1512
+1988-07-01,1527
+1988-08-01,1551
+1988-09-01,1531
+1988-10-01,1529
+1988-11-01,1407
+1988-12-01,1547
+1989-01-01,1561
+1989-02-01,1597
+1989-03-01,1442
+1989-04-01,1542
+1989-05-01,1449
+1989-06-01,1346
+1989-07-01,1386
+1989-08-01,1429
+1989-09-01,1338
+1989-10-01,1333
+1989-11-01,1475
+1989-12-01,1304
+1990-01-01,1508
+1990-02-01,1352
+1990-03-01,1345
+1990-04-01,1332
+1990-05-01,1351
+1990-06-01,1263
+1990-07-01,1295
+1990-08-01,1307
+1990-09-01,1312
+1990-10-01,1282
+1990-11-01,1248
+1990-12-01,1173
+1991-01-01,1149
+1991-02-01,1090
+1991-03-01,1176
+1991-04-01,1093
+1991-05-01,1070
+1991-06-01,1093
+1991-07-01,1076
+1991-08-01,1050
+1991-09-01,1216
+1991-10-01,1076
+1991-11-01,1013
+1991-12-01,1002
+1992-01-01,1061
+1992-02-01,1098
+1992-03-01,1128
+1992-04-01,1083
+1992-05-01,1187
+1992-06-01,1189
+1992-07-01,1251
+1992-08-01,1140
+1992-09-01,1123
+1992-10-01,1139
+1992-11-01,1224
+1992-12-01,1199
+1993-01-01,1135
+1993-02-01,1236
+1993-03-01,1105
+1993-04-01,1216
+1993-05-01,1111
+1993-06-01,1193
+1993-07-01,1090
+1993-08-01,1264
+1993-09-01,1172
+1993-10-01,1246
+1993-11-01,1235
+1993-12-01,1289
+1994-01-01,1228
+1994-02-01,1353
+1994-03-01,1257
+1994-04-01,1374
+1994-05-01,1430
+1994-06-01,1336
+1994-07-01,1281
+1994-08-01,1348
+1994-09-01,1414
+1994-10-01,1378
+1994-11-01,1365
+1994-12-01,1386
+1995-01-01,1423
+1995-02-01,1294
+1995-03-01,1413
+1995-04-01,1342
+1995-05-01,1326
+1995-06-01,1242
+1995-07-01,1352
+1995-08-01,1265
+1995-09-01,1279
+1995-10-01,1335
+1995-11-01,1360
+1995-12-01,1200
+1996-01-01,1402
+1996-02-01,1317
+1996-03-01,1369
+1996-04-01,1327
+1996-05-01,1423
+1996-06-01,1437
+1996-07-01,1453
+1996-08-01,1468
+1996-09-01,1379
+1996-10-01,1392
+1996-11-01,1413
+1996-12-01,1487
+1997-01-01,1377
+1997-02-01,1545
+1997-03-01,1445
+1997-04-01,1438
+1997-05-01,1400
+1997-06-01,1315
+1997-07-01,1313
+1997-08-01,1332
+1997-09-01,1442
+1997-10-01,1396
+1997-11-01,1420
+1997-12-01,1428
+1998-01-01,1316
+1998-02-01,1441
+1998-03-01,1477
+1998-04-01,1498
+1998-05-01,1465
+1998-06-01,1467
+1998-07-01,1552
+1998-08-01,1521
+1998-09-01,1452
+1998-10-01,1452
+1998-11-01,1604
+1998-12-01,1433
+1999-01-01,1599
+1999-02-01,1459
+1999-03-01,1673
+1999-04-01,1580
+1999-05-01,1623
+1999-06-01,1648
+1999-07-01,1597
+1999-08-01,1563
+1999-09-01,1643
+1999-10-01,1593
+1999-11-01,1596
+1999-12-01,1659
+2000-01-01,1574
+2000-02-01,1677
+2000-03-01,1704
+2000-04-01,1610
+2000-05-01,1682
+2000-06-01,1530
+2000-07-01,1495
+2000-08-01,1573
+2000-09-01,1528
+2000-10-01,1513
+2000-11-01,1539
+2000-12-01,1521
+2001-01-01,1456
+2001-02-01,1536
+2001-03-01,1470
+2001-04-01,1574
+2001-05-01,1497
+2001-06-01,1654
+2001-07-01,1582
+2001-08-01,1615
+2001-09-01,1551
+2001-10-01,1599
+2001-11-01,1555
+2001-12-01,1693
+2002-01-01,1632
+2002-02-01,1671
+2002-03-01,1559
+2002-04-01,1625
+2002-05-01,1705
+2002-06-01,1589
+2002-07-01,1615
+2002-08-01,1722
+2002-09-01,1641
+2002-10-01,1601
+2002-11-01,1718
+2002-12-01,1671
+2003-01-01,1654
+2003-02-01,1688
+2003-03-01,1638
+2003-04-01,1662
+2003-05-01,1733
+2003-06-01,1641
+2003-07-01,1680
+2003-08-01,1570
+2003-09-01,1719
+2003-10-01,1728
+2003-11-01,1692
+2003-12-01,1716
+2004-01-01,1709
+2004-02-01,1718
+2004-03-01,1794
+2004-04-01,1938
+2004-05-01,1893
+2004-06-01,1857
+2004-07-01,1881
+2004-08-01,1911
+2004-09-01,1796
+2004-10-01,1839
+2004-11-01,1758
+2004-12-01,1921
+2005-01-01,1892
+2005-02-01,1908
+2005-03-01,1787
+2005-04-01,1927
+2005-05-01,2103
+2005-06-01,1965
+2005-07-01,1886
+2005-08-01,1952
+2005-09-01,1922
+2005-10-01,1962
+2005-11-01,1907
+2005-12-01,1941
+2006-01-01,2036
+2006-02-01,2048
+2006-03-01,2245
+2006-04-01,2071
+2006-05-01,1897
+2006-06-01,2050
+2006-07-01,1934
+2006-08-01,1877
+2006-09-01,2011
+2006-10-01,1918
+2006-11-01,1893
+2006-12-01,1888
+2007-01-01,1822
+2007-02-01,1640
+2007-03-01,1623
+2007-04-01,1539
+2007-05-01,1536
+2007-06-01,1481
+2007-07-01,1534
+2007-08-01,1512
+2007-09-01,1356
+2007-10-01,1405
+2007-11-01,1390
+2007-12-01,1328
+2008-01-01,1331
+2008-02-01,1274
+2008-03-01,1195
+2008-04-01,1022
+2008-05-01,1142
+2008-06-01,1142
+2008-07-01,1087
+2008-08-01,1017
+2008-09-01,1160
+2008-10-01,1055
+2008-11-01,1076
+2008-12-01,1021
+2009-01-01,777
+2009-02-01,819
+2009-03-01,839
+2009-04-01,846
+2009-05-01,818
+2009-06-01,797
+2009-07-01,797
+2009-08-01,792
+2009-09-01,721
+2009-10-01,746
+2009-11-01,844
+2009-12-01,750
+2010-01-01,689
+2010-02-01,670
+2010-03-01,635
+2010-04-01,737
+2010-05-01,702
+2010-06-01,894
+2010-07-01,572
+2010-08-01,592
+2010-09-01,632
+2010-10-01,605
+2010-11-01,552
+2010-12-01,565
+2011-01-01,520
+2011-02-01,615
+2011-03-01,591
+2011-04-01,549
+2011-05-01,549
+2011-06-01,579
+2011-07-01,634
+2011-08-01,614
+2011-09-01,603
+2011-10-01,566
+2011-11-01,585
+2011-12-01,610
+2012-01-01,545
+2012-02-01,561
+2012-03-01,582
+2012-04-01,671
+2012-05-01,626
+2012-06-01,625
+2012-07-01,676
+2012-08-01,684
+2012-09-01,652
+2012-10-01,730
+2012-11-01,668
+2012-12-01,677
+2013-01-01,714
+2013-02-01,729
+2013-03-01,816
+2013-04-01,712
+2013-05-01,708
+2013-06-01,736
+2013-07-01,784
+2013-08-01,765
+2013-09-01,776
+2013-10-01,801
+2013-11-01,839
+2013-12-01,778
+2014-01-01,838
+2014-02-01,876
+2014-03-01,893
+2014-04-01,834
+2014-05-01,891
+2014-06-01,800
+2014-07-01,839
+2014-08-01,908
+2014-09-01,975
+2014-10-01,920
+2014-11-01,863
+2014-12-01,955
+2015-01-01,954
+2015-02-01,863
+2015-03-01,781
+2015-04-01,1001
+2015-05-01,1012
+2015-06-01,962
+2015-07-01,988
+2015-08-01,974
+2015-09-01,1040
+2015-10-01,985
+2015-11-01,1000
+2015-12-01,1023
+2016-01-01,1056
+2016-02-01,1037
+2016-03-01,1003
+2016-04-01,945
+2016-05-01,1000
+2016-06-01,1109
+2016-07-01,1072
+2016-08-01,1054
+2016-09-01,1035
+2016-10-01,1070
+2016-11-01,1244
+2016-12-01,1101
+2017-01-01,1081
+2017-02-01,1148
+2017-03-01,1147
+2017-04-01,1069
+2017-05-01,1170
+2017-06-01,1236
+2017-07-01,1173
+2017-08-01,1107
+2017-09-01,1113
+2017-10-01,1196
+2017-11-01,1182
+2017-12-01,1200
+2018-01-01,1208
+2018-02-01,1288
+2018-03-01,1181
+2018-04-01,1224
+2018-05-01,1262
+2018-06-01,1212
+2018-07-01,1150
+2018-08-01,1262
+2018-09-01,1187
+2018-10-01,1122
+2018-11-01,1131
+2018-12-01,1053
+2019-01-01,1247
+2019-02-01,1304
+2019-03-01,1313
+2019-04-01,1308
+2019-05-01,1221
+2019-06-01,1178
+2019-07-01,1215
+2019-08-01,1313
+2019-09-01,1154
+2019-10-01,1289
+2019-11-01,1266
+2019-12-01,1308
+2020-01-01,1308
+2020-02-01,1237
+2020-03-01,1237
+2020-04-01,1181
+2020-05-01,1174
+2020-06-01,1229
+2020-07-01,1309
+2020-08-01,1263
+2020-09-01,1437
+2020-10-01,1395
+2020-11-01,1261
+2020-12-01,1374
+<mark id="COMPUTSA/637">2021-01-01,1364</mark>
+<mark id="COMPUTSA/638">2021-02-01,1293</mark>
+<mark id="COMPUTSA/639">2021-03-01,1448</mark>
+<mark id="COMPUTSA/640">2021-04-01,1398</mark>
+<mark id="COMPUTSA/641">2021-05-01,1320</mark>
+<mark id="COMPUTSA/642">2021-06-01,1294</mark>
+<mark id="COMPUTSA/643">2021-07-01,1358</mark>
+<mark id="COMPUTSA/644">2021-08-01,1329</mark>
+<mark id="COMPUTSA/645">2021-09-01,1243</mark>
+<mark id="COMPUTSA/646">2021-10-01,1292</mark>
+<mark id="COMPUTSA/647">2021-11-01,1412</mark>
+<mark id="COMPUTSA/648">2021-12-01,1334</mark>
+<mark id="COMPUTSA/649">2022-01-01,1271</mark>
+<mark id="COMPUTSA/650">2022-02-01,1336</mark>
+<mark id="COMPUTSA/651">2022-03-01,1347</mark>
+<mark id="COMPUTSA/652">2022-04-01,1327</mark>
+<mark id="COMPUTSA/653">2022-05-01,1427</mark>
+<mark id="COMPUTSA/654">2022-06-01,1377</mark>
+<mark id="COMPUTSA/655">2022-07-01,1407</mark>
+<mark id="COMPUTSA/656">2022-08-01,1365</mark>
+<mark id="COMPUTSA/657">2022-09-01,1457</mark>
+<mark id="COMPUTSA/658">2022-10-01,1387</mark>
+<mark id="COMPUTSA/659">2022-11-01,1558</mark>
+<mark id="COMPUTSA/660">2022-12-01,1390</mark>
+<mark id="COMPUTSA/661">2023-01-01,1395</mark>
+<mark id="COMPUTSA/662">2023-02-01,1527</mark>
+<mark id="COMPUTSA/663">2023-03-01,1513</mark>
+<mark id="COMPUTSA/664">2023-04-01,1390</mark>
+<mark id="COMPUTSA/665">2023-05-01,1506</mark>
+<mark id="COMPUTSA/666">2023-06-01,1477</mark>
+<mark id="COMPUTSA/667">2023-07-01,1339</mark>
+<mark id="COMPUTSA/668">2023-08-01,1360</mark>
+<mark id="COMPUTSA/669">2023-09-01,1488</mark>
+<mark id="COMPUTSA/670">2023-10-01,1398</mark>
+<mark id="COMPUTSA/671">2023-11-01,1453</mark>
+<mark id="COMPUTSA/672">2023-12-01,1555</mark>
+<mark id="COMPUTSA/673">2024-01-01,1505</mark>
+<mark id="COMPUTSA/674">2024-02-01,1692</mark>
+<mark id="COMPUTSA/675">2024-03-01,1495</mark>
+<mark id="COMPUTSA/676">2024-04-01,1655</mark>
+<mark id="COMPUTSA/677">2024-05-01,1548</mark>
+<mark id="COMPUTSA/678">2024-06-01,1719</mark>
+<mark id="COMPUTSA/679">2024-07-01,1654</mark>
+<mark id="COMPUTSA/680">2024-08-01,1733</mark>
+<mark id="COMPUTSA/681">2024-09-01,1695</mark>
+<mark id="COMPUTSA/682">2024-10-01,1653</mark>
+<mark id="COMPUTSA/683">2024-11-01,1602</mark>
+<mark id="COMPUTSA/684">2024-12-01,1526</mark>
+<mark id="COMPUTSA/685">2025-01-01,1648</mark>
+<mark id="COMPUTSA/686">2025-02-01,1565</mark>
+<mark id="COMPUTSA/687">2025-03-01,1584</mark>
+<mark id="COMPUTSA/688">2025-04-01,1479</mark>
+<mark id="COMPUTSA/689">2025-05-01,1530</mark>
+<mark id="COMPUTSA/690">2025-06-01,1372</mark>
+<mark id="COMPUTSA/691">2025-07-01,1456</mark>
+<mark id="COMPUTSA/692">2025-08-01,1548</mark>
+<mark id="COMPUTSA/693">2025-09-01,1386</mark>
+<mark id="COMPUTSA/694">2025-10-01,1419</mark>
+<mark id="COMPUTSA/695">2025-11-01,1443</mark>
+<mark id="COMPUTSA/696">2025-12-01,1463</mark>
+<mark id="COMPUTSA/697">2026-01-01,1439</mark>
+<mark id="COMPUTSA/698">2026-02-01,1324</mark>
+<mark id="COMPUTSA/699">2026-03-01,1373</mark>
+<mark id="COMPUTSA/700">2026-04-01,1454</mark>
+<mark id="COMPUTSA/701">2026-05-01,1328</mark>
+<mark id="COMPUTSA/702">2026-06-01,1345</mark>
+<mark id="COMPUTSA/703">2026-07-01,1283</mark>
+<mark id="COMPUTSA/704">2026-08-01,1177</mark>
+<mark id="COMPUTSA/705">2026-09-01,1194</mark>
+<mark id="COMPUTSA/706">2026-10-01,1272</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

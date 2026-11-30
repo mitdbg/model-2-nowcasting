@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchant wholesalers&#x27; sales (MWTS) (FRED series WHLSLRSMSA) · Model 2</title><link rel="stylesheet" href="assets/site.css?v=615a5f3-1796003052"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11 · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Merchant wholesalers&#x27; sales (MWTS) (FRED series WHLSLRSMSA)</h1><div class="wkv"><div class="k">Source</div><div>Merchant wholesalers&#x27; sales (MWTS) (FRED series WHLSLRSMSA)</div><div class="k">Kind</div><div>dataset</div><div class="k">Where it was found</div><div>../external/fred/series/WHLSLRSMSA.csv</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>bc10058599abdfcfc2150cf78dca62e46b195cf1a5fbdfe6789016f0b6f4265c</code></div><div class="k">Size</div><div>7,534 bytes</div><div class="k">The file</div><div><a href="sources/WHLSLRSMSA.csv" target="_blank" rel="noopener">WHLSLRSMSA.csv</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#WHLSLRSMSA/349">WHLSLRSMSA, 2021-01: 535904</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/350">WHLSLRSMSA, 2021-02: 525217</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/351">WHLSLRSMSA, 2021-03: 549221</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/352">WHLSLRSMSA, 2021-04: 560312</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/353">WHLSLRSMSA, 2021-05: 562060</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/354">WHLSLRSMSA, 2021-06: 573136</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/355">WHLSLRSMSA, 2021-07: 586689</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/356">WHLSLRSMSA, 2021-08: 579080</a> <span class="key">(outside the window)</span></li><li><a href="#WHLSLRSMSA/357">WHLSLRSMSA, 2021-09: 586701</a> <span class="key">→ sector shipments value of wholesale, 2021-09</span></li><li><a href="#WHLSLRSMSA/358">WHLSLRSMSA, 2021-10: 600117</a> <span class="key">→ sector shipments value of wholesale, 2021-10</span></li><li><a href="#WHLSLRSMSA/359">WHLSLRSMSA, 2021-11: 614043</a> <span class="key">→ sector shipments value of wholesale, 2021-11</span></li><li><a href="#WHLSLRSMSA/360">WHLSLRSMSA, 2021-12: 615285</a> <span class="key">→ sector shipments value of wholesale, 2021-12</span></li><li><a href="#WHLSLRSMSA/361">WHLSLRSMSA, 2022-01: 640683</a> <span class="key">→ sector shipments value of wholesale, 2022-01</span></li><li><a href="#WHLSLRSMSA/362">WHLSLRSMSA, 2022-02: 645039</a> <span class="key">→ sector shipments value of wholesale, 2022-02</span></li><li><a href="#WHLSLRSMSA/363">WHLSLRSMSA, 2022-03: 661886</a> <span class="key">→ sector shipments value of wholesale, 2022-03</span></li><li><a href="#WHLSLRSMSA/364">WHLSLRSMSA, 2022-04: 663207</a> <span class="key">→ sector shipments value of wholesale, 2022-04</span></li><li><a href="#WHLSLRSMSA/365">WHLSLRSMSA, 2022-05: 663617</a> <span class="key">→ sector shipments value of wholesale, 2022-05</span></li><li><a href="#WHLSLRSMSA/366">WHLSLRSMSA, 2022-06: 678298</a> <span class="key">→ sector shipments value of wholesale, 2022-06</span></li><li><a href="#WHLSLRSMSA/367">WHLSLRSMSA, 2022-07: 663735</a> <span class="key">→ sector shipments value of wholesale, 2022-07</span></li><li><a href="#WHLSLRSMSA/368">WHLSLRSMSA, 2022-08: 660826</a> <span class="key">→ sector shipments value of wholesale, 2022-08</span></li><li><a href="#WHLSLRSMSA/369">WHLSLRSMSA, 2022-09: 659747</a> <span class="key">→ sector shipments value of wholesale, 2022-09</span></li><li><a href="#WHLSLRSMSA/370">WHLSLRSMSA, 2022-10: 660216</a> <span class="key">→ sector shipments value of wholesale, 2022-10</span></li><li><a href="#WHLSLRSMSA/371">WHLSLRSMSA, 2022-11: 654511</a> <span class="key">→ sector shipments value of wholesale, 2022-11</span></li><li><a href="#WHLSLRSMSA/372">WHLSLRSMSA, 2022-12: 651066</a> <span class="key">→ sector shipments value of wholesale, 2022-12</span></li><li><a href="#WHLSLRSMSA/373">WHLSLRSMSA, 2023-01: 660155</a> <span class="key">→ sector shipments value of wholesale, 2023-01</span></li><li><a href="#WHLSLRSMSA/374">WHLSLRSMSA, 2023-02: 657511</a> <span class="key">→ sector shipments value of wholesale, 2023-02</span></li><li><a href="#WHLSLRSMSA/375">WHLSLRSMSA, 2023-03: 644720</a> <span class="key">→ sector shipments value of wholesale, 2023-03</span></li><li><a href="#WHLSLRSMSA/376">WHLSLRSMSA, 2023-04: 646071</a> <span class="key">→ sector shipments value of wholesale, 2023-04</span></li><li><a href="#WHLSLRSMSA/377">WHLSLRSMSA, 2023-05: 646803</a> <span class="key">→ sector shipments value of wholesale, 2023-05</span></li><li><a href="#WHLSLRSMSA/378">WHLSLRSMSA, 2023-06: 642388</a> <span class="key">→ sector shipments value of wholesale, 2023-06</span></li><li><a href="#WHLSLRSMSA/379">WHLSLRSMSA, 2023-07: 645932</a> <span class="key">→ sector shipments value of wholesale, 2023-07</span></li><li><a href="#WHLSLRSMSA/380">WHLSLRSMSA, 2023-08: 656931</a> <span class="key">→ sector shipments value of wholesale, 2023-08</span></li><li><a href="#WHLSLRSMSA/381">WHLSLRSMSA, 2023-09: 672191</a> <span class="key">→ sector shipments value of wholesale, 2023-09</span></li><li><a href="#WHLSLRSMSA/382">WHLSLRSMSA, 2023-10: 667101</a> <span class="key">→ sector shipments value of wholesale, 2023-10</span></li><li><a href="#WHLSLRSMSA/383">WHLSLRSMSA, 2023-11: 664110</a> <span class="key">→ sector shipments value of wholesale, 2023-11</span></li><li><a href="#WHLSLRSMSA/384">WHLSLRSMSA, 2023-12: 664576</a> <span class="key">→ sector shipments value of wholesale, 2023-12</span></li><li><a href="#WHLSLRSMSA/385">WHLSLRSMSA, 2024-01: 653987</a> <span class="key">→ sector shipments value of wholesale, 2024-01</span></li><li><a href="#WHLSLRSMSA/386">WHLSLRSMSA, 2024-02: 664187</a> <span class="key">→ sector shipments value of wholesale, 2024-02</span></li><li><a href="#WHLSLRSMSA/387">WHLSLRSMSA, 2024-03: 652220</a> <span class="key">→ sector shipments value of wholesale, 2024-03</span></li><li><a href="#WHLSLRSMSA/388">WHLSLRSMSA, 2024-04: 655953</a> <span class="key">→ sector shipments value of wholesale, 2024-04</span></li><li><a href="#WHLSLRSMSA/389">WHLSLRSMSA, 2024-05: 658259</a> <span class="key">→ sector shipments value of wholesale, 2024-05</span></li><li><a href="#WHLSLRSMSA/390">WHLSLRSMSA, 2024-06: 656313</a> <span class="key">→ sector shipments value of wholesale, 2024-06</span></li><li><a href="#WHLSLRSMSA/391">WHLSLRSMSA, 2024-07: 662604</a> <span class="key">→ sector shipments value of wholesale, 2024-07</span></li><li><a href="#WHLSLRSMSA/392">WHLSLRSMSA, 2024-08: 661580</a> <span class="key">→ sector shipments value of wholesale, 2024-08</span></li><li><a href="#WHLSLRSMSA/393">WHLSLRSMSA, 2024-09: 669767</a> <span class="key">→ sector shipments value of wholesale, 2024-09</span></li><li><a href="#WHLSLRSMSA/394">WHLSLRSMSA, 2024-10: 668657</a> <span class="key">→ sector shipments value of wholesale, 2024-10</span></li><li><a href="#WHLSLRSMSA/395">WHLSLRSMSA, 2024-11: 673871</a> <span class="key">→ sector shipments value of wholesale, 2024-11</span></li><li><a href="#WHLSLRSMSA/396">WHLSLRSMSA, 2024-12: 683030</a> <span class="key">→ sector shipments value of wholesale, 2024-12</span></li><li><a href="#WHLSLRSMSA/397">WHLSLRSMSA, 2025-01: 675445</a> <span class="key">→ sector shipments value of wholesale, 2025-01</span></li><li><a href="#WHLSLRSMSA/398">WHLSLRSMSA, 2025-02: 689478</a> <span class="key">→ sector shipments value of wholesale, 2025-02</span></li><li><a href="#WHLSLRSMSA/399">WHLSLRSMSA, 2025-03: 693130</a> <span class="key">→ sector shipments value of wholesale, 2025-03</span></li><li><a href="#WHLSLRSMSA/400">WHLSLRSMSA, 2025-04: 694610</a> <span class="key">→ sector shipments value of wholesale, 2025-04</span></li><li><a href="#WHLSLRSMSA/401">WHLSLRSMSA, 2025-05: 689839</a> <span class="key">→ sector shipments value of wholesale, 2025-05</span></li><li><a href="#WHLSLRSMSA/402">WHLSLRSMSA, 2025-06: 693372</a> <span class="key">→ sector shipments value of wholesale, 2025-06</span></li><li><a href="#WHLSLRSMSA/403">WHLSLRSMSA, 2025-07: 705582</a> <span class="key">→ sector shipments value of wholesale, 2025-07</span></li><li><a href="#WHLSLRSMSA/404">WHLSLRSMSA, 2025-08: 701105</a> <span class="key">→ sector shipments value of wholesale, 2025-08</span></li><li><a href="#WHLSLRSMSA/405">WHLSLRSMSA, 2025-09: 701527</a> <span class="key">→ sector shipments value of wholesale, 2025-09</span></li><li><a href="#WHLSLRSMSA/406">WHLSLRSMSA, 2025-10: 701900</a> <span class="key">→ sector shipments value of wholesale, 2025-10</span></li><li><a href="#WHLSLRSMSA/407">WHLSLRSMSA, 2025-11: 712132</a> <span class="key">→ sector shipments value of wholesale, 2025-11</span></li><li><a href="#WHLSLRSMSA/408">WHLSLRSMSA, 2025-12: 722153</a> <span class="key">→ sector shipments value of wholesale, 2025-12</span></li><li><a href="#WHLSLRSMSA/409">WHLSLRSMSA, 2026-01: 732287</a> <span class="key">→ sector shipments value of wholesale, 2026-01</span></li><li><a href="#WHLSLRSMSA/410">WHLSLRSMSA, 2026-02: 750339</a> <span class="key">→ sector shipments value of wholesale, 2026-02</span></li><li><a href="#WHLSLRSMSA/411">WHLSLRSMSA, 2026-03: 773304</a> <span class="key">→ sector shipments value of wholesale, 2026-03</span></li><li><a href="#WHLSLRSMSA/412">WHLSLRSMSA, 2026-04: 787789</a> <span class="key">→ sector shipments value of wholesale, 2026-04</span></li><li><a href="#WHLSLRSMSA/413">WHLSLRSMSA, 2026-05: 814239</a> <span class="key">→ sector shipments value of wholesale, 2026-05</span></li><li><a href="#WHLSLRSMSA/414">WHLSLRSMSA, 2026-06: 795090</a> <span class="key">→ sector shipments value of wholesale, 2026-06</span></li><li><a href="#WHLSLRSMSA/415">WHLSLRSMSA, 2026-07: 801056</a> <span class="key">→ sector shipments value of wholesale, 2026-07</span></li><li><a href="#WHLSLRSMSA/416">WHLSLRSMSA, 2026-08: 816891</a> <span class="key">→ sector shipments value of wholesale, 2026-08</span></li><li><a href="#WHLSLRSMSA/417">WHLSLRSMSA, 2026-09: 840123</a> <span class="key">→ sector shipments value of wholesale, 2026-09</span></li></ol><h2>The document</h2><pre class="doc view">observation_date,WHLSLRSMSA
+1992-01-01,142980
+1992-02-01,144206
+1992-03-01,145306
+1992-04-01,145381
+1992-05-01,144000
+1992-06-01,145989
+1992-07-01,148808
+1992-08-01,147427
+1992-09-01,149251
+1992-10-01,149276
+1992-11-01,149801
+1992-12-01,148469
+1993-01-01,153497
+1993-02-01,152528
+1993-03-01,149841
+1993-04-01,153239
+1993-05-01,156085
+1993-06-01,152751
+1993-07-01,154732
+1993-08-01,154879
+1993-09-01,155380
+1993-10-01,155866
+1993-11-01,156094
+1993-12-01,152929
+1994-01-01,156983
+1994-02-01,157654
+1994-03-01,160546
+1994-04-01,160114
+1994-05-01,161206
+1994-06-01,162652
+1994-07-01,164247
+1994-08-01,168414
+1994-09-01,168187
+1994-10-01,171258
+1994-11-01,171528
+1994-12-01,174127
+1995-01-01,175771
+1995-02-01,177369
+1995-03-01,175256
+1995-04-01,178210
+1995-05-01,178565
+1995-06-01,180181
+1995-07-01,180081
+1995-08-01,181324
+1995-09-01,182123
+1995-10-01,182966
+1995-11-01,184854
+1995-12-01,186968
+1996-01-01,184352
+1996-02-01,185286
+1996-03-01,187580
+1996-04-01,187462
+1996-05-01,188032
+1996-06-01,189016
+1996-07-01,190819
+1996-08-01,191939
+1996-09-01,191679
+1996-10-01,193329
+1996-11-01,194369
+1996-12-01,192137
+1997-01-01,194379
+1997-02-01,199102
+1997-03-01,197622
+1997-04-01,196608
+1997-05-01,197677
+1997-06-01,197465
+1997-07-01,197978
+1997-08-01,197328
+1997-09-01,200474
+1997-10-01,199698
+1997-11-01,199693
+1997-12-01,199039
+1998-01-01,201068
+1998-02-01,200976
+1998-03-01,202223
+1998-04-01,202434
+1998-05-01,202077
+1998-06-01,200992
+1998-07-01,202201
+1998-08-01,200940
+1998-09-01,202070
+1998-10-01,203185
+1998-11-01,203149
+1998-12-01,204997
+1999-01-01,204181
+1999-02-01,206856
+1999-03-01,209359
+1999-04-01,210145
+1999-05-01,214770
+1999-06-01,216526
+1999-07-01,217499
+1999-08-01,218978
+1999-09-01,220899
+1999-10-01,223817
+1999-11-01,226182
+1999-12-01,227783
+2000-01-01,229894
+2000-02-01,228883
+2000-03-01,231906
+2000-04-01,232971
+2000-05-01,233622
+2000-06-01,236402
+2000-07-01,235378
+2000-08-01,235215
+2000-09-01,237498
+2000-10-01,238481
+2000-11-01,237251
+2000-12-01,239613
+2001-01-01,239255
+2001-02-01,237781
+2001-03-01,233603
+2001-04-01,233352
+2001-05-01,234143
+2001-06-01,229955
+2001-07-01,231346
+2001-08-01,232379
+2001-09-01,231493
+2001-10-01,227749
+2001-11-01,227826
+2001-12-01,227036
+2002-01-01,228647
+2002-02-01,230432
+2002-03-01,229851
+2002-04-01,234124
+2002-05-01,235481
+2002-06-01,236773
+2002-07-01,238061
+2002-08-01,240158
+2002-09-01,240070
+2002-10-01,238912
+2002-11-01,242479
+2002-12-01,239511
+2003-01-01,244524
+2003-02-01,244835
+2003-03-01,246870
+2003-04-01,242543
+2003-05-01,241416
+2003-06-01,245465
+2003-07-01,247901
+2003-08-01,247738
+2003-09-01,249360
+2003-10-01,253729
+2003-11-01,255060
+2003-12-01,257983
+2004-01-01,258202
+2004-02-01,264437
+2004-03-01,272639
+2004-04-01,272877
+2004-05-01,274203
+2004-06-01,274798
+2004-07-01,276022
+2004-08-01,279496
+2004-09-01,280106
+2004-10-01,283793
+2004-11-01,287485
+2004-12-01,291522
+2005-01-01,293241
+2005-02-01,294847
+2005-03-01,294069
+2005-04-01,298228
+2005-05-01,297053
+2005-06-01,297517
+2005-07-01,301794
+2005-08-01,306650
+2005-09-01,311945
+2005-10-01,317361
+2005-11-01,313203
+2005-12-01,317647
+2006-01-01,319732
+2006-02-01,321646
+2006-03-01,322013
+2006-04-01,324313
+2006-05-01,329012
+2006-06-01,330765
+2006-07-01,332325
+2006-08-01,335442
+2006-09-01,331075
+2006-10-01,329831
+2006-11-01,330669
+2006-12-01,339191
+2007-01-01,334342
+2007-02-01,339166
+2007-03-01,342358
+2007-04-01,348432
+2007-05-01,350481
+2007-06-01,351639
+2007-07-01,349584
+2007-08-01,352921
+2007-09-01,356044
+2007-10-01,361845
+2007-11-01,368444
+2007-12-01,365878
+2008-01-01,375053
+2008-02-01,375184
+2008-03-01,378509
+2008-04-01,385877
+2008-05-01,392439
+2008-06-01,402309
+2008-07-01,399528
+2008-08-01,392813
+2008-09-01,383710
+2008-10-01,365550
+2008-11-01,333694
+2008-12-01,322614
+2009-01-01,312300
+2009-02-01,316272
+2009-03-01,304686
+2009-04-01,306545
+2009-05-01,310088
+2009-06-01,313918
+2009-07-01,318198
+2009-08-01,321673
+2009-09-01,323683
+2009-10-01,327429
+2009-11-01,336201
+2009-12-01,338825
+2010-01-01,342705
+2010-02-01,347728
+2010-03-01,353278
+2010-04-01,358779
+2010-05-01,356404
+2010-06-01,356925
+2010-07-01,360491
+2010-08-01,363804
+2010-09-01,363158
+2010-10-01,373763
+2010-11-01,377852
+2010-12-01,380171
+2011-01-01,394967
+2011-02-01,391735
+2011-03-01,401930
+2011-04-01,407279
+2011-05-01,403082
+2011-06-01,405473
+2011-07-01,409308
+2011-08-01,414866
+2011-09-01,412324
+2011-10-01,416889
+2011-11-01,414844
+2011-12-01,420542
+2012-01-01,427280
+2012-02-01,431655
+2012-03-01,432984
+2012-04-01,439823
+2012-05-01,431790
+2012-06-01,426481
+2012-07-01,426540
+2012-08-01,430877
+2012-09-01,437986
+2012-10-01,434189
+2012-11-01,442297
+2012-12-01,440716
+2013-01-01,444493
+2013-02-01,449753
+2013-03-01,443673
+2013-04-01,441081
+2013-05-01,448607
+2013-06-01,446875
+2013-07-01,445508
+2013-08-01,449584
+2013-09-01,451599
+2013-10-01,455335
+2013-11-01,459236
+2013-12-01,461346
+2014-01-01,455965
+2014-02-01,458402
+2014-03-01,466466
+2014-04-01,470535
+2014-05-01,472128
+2014-06-01,471316
+2014-07-01,474533
+2014-08-01,472959
+2014-09-01,472578
+2014-10-01,470303
+2014-11-01,468813
+2014-12-01,463264
+2015-01-01,450543
+2015-02-01,445167
+2015-03-01,444004
+2015-04-01,450819
+2015-05-01,451841
+2015-06-01,453227
+2015-07-01,453017
+2015-08-01,446815
+2015-09-01,448945
+2015-10-01,448654
+2015-11-01,442359
+2015-12-01,437724
+2016-01-01,432563
+2016-02-01,429193
+2016-03-01,432946
+2016-04-01,436920
+2016-05-01,437552
+2016-06-01,446686
+2016-07-01,444624
+2016-08-01,447407
+2016-09-01,447864
+2016-10-01,452714
+2016-11-01,453379
+2016-12-01,464223
+2017-01-01,467106
+2017-02-01,468774
+2017-03-01,466230
+2017-04-01,467360
+2017-05-01,462624
+2017-06-01,467648
+2017-07-01,467659
+2017-08-01,475457
+2017-09-01,482236
+2017-10-01,488431
+2017-11-01,495603
+2017-12-01,504881
+2018-01-01,493552
+2018-02-01,498400
+2018-03-01,497812
+2018-04-01,502867
+2018-05-01,515278
+2018-06-01,511056
+2018-07-01,512117
+2018-08-01,514072
+2018-09-01,512728
+2018-10-01,513578
+2018-11-01,509441
+2018-12-01,503666
+2019-01-01,498393
+2019-02-01,500702
+2019-03-01,505741
+2019-04-01,504171
+2019-05-01,509113
+2019-06-01,504378
+2019-07-01,507260
+2019-08-01,504405
+2019-09-01,503071
+2019-10-01,497627
+2019-11-01,504438
+2019-12-01,501773
+2020-01-01,506264
+2020-02-01,500541
+2020-03-01,473227
+2020-04-01,393871
+2020-05-01,417800
+2020-06-01,457109
+2020-07-01,483203
+2020-08-01,489130
+2020-09-01,489970
+2020-10-01,502700
+2020-11-01,504709
+2020-12-01,513750
+<mark id="WHLSLRSMSA/349">2021-01-01,535904</mark>
+<mark id="WHLSLRSMSA/350">2021-02-01,525217</mark>
+<mark id="WHLSLRSMSA/351">2021-03-01,549221</mark>
+<mark id="WHLSLRSMSA/352">2021-04-01,560312</mark>
+<mark id="WHLSLRSMSA/353">2021-05-01,562060</mark>
+<mark id="WHLSLRSMSA/354">2021-06-01,573136</mark>
+<mark id="WHLSLRSMSA/355">2021-07-01,586689</mark>
+<mark id="WHLSLRSMSA/356">2021-08-01,579080</mark>
+<mark id="WHLSLRSMSA/357">2021-09-01,586701</mark>
+<mark id="WHLSLRSMSA/358">2021-10-01,600117</mark>
+<mark id="WHLSLRSMSA/359">2021-11-01,614043</mark>
+<mark id="WHLSLRSMSA/360">2021-12-01,615285</mark>
+<mark id="WHLSLRSMSA/361">2022-01-01,640683</mark>
+<mark id="WHLSLRSMSA/362">2022-02-01,645039</mark>
+<mark id="WHLSLRSMSA/363">2022-03-01,661886</mark>
+<mark id="WHLSLRSMSA/364">2022-04-01,663207</mark>
+<mark id="WHLSLRSMSA/365">2022-05-01,663617</mark>
+<mark id="WHLSLRSMSA/366">2022-06-01,678298</mark>
+<mark id="WHLSLRSMSA/367">2022-07-01,663735</mark>
+<mark id="WHLSLRSMSA/368">2022-08-01,660826</mark>
+<mark id="WHLSLRSMSA/369">2022-09-01,659747</mark>
+<mark id="WHLSLRSMSA/370">2022-10-01,660216</mark>
+<mark id="WHLSLRSMSA/371">2022-11-01,654511</mark>
+<mark id="WHLSLRSMSA/372">2022-12-01,651066</mark>
+<mark id="WHLSLRSMSA/373">2023-01-01,660155</mark>
+<mark id="WHLSLRSMSA/374">2023-02-01,657511</mark>
+<mark id="WHLSLRSMSA/375">2023-03-01,644720</mark>
+<mark id="WHLSLRSMSA/376">2023-04-01,646071</mark>
+<mark id="WHLSLRSMSA/377">2023-05-01,646803</mark>
+<mark id="WHLSLRSMSA/378">2023-06-01,642388</mark>
+<mark id="WHLSLRSMSA/379">2023-07-01,645932</mark>
+<mark id="WHLSLRSMSA/380">2023-08-01,656931</mark>
+<mark id="WHLSLRSMSA/381">2023-09-01,672191</mark>
+<mark id="WHLSLRSMSA/382">2023-10-01,667101</mark>
+<mark id="WHLSLRSMSA/383">2023-11-01,664110</mark>
+<mark id="WHLSLRSMSA/384">2023-12-01,664576</mark>
+<mark id="WHLSLRSMSA/385">2024-01-01,653987</mark>
+<mark id="WHLSLRSMSA/386">2024-02-01,664187</mark>
+<mark id="WHLSLRSMSA/387">2024-03-01,652220</mark>
+<mark id="WHLSLRSMSA/388">2024-04-01,655953</mark>
+<mark id="WHLSLRSMSA/389">2024-05-01,658259</mark>
+<mark id="WHLSLRSMSA/390">2024-06-01,656313</mark>
+<mark id="WHLSLRSMSA/391">2024-07-01,662604</mark>
+<mark id="WHLSLRSMSA/392">2024-08-01,661580</mark>
+<mark id="WHLSLRSMSA/393">2024-09-01,669767</mark>
+<mark id="WHLSLRSMSA/394">2024-10-01,668657</mark>
+<mark id="WHLSLRSMSA/395">2024-11-01,673871</mark>
+<mark id="WHLSLRSMSA/396">2024-12-01,683030</mark>
+<mark id="WHLSLRSMSA/397">2025-01-01,675445</mark>
+<mark id="WHLSLRSMSA/398">2025-02-01,689478</mark>
+<mark id="WHLSLRSMSA/399">2025-03-01,693130</mark>
+<mark id="WHLSLRSMSA/400">2025-04-01,694610</mark>
+<mark id="WHLSLRSMSA/401">2025-05-01,689839</mark>
+<mark id="WHLSLRSMSA/402">2025-06-01,693372</mark>
+<mark id="WHLSLRSMSA/403">2025-07-01,705582</mark>
+<mark id="WHLSLRSMSA/404">2025-08-01,701105</mark>
+<mark id="WHLSLRSMSA/405">2025-09-01,701527</mark>
+<mark id="WHLSLRSMSA/406">2025-10-01,701900</mark>
+<mark id="WHLSLRSMSA/407">2025-11-01,712132</mark>
+<mark id="WHLSLRSMSA/408">2025-12-01,722153</mark>
+<mark id="WHLSLRSMSA/409">2026-01-01,732287</mark>
+<mark id="WHLSLRSMSA/410">2026-02-01,750339</mark>
+<mark id="WHLSLRSMSA/411">2026-03-01,773304</mark>
+<mark id="WHLSLRSMSA/412">2026-04-01,787789</mark>
+<mark id="WHLSLRSMSA/413">2026-05-01,814239</mark>
+<mark id="WHLSLRSMSA/414">2026-06-01,795090</mark>
+<mark id="WHLSLRSMSA/415">2026-07-01,801056</mark>
+<mark id="WHLSLRSMSA/416">2026-08-01,816891</mark>
+<mark id="WHLSLRSMSA/417">2026-09-01,840123</mark>
+</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

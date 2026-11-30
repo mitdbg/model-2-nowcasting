@@ -1,4 +1,4 @@
-<!-- AI Access › AI Access, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/ai.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs d98445d32db708df -->
+<!-- AI Access › AI Access, for forecast 95b8660e-19a8-5f67-bd12-40e75a011154; the page: https://mitdbg.github.io/model-2-nowcasting/previous/ai.html?set=95b8660e-19a8-5f67-bd12-40e75a011154; inputs bc8851b941ade668 -->
 
 # AI Access
 

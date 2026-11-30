@@ -1,4 +1,4 @@
-<!-- Model and Forecast › Forecasts, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/previous/sector.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs 38445299d4513c00 -->
+<!-- Model and Forecast › Forecasts, for forecast 6b8fef23-5528-59dd-b73d-e5eb12a2e000; the page: https://mitdbg.github.io/model-2-nowcasting/previous/sector.html?set=6b8fef23-5528-59dd-b73d-e5eb12a2e000; inputs d8bc83ddac277566 -->
 
 Forecast shown  one forecast for each of the bundle's 5 worlds
 

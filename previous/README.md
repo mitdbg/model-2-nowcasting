@@ -2,20 +2,19 @@
 
 A local, unpublished site for watching Model 2: sector totals, each entity's hidden states
 against its observations, the evidence inventory, and backtest accuracy. Static pages that read
-JSON from `site/data/` (not tracked: it is rebuilt from a workspace).
+JSON from `site/data/` (not tracked: it is rebuilt from the backtests).
 
 ```sh
-# 1. a run with the entity export on (config: run.export_entity_detail: true)
-m2 --workspace WS run --as-of 2026-09-30
-# 2. site data from that workspace's latest such run (and, optionally, a backtest workspace)
-python scripts/build_site_data.py WS [--backtest BACKTEST_WS]
+# 1. a backtest bundle on Modal, pulled (scripts/modal_dsl.py)
+python scripts/modal_dsl.py pull RUN_ID LOCAL_ROOT
+# 2. site data for every world of the bundle (scripts/dsl_site_data.py)
+python scripts/dsl_site_data.py --bundle LOCAL_ROOT/runs/RUN_ID LOCAL_ROOT
 # 3. serve locally only
 python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 ```
 
-A Modal backtest pulled with `python scripts/modal_app.py pull RUN_ID WS` serves as both WS and the
-backtest (its runs export entity detail). Build with the model code that ran it, e.g.
-`PYTHONPATH=../model-2-compute/src python scripts/build_site_data.py WS`, so the observation types match.
+This is the older site, now published under previous/; the main site is written by
+`python -m firm_model.dsl.website` (scripts/deploy_site.sh, MAIN_SITE).
 
 Then open http://127.0.0.1:8765/. Pages: under the Overview tab, as sub-tabs (`M2.SUBPAGES` in site.js),
 `index.html` (introduction), `howitworks.html` (the four stages, a static page), `datamodel.html` (below) and `forecast_model.html?s=CODE` (Model Structure: the equations, drawn per template, and the parameters); under World Inputs, `world_overview.html` (the world's identity from the workspace's
