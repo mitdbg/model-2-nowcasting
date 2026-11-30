@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending June 2026 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036183"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending June 2026</h1><div class="wkv"><div class="k">Source</div><div>Nvr Inc: A homebuilder&#x27;s quarterly earnings release, period ending June 2026</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_nvr/c_nvr-2026q2-2026-07-23.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>83f27d0e72050db3b4ee0f4dc7929b06c6a18f261948bd0d173ece6a2a3d6baa</code></div><div class="k">Size</div><div>12,359 bytes</div><div class="k">The file</div><div><a href="sources/c_nvr-2026q2-2026-07-23.txt" target="_blank" rel="noopener">c_nvr-2026q2-2026-07-23.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_nvr-2026q2-2026-07-23/production">Homes closed in the quarter (number of homes): 5,058</a> <span class="key">→ production of Nvr Inc, 2026-04 to 2026-06</span></li><li><a href="#c_nvr-2026q2-2026-07-23/backlog">Backlog at quarter end, dollar value (in billions of dollars): $4.99 billion</a> <span class="key">→ backlog of Nvr Inc, end of 2026-06</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+q22026ex991_earningsrelease.htm
+EX-99.1
+
+Document
+
+Exhibit 99.1
+NVR, INC. ANNOUNCES SECOND QUARTER RESULTS
+
+July 23, 2026, Reston, VA—NVR, Inc. (NYSE: NVR) , one of the nation’s largest homebuilding and mortgage banking companies, announced net income for its second quarter ended June 30, 2026 of $236.5 million, or $83.96 per diluted share. For the second quarter ended June 30, 2026, net income and diluted earnings per share decreased 29% and 23%, respectively, when compared to 2025 second quarter net income of $333.7 million, or $108.54 per diluted share. Consolidated revenues for the second quarter of 2026 totaled $2.33 billion, compared to $2.60 billion in the second quarter of 2025.
+For the six months ended June 30, 2026, consolidated revenues were $4.21 billion, a 16% decrease from $5.00 billion reported for the same period of 2025. Net income for the six months ended June 30, 2026 was $434.8 million, a decrease of 31% when compared to net income for the six months ended June 30, 2025 of $633.3 million. Diluted earnings per share for the six months ended June 30, 2026 was $151.38, a decrease of 26% from $203.20 per diluted share for the same period of 2025.
+Homebuilding
+New orders in the second quarter of 2026 increased by 9% to 5,885 units, when compared to 5,379 units in the second quarter of 2025. The average sales price of new orders in the second quarter of 2026 was $437,100, a decrease of 5% when compared to the second quarter of 2025. The cancellation rate in the second quarter of 2026 was 15% compared to 17% in the second quarter of 2025. Settlements in the second quarter of 2026 decreased by 8% to 5,058 units, compared to 5,475 units in the second quarter of 2025. The average settlement price in the second quarter of 2026 was $450,700, a decrease of 3% when compared to the second quarter of 2025. Our backlog of homes sold but not settled as of June 30, 2026 increased on a unit basis by 9% to 10,998 units and increased on a dollar basis by 5% to <mark id="c_nvr-2026q2-2026-07-23/backlog">$4.99 billion</mark> when compared to the respective backlog unit and dollar balances as of June 30, 2025.
+Homebuilding revenues of $2.28 billion in the second quarter of 2026 decreased by 11% compared to homebuilding revenues of $2.55 billion in the second quarter of 2025. Gross profit margin in the second quarter of 2026 decreased to 19.2%, from 21.5% in the second quarter of 2025. Gross profit margin was negatively impacted by higher lot costs, pricing pressure due to continued affordability challenges and weak consumer sentiment, and by contract land deposit impairments totaling approximately $21.7 million. Income before tax from the homebuilding segment totaled $293.2 million in the second quarter of 2026, a decrease of 30% when compared to the second quarter of 2025.
+Mortgage Banking
+Mortgage closed loan production in the second quarter of 2026 totaled $1.35 billion, a decrease of 13% when compared to the second quarter of 2025. Income before tax from the mortgage banking segment totaled $25.4 million in the second quarter of 2026, a decrease of 14% when compared to $29.6 million in the second quarter of 2025.
+
+About NVR
+NVR, Inc. operates in two business segments: homebuilding and mortgage banking. The homebuilding segment sells and builds homes under the Ryan Homes, NVHomes and Heartland Homes trade names, and operates in thirty-seven metropolitan areas in sixteen states and Washington, D.C. For more information about NVR, Inc. and its brands, see www.nvrinc.com, www.ryanhomes.com, www.nvhomes.com and www.heartlandluxuryhomes.com.
+Some of the statements in this release made by the Company constitute “forward-looking statements” within the meaning of the Private Securities Litigation Reform Act of 1995, Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended. Certain, but not necessarily all, of such forward-looking statements can be identified by the use of forward-looking terminology, such as “believes,” “expects,” “may,”
+1
+
+“will,” “should,” &quot;could,&quot; or “anticipates” or the negative thereof or other comparable terminology. All statements other than of historical facts are forward-looking statements. Forward-looking statements contained in this document may include those regarding market trends, NVR’s financial position and financial results, business strategy, the outcome of pending litigation, investigations or similar contingencies, and projected plans and objectives of management for future operations. Such forward-looking statements involve known and unknown risks, uncertainties and other factors that may cause the actual results or performance of NVR to be materially different from future results, performance or achievements expressed or implied by the forward-looking statements. Such risk factors include, but are not limited to the following: general economic and business conditions (on both a national and regional level); interest rate changes; access to suitable financing by NVR and NVR’s customers; increased regulation in the mortgage banking industry; the ability of our mortgage banking subsidiary to sell loans it originates into the secondary market; competition; the availability and cost of land and other raw materials used by NVR in its homebuilding operations; shortages of labor; the economic impact of a major epidemic or pandemic; weather related slow-downs; building moratoriums; governmental regulation; fluctuation and volatility of stock and other financial markets; mortgage financing availability; and other factors over which NVR has little or no control. NVR undertakes no obligation to update such forward-looking statements except as required by law.
+2
+
+NVR, Inc.
+Consolidated Statements of Income
+(in thousands, except per share data)
+(unaudited)
+
+Three Months Ended June 30, | Six Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Homebuilding:
+Revenues | 2,279,771 | 2,548,267 | 4,114,650 | 4,898,712
+Other income | 12,095 | 25,088 | 40,144 | 51,800
+Cost of sales | (1,841,217) | (1,999,983) | (3,315,756) | (3,835,358)
+Selling, general and administrative | (150,721) | (149,170) | (307,692) | (314,287)
+Interest expense | (6,698) | (6,685) | (13,552) | (13,866)
+Homebuilding income | 293,230 | 417,517 | 517,794 | 787,001
+Mortgage Banking:
+Mortgage banking fees | 46,585 | 50,547 | 92,769 | 103,134
+Interest income | 3,983 | 4,493 | 7,612 | 8,299
+Other income | 1,292 | 1,301 | 2,069 | 2,394
+General and administrative | (26,153) | (26,425) | (49,280) | (51,118)
+Interest expense | (296) | (300) | (629) | (573)
+Mortgage banking income | 25,411 | 29,616 | 52,541 | 62,136
+Income before taxes | 318,641 | 447,133 | 570,335 | 849,137
+Income tax expense | (82,183) | (113,396) | (135,518) | (215,824)
+Net income | 236,458 | 333,737 | 434,817 | 633,313
+Basic earnings per share | 87.65 | 114.52 | 158.75 | 214.78
+Diluted earnings per share | 83.96 | 108.54 | 151.38 | 203.20
+Basic weighted average shares outstanding | 2,698 | 2,914 | 2,739 | 2,949
+Diluted weighted average shares outstanding | 2,816 | 3,075 | 2,872 | 3,117
+
+3
+
+NVR, Inc.
+Consolidated Balance Sheets
+(in thousands, except share and per share data)
+(unaudited)
+June 30, 2026 | December 31, 2025
+ASSETS
+Homebuilding:
+Cash and cash equivalents | 1,093,736 | 1,883,844
+Restricted cash | 44,562 | 34,348
+Receivables | 49,642 | 32,742
+Inventory:
+Lots and housing units, covered under sales agreements with customers | 1,877,430 | 1,410,695
+Unsold lots and housing units | 307,698 | 252,029
+Land under development | 21,067 | 39,312
+Building materials and other | 29,094 | 21,524
+2,235,289 | 1,723,560
+Contract land deposits, net | 927,380 | 851,458
+Property, plant and equipment, net | 99,248 | 103,770
+Operating lease right-of-use assets | 110,893 | 110,535
+Other assets | 348,163 | 349,306
+4,908,913 | 5,089,563
+Mortgage Banking:
+Cash and cash equivalents | 50,938 | 32,642
+Restricted cash | 8,023 | 6,047
+Mortgage loans held for sale, net | 396,678 | 571,596
+Property and equipment, net | 7,723 | 7,727
+Operating lease right-of-use assets | 22,538 | 23,953
+Other assets | 75,807 | 125,402
+561,707 | 767,367
+Total assets | 5,470,620 | 5,856,930
+
+4
+
+NVR, Inc.
+Consolidated Balance Sheets (Continued)
+(in thousands, except share and per share data)
+(unaudited)
+June 30, 2026 | December 31, 2025
+LIABILITIES AND SHAREHOLDERS&#x27; EQUITY
+Homebuilding:
+Accounts payable | 375,478 | 259,244
+Accrued expenses and other liabilities | 311,697 | 376,976
+Customer deposits | 294,698 | 249,210
+Operating lease liabilities | 117,947 | 117,589
+Senior notes | 908,162 | 909,160
+2,007,982 | 1,912,179
+Mortgage Banking:
+Accounts payable and other liabilities | 46,849 | 53,738
+Operating lease liabilities | 24,593 | 26,144
+71,442 | 79,882
+Total liabilities | 2,079,424 | 1,992,061
+Commitments and contingencies
+Shareholders&#x27; equity:
+Common stock, $0.01 par value; 60,000,000 shares authorized; 20,555,330 shares issued as of both June 30, 2026 and December 31, 2025 | 206 | 206
+Additional paid-in capital | 3,223,670 | 3,155,367
+Deferred compensation trust – 106,697 shares of NVR, Inc. common stock as of both June 30, 2026 and December 31, 2025 | (16,710) | (16,710)
+Deferred compensation liability | 16,710 | 16,710
+Retained earnings | 16,821,586 | 16,386,769
+Less treasury stock at cost – 17,877,177 and 17,755,943 shares as of June 30, 2026 and December 31, 2025, respectively | (16,654,266) | (15,677,473)
+Total shareholders&#x27; equity | 3,391,196 | 3,864,869
+Total liabilities and shareholders&#x27; equity | 5,470,620 | 5,856,930
+
+5
+
+NVR, Inc.
+Operating Activity
+(dollars in thousands)
+(unaudited)
+Three Months Ended June 30, | Six Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Units | Average Price | Units | Average Price | Units | Average Price | Units | Average Price
+New orders, net of cancellations:
+Mid Atlantic (1) | 2,081 | 499.2 | 1,930 | 531.3 | 3,998 | 499.2 | 3,796 | 523.0
+North East (2) | 390 | 639.4 | 424 | 655.3 | 859 | 624.4 | 801 | 674.0
+Mid East (3) | 1,186 | 419.2 | 1,072 | 424.2 | 2,369 | 422.2 | 2,170 | 422.0
+South East (4) | 2,228 | 353.3 | 1,953 | 361.7 | 4,397 | 356.0 | 3,957 | 359.0
+Total | 5,885 | 437.1 | 5,379 | 458.1 | 11,623 | 438.6 | 10,724 | 453.3
+Three Months Ended June 30, | Six Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Units | Average Price | Units | Average Price | Units | Average Price | Units | Average Price
+Settlements:
+Mid Atlantic (1) | 1,721 | 511.1 | 2,101 | 537.2 | 3,139 | 515.3 | 4,151 | 532.6
+North East (2) | 452 | 621.1 | 474 | 651.7 | 818 | 637.2 | 945 | 632.5
+Mid East (3) | 1,056 | 429.4 | 1,082 | 415.8 | 1,778 | 429.6 | 2,095 | 411.6
+South East (4) | 1,829 | 364.1 | 1,818 | 363.3 | 3,338 | 363.0 | 3,417 | 359.2
+Total | 5,058 | 450.7 | 5,475 | 465.4 | 9,073 | 453.5 | 10,608 | 461.8
+
+As of June 30,
+2026 | 2025
+Units | Average Price | Units | Average Price
+Backlog:
+Mid Atlantic (1) | 4,019 | 509.2 | 3,713 | 532.6
+North East (2) | 1,014 | 632.9 | 911 | 698.4
+Mid East (3) | 2,224 | 426.2 | 2,120 | 426.8
+South East (4) | 3,741 | 362.5 | 3,325 | 371.6
+Total | 10,998 | 453.9 | 10,069 | 472.1
+
+6
+
+NVR, Inc.
+Operating Activity (Continued)
+(dollars in thousands)
+(unaudited)
+Three Months Ended June 30, | Six Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Average active communities:
+Mid Atlantic (1) | 133 | 120 | 129 | 120
+North East (2) | 28 | 26 | 29 | 25
+Mid East (3) | 95 | 94 | 97 | 93
+South East (4) | 186 | 186 | 182 | 175
+Total | 442 | 426 | 437 | 413
+Three Months Ended June 30, | Six Months Ended June 30,
+2026 | 2025 | 2026 | 2025
+Homebuilding data:
+New order cancellation rate | 14.9 | 16.5 | 14.4 | 16.0
+Lots controlled at end of period | 184,400 | 171,400
+Mortgage banking data:
+Loan closings | 1,354,713 | 1,555,280 | 2,407,697 | 2,988,201
+Capture rate | 85 | 87 | 84 | 87
+Common stock information:
+Shares outstanding at end of period | 2,678,153 | 2,883,215
+Number of shares repurchased | 54,716 | 65,834 | 144,896 | 142,954
+Aggregate cost of shares repurchased | 357,777 | 471,413 | 989,733 | 1,054,807
+
+(1) | Maryland, Virginia, West Virginia, Delaware and Washington, D.C.
+(2) | New Jersey and Eastern Pennsylvania
+(3) | New York, Ohio, Western Pennsylvania, Indiana and Illinois
+(4) | North Carolina, South Carolina, Tennessee, Florida, Georgia and Kentucky
+Investor Relations Contact:
+Ryan Sheplee
+(703) 956-4243
+ir@nvrinc.com
+
+7</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

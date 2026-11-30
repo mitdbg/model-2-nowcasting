@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending March 2025 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036183"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending March 2025</h1><div class="wkv"><div class="k">Source</div><div>Century Communities, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending March 2025</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_ccs/c_ccs-2025q1-2025-04-23.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>663d8d6122d87d82f850851272cc52f0b82b96c6abbe151ea49d68904b58b709</code></div><div class="k">Size</div><div>24,615 bytes</div><div class="k">The file</div><div><a href="sources/c_ccs-2025q1-2025-04-23.txt" target="_blank" rel="noopener">c_ccs-2025q1-2025-04-23.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_ccs-2025q1-2025-04-23/production">Homes closed in the quarter (number of homes): 2,284</a> <span class="key">→ production of Century Communities, Inc., 2025-01 to 2025-03</span></li><li><a href="#c_ccs-2025q1-2025-04-23/backlog">Backlog at quarter end, dollar value (in thousands of dollars): 521,050</a> <span class="key">→ backlog of Century Communities, Inc., end of 2025-03</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+ccs-20250423xex99_1.htm
+EX-99.1
+
+CCS 3.31.25 Earnings Release 8-K Exhibit 99.1
+
+﻿
+
+﻿
+
+Century Communities Reports First Quarter 2025 Results
+
+﻿
+
+- Deliveries of 2,284 Homes Generating $903.2 Million in Total Revenues -
+
+- Net New Home Contracts of 2,692 -
+
+- Net Income of $39.4 Million, or $1.26 Per Diluted Share -
+
+- Adjusted Net Income of $42.2 Million, or $1.36 Per Diluted Share -
+
+- Community Count Increased 26% YoY to 318 -
+
+﻿
+
+Greenwood Village, Colorado (April 23 , 2025 ) – Century Communities, Inc. (NYSE: CCS), one of the nation’s largest homebuilders , today announced financial results for its first quarter ended March 31, 2025.
+
+﻿
+
+First Quarter 2025 Highlights
+
+· | Net income of $39.4 million, or $1.26 per diluted share
+
+· | Adjusted net income of $42.2 million, or $1.36 per diluted share
+
+· | Pre-tax income of $52.5 million
+
+· | Total revenues of $903.2 million
+
+· | Community count of 318
+
+· | Deliveries of 2,284 homes
+
+· | Net new home contracts of 2,692
+
+· | Homebuilding gross margin of 19.9%
+
+· | Adjusted homebuilding gross margin of 21.6%
+
+· | Increased capacity of senior unsecured credit facility to $1.0 billion
+
+“Over the past few months, we have seen an increase in economic uncertainty, interest rate volatility and decline in consumer confidence, which have contributed to a slower than typical spring selling season,” said Dale Francescon, Executive Chairman. “During the quarter, we focused on balancing pace with price and managing our costs. Despite the market headwinds, we recorded 2,692 net new home contracts, delivered 2,284 homes and generated a homebuilding gross margin of 20.1% excluding purchase price accounting, which eased by only 80 basis points on a sequential basis.”
+
+Rob Francescon, Chief Executive Officer and President, said, “Our community count grew by 26% on a year-over-year basis to 318. Our land pipeline of owned and controlled lots is well positioned to both support our growth plans over the next several years and to mitigate risk, with our controlled lots accounting for 55% of our total lots. Our balance sheet remains strong with $2.6 billion of stockholders’ equity and $788 million of liquidity, and our book value per share of $84.41 increased by 11% on a year-over-year basis. In the first quarter, we repurchased 753,337 shares of our common stock for $55.6 million and increased our quarterly cash dividend to $0.29 per share.”
+
+First Quarter 2025 Results
+
+Net income for the first quarter 2025 was $39.4 million, or $1.26 per diluted share. Adjusted net income, which excludes inventory impairment, restructuring costs and purchase price accounting, was $ 42.2 million, or $1.36 per diluted share.
+
+Total revenues were $903.2 million, with first quarter home sales revenues totaling $883.7 million. Deliveries totaled 2,284 homes. The average sales price of home deliveries for the first quarter 2025 was $386,900 .
+
+Net new home contracts in the first quarter 2025 were 2,692, and at the end of the first quarter 2025 , the Company had 1,258 homes in backlog, representing $521.1 million of backlog dollar value.
+
+Adjusted homebuilding gross margin percentage, excluding interest, inventory impairment and purchase price accounting, was 21.6% in the first quarter of 2025. Homebuilding gross margin percentage in the first quarter 2025 was 19.9%. Selling, general, and administrative expenses as a percent of home sales revenues was 13.7% in the quarter . Adjusted EBITDA and EBITDA for the first quarter 2025 were $76.3 million and $72.5 million, respectively.
+
+Financial services revenues and pre-tax income were $18.5 million and $2.4 million, respectively, in the first quarter 2025.
+
+Balance Sheet and Liquidity
+
+The Company ended the first quarter 2025 with a strong financial position, including $2.6 billion of stockholders’ equity and $787.5 million of total liquidity, including $124.5 million of cash. Additionally, subsequent to quarter end, the Company increased the capacity of its senior unsecured credit facility to $1.0 billion from $900.0 million.
+
+Our book value per share was $84.41 as of March 31, 2025.
+
+During the first quarter, consistent with our disciplined capital allocation approach to enhance the long-term value of the Company and return capital to our shareholders, the quarterly cash dividend was increased by 12% to $0.29 per share and 753,337 shares of common stock were repurchased for $55.6 million.
+
+As of March 31, 2025, homebuilding debt to capital equaled 32.4% compared to 30.3% at December 31, 2024 and net homebuilding debt to net capital equaled to 30.1% compared to 27.4% at December 31, 2024 .
+
+Full Year 2025 Outlook
+
+Scott Dixon, Chief Financial Officer of the Company, commented, “With the ongoing economic uncertainty, interest rate volatility, and declining consumer confidence impacting our order activity , we are reducing our full year 2025 home delivery guidance to be in the range of 10,400 to 11,000 homes and our home sales revenues to be in the range of $4.0 to $4.2 billion .”
+
+Webcast and Conference Call
+
+The Company will host a webcast and conference call on Wednesday, April 23, 2025, at 5:00 p.m. Eastern time, 3:00 p.m. Mountain time, to review the Company’s first quarter 2025 results, provide commentary, and conduct a question-and-answer session. To participate in the call, please dial 800-549-8228 (domestic) or 646-564-2877 (international) and enter the conference ID 14883. The live webcast will be available at www.centurycommunities.com in the Investors section. A replay of the conference call will be available through April 30, 2025, by dialing 888-660-6264 (domestic) or 646-517-3975 (international) and entering conference ID 14883. A replay of the webcast will be available on the Company’s website for at least one year.
+
+About Century Communities
+
+Century Communities, Inc. (NYSE: CCS) is one of the nation&#x27;s largest homebuilders, an industry leader in online home sales, and one of the highest-ranked homebuilders on Newsweek&#x27;s list of America&#x27;s Most Trustworthy Companies 2025—consecutively awarded for a third year—and Newsweek&#x27;s list of the World&#x27;s Most Trustworthy Companies 2024. Through its Century Communities and Century Complete brands, Century&#x27;s mission is to build attractive, high-quality homes at affordable prices to provide its valued customers with A HOME FOR EVERY DREAM®. Century is engaged in all aspects of homebuilding — including the acquisition, entitlement and development of land, along with the construction, innovative marketing and sale of quality homes designed to appeal to a wide range of homebuyers. The Company operates in 17 states and over 45 markets across the U.S., and also offers mortgage, title, insurance brokerage and escrow services in select markets through its Parkway
+
+Title, IHL Home Insurance Agency, and Inspire Home Loans subsidiaries. To learn more about Century Communities, please visit www.centurycommunities.com .
+
+Non-GAAP Financial Measures
+
+In addition to the Company’s operating results presented in accordance with United States generally accepted accounting principles (GAAP), this press release includes the following non-GAAP financial measures: adjusted net income, adjusted diluted earnings per share, adjusted homebuilding gross margin, EBITDA, adjusted EBITDA, and ratio of net homebuilding debt to net capital. These non-GAAP financial measures should not be used as a substitute for the Company’s operating results presented in accordance with GAAP, and an analysis of any non-GAAP financial measure should be used in conjunction with results presented in accordance with GAAP. Please refer to the reconciliation of each of the above referenced non-GAAP financial measures following the historical financial information presented in this press release.
+
+Forward-Looking Statements
+
+This press release contains forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended, and, as such, may involve known and unknown risks, uncertainties and assumptions. Forward-looking statements may be identified by the use of words such as “anticipate,” “believe,” “expect,” “intend,” “estimate,” “plan,” “continue,” “will,” “may,” “should,” “potential,” “guidance” and “outlook” and other similar expressions that predict or indicate future events or trends or that are not statements of historical matters. Forward-looking statements in this release include the Company’s operating and financial guidance for 2025. Forward-looking statements should not be read as a guarantee of future performance or results, and will not necessarily be accurate indications of the times at, or by, which such performance or results will be achieved. Forward-looking statements are based on historical information available at the time the statements are made and are based on management’s reasonable belief or expectations with respect to future events, and are subject to risks and uncertainties, many of which are beyond the Company’s control, that could cause actual performance or results to differ materially from the belief or expectations expressed in or suggested by the forward-looking statements. The following important factors could cause actual results to differ materially from those expressed in the forward-looking statement: adverse changes in general economic conditions, including increased interest rates, inflation, and employment levels; the potential impact of tariffs and increased costs, immigration reform, global supply chain disruptions, labor, land and raw material or other resource shortages and delays, and municipal and utility delays on the Company’s business, industry and the broader economy; the ability to identify and acquire desirable land; availability and cost of financing; the effect of tax changes; reliance on contractors and key personnel; availability and pricing for land, labor and raw materials and other resources; home incentive levels; future impairment and restructuring charges; the ability to pay dividends in the future; and the other factors included in the Company’s most recent Annual Report on Form 10-K and subsequent Quarterly Reports on Form 10-Q. Forward-looking statements speak only as of the date on which they are made and the Company undertakes no obligation to update any forward-looking statement to reflect future events, developments or otherwise, except as may be required by applicable law.
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Consolidated Statements of Operations
+
+(Unaudited)
+
+(in thousands, except share and per share amounts)
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024
+Revenues
+Homebuilding Revenues
+Home sales revenues | 883,736 | 922,402
+Land sales and other revenues | 962 | 1,216
+Total homebuilding revenues | 884,698 | 923,618
+Financial services revenues | 18,534 | 24,925
+Total revenues | 903,232 | 948,543
+Homebuilding Cost of Revenues
+Cost of home sales revenues | (707,504) | (725,570)
+Cost of land sales and other revenues | (827) | (37)
+Total homebuilding cost of revenues | (708,331) | (725,607)
+Financial services costs | (16,174) | (14,877)
+Selling, general, and administrative | (120,760) | (114,109)
+Inventory impairment | (411) | —
+Other expense | (5,038) | (9,630)
+Income before income tax expense | 52,518 | 84,320
+Income tax expense | (13,134) | (19,988)
+Net income | 39,384 | 64,332
+﻿
+Earnings per share:
+Basic | 1.28 | 2.02
+Diluted | 1.26 | 2.00
+Weighted average common shares outstanding:
+Basic | 30,801,046 | 31,808,959
+Diluted | 31,145,867 | 32,238,808
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+C onsolidated Balance Sheet s
+
+(Unaudited)
+
+(in thousands, except share amounts)
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+﻿
+﻿ | March 31, | December 31,
+﻿ | 2025 | 2024
+Assets | (unaudited) | (audited)
+Cash and cash equivalents | 100,336 | 149,998
+Cash held in escrow | 24,187 | 3,004
+Accounts receivable | 43,800 | 50,318
+Inventories | 3,473,356 | 3,454,337
+Mortgage loans held for sale | 207,385 | 236,926
+Prepaid expenses and other assets | 557,562 | 419,384
+Property and equipment, net | 86,618 | 155,176
+Deferred tax assets, net | 21,925 | 22,220
+Goodwill | 41,109 | 41,109
+Total assets | 4,556,278 | 4,532,472
+Liabilities and stockholders&#x27; equity
+Liabilities:
+Accounts payable | 134,256 | 133,086
+Accrued expenses and other liabilities | 286,086 | 302,317
+Notes payable | 1,116,159 | 1,107,909
+Revolving line of credit | 237,000 | 135,500
+Mortgage repurchase facilities | 204,274 | 232,804
+Total liabilities | 1,977,775 | 1,911,616
+Stockholders&#x27; equity:
+Preferred stock, $0.01 par value, 50,000,000 shares authorized, none outstanding | — | —
+Common stock, $0.01 par value, 100,000,000 shares authorized, 30,546,570 and 30,961,227 shares issued and outstanding at March 31, 2025 and December 31, 2024, respectively | 305 | 310
+Additional paid-in capital | 454,265 | 526,959
+Retained earnings | 2,123,933 | 2,093,587
+Total stockholders&#x27; equity | 2,578,503 | 2,620,856
+Total liabilities and stockholders&#x27; equity | 4,556,278 | 4,532,472
+
+﻿
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Homebuilding Operational Data
+
+(Unaudited)
+
+﻿
+
+Net New Home Contracts
+
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024 | % Change
+West | 392 | 440 | (10.9)
+Mountain | 462 | 611 | (24.4)
+Texas | 499 | 514 | (2.9)
+Southeast | 387 | 450 | (14.0)
+Century Complete | 952 | 851 | 11.9
+Total | 2,692 | 2,866 | (6.1)
+
+﻿
+
+Home Deliveries
+
+﻿
+
+(dollars in thousands)
+
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024 | % Change
+﻿ | Homes | Average Sales Price | Homes | Average Sales Price | Homes | Average Sales Price
+West | 303 | 599.5 | 284 | 606.5 | 6.7 | (1.2)
+Mountain | 429 | 524.1 | 495 | 513.4 | (13.3) | 2.1
+Texas | 457 | 298.9 | 424 | 309.4 | 7.8 | (3.4)
+Southeast | 303 | 443.5 | 379 | 426.1 | (20.1) | 4.1
+Century Complete | 792 | 260.4 | 776 | 262.0 | 2.1 | (0.6)
+Total / Weighted Average | 2,284 | 386.9 | 2,358 | 391.2 | (3.1) | (1.1)
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Homebuilding Operational Data
+
+(Unaudited)
+
+﻿
+
+﻿
+
+Selling Communities
+
+﻿
+
+﻿
+﻿
+﻿ | As of March 31, | Increase/Decrease
+﻿ | 2025 | 2024 | Amount | % Change
+West | 34 | 28 | 6 | 21.4
+Mountain | 48 | 46 | 2 | 4.3
+Texas | 78 | 41 | 37 | 90.2
+Southeast | 42 | 30 | 12 | 40.0
+Century Complete | 116 | 108 | 8 | 7.4
+Total | 318 | 253 | 65 | 25.7
+
+﻿
+
+Backlog
+
+﻿
+
+(dollars in thousands)
+
+﻿
+﻿
+﻿ | As of March 31,
+﻿ | 2025 | 2024 | % Change
+﻿ | Homes | Dollar Value | Average Sales Price | Homes | Dollar Value | Average Sales Price | Homes | Dollar Value | Average Sales Price
+West | 248 | 158,029 | 637.2 | 262 | 176,732 | 674.5 | (5.3) | (10.6) | (5.5)
+Mountain | 182 | 102,309 | 562.1 | 279 | 161,477 | 578.8 | (34.8) | (36.6) | (2.9)
+Texas | 219 | 65,973 | 301.2 | 258 | 78,396 | 303.9 | (15.1) | (15.8) | (0.9)
+Southeast | 191 | 87,755 | 459.5 | 214 | 99,448 | 464.7 | (10.7) | (11.8) | (1.1)
+Century Complete | 418 | 106,984 | 255.9 | 577 | 151,154 | 262.0 | (27.6) | (29.2) | (2.3)
+Total / Weighted Average | 1,258 | <mark id="c_ccs-2025q1-2025-04-23/backlog">521,050</mark> | 414.2 | 1,590 | 667,207 | 419.6 | (20.9) | (21.9) | (1.3)
+
+﻿
+
+Lot Inventory
+
+﻿
+
+﻿
+﻿
+﻿ | As of March 31,
+﻿ | 2025 | 2024 | % Change
+﻿
+﻿ | Owned | Controlled | Total | Owned | Controlled | Total | Owned | Controlled | Total
+﻿
+West | 3,946 | 4,258 | 8,204 | 4,397 | 3,230 | 7,627 | (10.3) | 31.8 | 7.6
+Mountain | 9,180 | 3,168 | 12,348 | 8,475 | 5,602 | 14,077 | 8.3 | (43.4) | (12.3)
+Texas | 12,942 | 9,539 | 22,481 | 9,422 | 11,183 | 20,605 | 37.4 | (14.7) | 9.1
+Southeast | 5,174 | 11,435 | 16,609 | 5,461 | 10,370 | 15,831 | (5.3) | 10.3 | 4.9
+Century Complete | 4,655 | 14,717 | 19,372 | 3,955 | 12,994 | 16,949 | 17.7 | 13.3 | 14.3
+Total | 35,897 | 43,117 | 79,014 | 31,710 | 43,379 | 75,089 | 13.2 | (0.6) | 5.2
+% of Total | 45.4% | 54.6% | 100.0% | 42.2% | 57.8% | 100.0%
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+Century Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+﻿
+
+Adjusted net income and adjusted diluted earnings per share (“Adjusted EPS”) are non-GAAP financial measures that the Company believe s are useful to management, investors and other users of its financial information in evaluating its operating results and understanding its operating trends without the effect of certain non-recurring items. The Company believe s excluding certain non-recurring items provides more comparable assessment of its financial results from period to period. The Company define s adjusted net income as consolidated net income before (i) income tax expense; (ii) inventory impairment; (iii) restructuring costs; (iv) impairment on other investment; (v) purchase price accounting for acquired work in process inventory; and (vi) loss on debt extinguishment; in each case, as applicable during a period, less adjusted income tax expense, calculated using the Company’s estimated annual effective tax rate after discrete items for the applicable period. Adjusted EPS is calculated by dividing adjusted net income by weighted average common shares – diluted.
+
+﻿
+
+Adjusted Net Income and Adjusted Diluted Earnings Per Share
+
+(in thousands, exce pt share and per share amounts)
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024
+Numerator
+Net income | 39,384 | 64,332
+Denominator
+Weighted average common shares outstanding - basic | 30,801,046 | 31,808,959
+Dilutive effect of stock-based compensation awards | 344,821 | 429,849
+Weighted average common shares outstanding - diluted | 31,145,867 | 32,238,808
+Earnings per share:
+Basic | 1.28 | 2.02
+Diluted | 1.26 | 2.00
+﻿
+Adjusted earnings per share
+Numerator
+Net income | 39,384 | 64,332
+Income tax expense | 13,134 | 19,988
+Income before income tax expense | 52,518 | 84,320
+Inventory impairment | 411 | —
+Restructuring costs | 1,505 | —
+Impairment on other investment | — | 7,722
+Purchase price accounting for acquired work in process inventory | 1,892 | 1,581
+Adjusted income before income tax expense | 56,326 | 93,623
+Adjusted income tax expense (1) | (14,086) | (22,193)
+Adjusted net income | 42,240 | 71,430
+﻿
+Denominator - Diluted | 31,145,867 | 32,238,808
+﻿
+Adjusted diluted earnings per share | 1.36 | 2.22
+
+﻿
+
+(1) | The tax rates used in calculating adjusted net income for the three months ended March 31, 2025 and 2024 were 25.0% and 23.7%, respectively, which are reflective the Company’s GAAP tax rates for the applicable periods.
+
+﻿
+﻿
+
+﻿
+
+﻿
+
+C entury Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+Adjusted homebuilding gross margin excluding inventory impairment (if applicable), interest in cost of home sales revenues, and purchase price accounting for acquired work in process inventory (if applicable) , is not a measurement of financial performance under GAAP ; however, the Company’s management believes that this information is meaningful as it isolates the impact that inventory impairment , indebtedness , and acquisitions have on homebuilding gross margin and permits the Company’s stockholders to make better comparisons with the Company’s competitors, who adjust gross margins in a similar fashion. This non-GAAP financial measure should not be used as a substitute for the Company’s GAAP operating results. An analysis of any non-GAAP financial measure should be used in conjunction with results presented in accordance with GAAP .
+
+﻿
+
+Adjusted Homebuilding Gross Margin
+
+(in thousands)
+
+﻿
+
+﻿
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024
+﻿
+Home sales revenues | 883,736 | 100.0 | 922,402 | 100.0
+Cost of home sales revenues | (707,504) | (80.1) | (725,570) | (78.7)
+Inventory impairment | (411) | (0.0) | — | —
+Homebuilding gross margin | 175,821 | 19.9 | 196,832 | 21.3
+Add: Inventory impairment | 411 | 0.0 | — | —
+Add: Interest in cost of home sales revenues | 12,785 | 1.4 | 12,033 | 1.3
+Add: Purchase price accounting for acquired work in process inventory | 1,892 | 0.2 | 1,581 | 0.2
+Adjusted homebuilding gross margin excluding interest, inventory impairment and purchase price accounting for acquired work in process inventory | 190,909 | 21.6 | 210,446 | 22.8
+﻿
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+
+C entury Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+EBITDA and Adjusted EBITDA
+
+﻿
+
+EBITDA and adjusted EBITDA are non-GAAP financial measures the Company use s as supplemental measure s in evaluating operating performance. The Company define s EBITDA as net income before (i) income tax expense, (ii) interest in cost of home sales revenues, (iii) other interest expense (income), and (iv) depreciation and amortization expense. The Company define s adjusted EBITDA as EBITDA before inventory impairment, restructuring costs, impairment on other investment, purchase price accounting for acquired work in process inventory and loss on debt extinguishment, in each case as applicable during a period. The Company believe s EBITDA and adjusted EBITDA provide an indicator of general economic performance that is not affected by fluctuations in interest rates or effective tax rates, levels of depreciation or amortization, and items considered to be non-recurring. Accordingly, the Company’s management believes that these measurements are useful for comparing general operating performance from period to period. Neither EBITDA n or adjusted EBITDA should be considered in addition to, and not as a substitute for, consolidated net income in accordance with GAAP as a measure of performance. The presentation of a djusted EBITDA should not be construed as an indication that the Company’s future results will be unaffected by unusual or non-recurring items. Each of EBITDA and adjusted EBITDA is limited as an analytical tool, and should not be considered in isolation or as a substitute for analysis of the Company’s results of operations as reported under GAAP.
+
+﻿
+
+(in thousands)
+
+﻿
+
+﻿
+
+﻿
+
+﻿
+﻿ | Three Months Ended March 31,
+﻿ | 2025 | 2024 | % Change
+Net income | 39,384 | 64,332 | (38.8)
+Income tax expense | 13,134 | 19,988 | (34.3)
+Interest in cost of home sales revenues | 12,785 | 12,033 | 6.2
+Interest expense (income) | 798 | (1,515) | (152.7)
+Depreciation and amortization expense | 6,428 | 5,475 | 17.4
+EBITDA | 72,529 | 100,313 | (27.7)
+Inventory impairment | 411 | — | NM
+Restructuring costs | 1,505 | — | NM
+Impairment on other investment | — | 7,722 | NM
+Purchase price accounting for acquired work in process inventory | 1,892 | 1,581 | 19.7
+Adjusted EBITDA | 76,337 | 109,616 | (30.4)
+
+﻿
+
+NM – Not Meaningful
+
+Century Communities, Inc.
+
+Reconciliation of Non-GAAP Financial Measures
+
+(Unaudited)
+
+﻿
+
+Ratio of Net Homebuilding Debt to Net Capital
+
+The following table presents the Company’s ratio of net homebuilding debt to net capital, which is a non-GAAP financial measure. The Company calculates this by dividing net homebuilding debt ( homebuilding debt less cash and cash equivalents , and cash held in escrow ) by net capital (net homebuilding debt plus total stockholders’ equity). Homebuilding debt is total debt minus outstanding borrowings under construction loan agreement and mortgage repurchase facilities. The most directly comparable GAAP measure is the ratio of debt to capital. The Company believes the ratio of net homebuilding debt to net capital is a relevant and useful financial measure to investors in understanding the leverage employed in its operations and as an indicator of the Company’s ability to obtain external financing .
+
+(in thousands)
+
+﻿
+
+﻿
+
+﻿
+﻿ | March 31, | December 31,
+﻿ | 2025 | 2024
+Notes payable | 1,116,159 | 1,107,909
+Revolving line of credit | 237,000 | 135,500
+Construction loan agreements | (118,078) | (102,436)
+Total homebuilding debt | 1,235,081 | 1,140,973
+Total stockholders&#x27; equity | 2,578,503 | 2,620,856
+Total capital | 3,813,584 | 3,761,829
+Homebuilding debt to capital | 32.4% | 30.3%
+﻿
+Total homebuilding debt | 1,235,081 | 1,140,973
+Cash and cash equivalents | (100,336) | (149,998)
+Cash held in escrow | (24,187) | (3,004)
+Net homebuilding debt | 1,110,558 | 987,971
+Total stockholders&#x27; equity | 2,578,503 | 2,620,856
+Net capital | 3,689,061 | 3,608,827
+﻿
+Net homebuilding debt to net capital | 30.1% | 27.4%
+
+﻿
+
+﻿
+
+Contact Information:
+
+Tyler Langton, Senior Vice President of Investor Relations
+
+303-268-8345
+
+Investorrelations @CenturyCommunities.com
+
+﻿
+
+Category:
+Earnings
+
+﻿
+
+﻿</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M/I Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2023 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036183"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>M/I Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2023</h1><div class="wkv"><div class="k">Source</div><div>M/I Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending June 2023</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_mho/c_mho-2023q2-2023-07-26.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>3d9ca2f87606a229d3b76077f4c7e7f189920b8fb3f5b53082493e0fc036722f</code></div><div class="k">Size</div><div>12,885 bytes</div><div class="k">The file</div><div><a href="sources/c_mho-2023q2-2023-07-26.txt" target="_blank" rel="noopener">c_mho-2023q2-2023-07-26.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_mho-2023q2-2023-07-26/backlog">Backlog at quarter end, dollar value (in thousands of dollars): 1,777,657</a> <span class="key">→ backlog of M/I Homes, Inc., end of 2023-06</span></li><li><a href="#c_mho-2023q2-2023-07-26/production">Homes closed in the quarter (number of homes): 1,990</a> <span class="key">→ production of M/I Homes, Inc., 2023-04 to 2023-06</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+exhibit991earningspressrel.htm
+EX-99.1 PRESS RELEASE 2ND QTR. 07-26-2023
+
+Document
+
+Exhibit 99.1
+
+M/I Homes Reports
+2023 Second Quarter Results
+
+Columbus, Ohio (July 26, 2023) - M/I Homes, Inc. (NYSE:MHO) announced results for the three and six months ended June 30, 2023.
+
+2023 Second Quarter Highlights:
+• New contracts increased 21% to 2,197 contracts
+• Delivered 1,990 homes, down 7% from 2022’s 2,133 homes delivered
+• Revenue of $1.0 billion, down 3% from 2022’s second quarter record level
+• Pre-tax income of $155.4 million, down 15% from 2022’s record of $182.2 million
+• Net income of $118.0 million ($4.12 per diluted share), down 14% from 2022’s record of $136.8 million
+• Shareholders’ equity reached a record of $2.3 billion, a 26% increase from a year ago, with book value per share of $83
+• Return on equity of 23%
+
+For the second quarter of 2023, the Company reported pre-tax income of $155.4 million and net income of $118.0 million, or $4.12 per diluted share. This compares to pre-tax income of $182.2 million and net income of $136.8 million, or $4.79 per diluted share, for the second quarter of 2022. For the six months ended June 30, 2023, net income decreased 3% to $221.1 million, or $7.77 per diluted share, compared to $228.7 million, or $7.93 per diluted share, for the same period of 2022.
+
+Homes delivered in 2023’s second quarter decreased 7% to 1,990 homes. This compares to 2,133 homes delivered in 2022’s second quarter. H omes delivered for the six months ended June 30, 2023 increased 1% to 3,997 from 2022’s deliveries of 3,956. New contracts for the second quarter of 2023 increased 21% to 2,197 new contracts. For the first six months of 2023, new contracts increased 1% to 4,368 compared to 4,334 in 2022. Homes in backlog at June 30, 2023 had a total sales value of $1.8 billion, a 34% decrease from a year ago. Backlog units at June 30, 2023 decreased 33% to 3,508 homes, with an average sales price of $507,000. At June 30, 2022, backlog sales value was $2.7 billion, with backlog units of 5,213 and an average sales price of $519,000. M/I Homes had 195 communities at June 30, 2023 compared to 168 communities at June 30, 2022. The Company&#x27;s cancellation rate was 10% in the second quarter of 2023 compared to 11% in the second quarter of 2022.
+
+Robert H. Schottenstein, Chief Executive Officer and President, commented, “We had a very strong second quarter. Despite higher interest rates and uncertain economic conditions, we were very pleased with our new contracts, homes delivered, margins and income. New contracts improved by 21% over last year; we delivered 1,990 homes and continued to improve our construction cycle time; gross margins were considerably better than expected at 26%; and pre-tax income of $155 million, though down from last year’s record level, represented 15.3% of revenue. These results produced a very solid 23% return on equity. Our book value per share is now $83, an increase of 26% versus a year ago.”
+
+Mr. Schottenstein continued, “Our financial condition remains strong. We ended the quarter with record shareholders’ equity of $2.3 billion and available liquidity in excess of $1 billion. We believe our industry will continue to benefit from strong fundamentals, including favorable demographic trends and an undersupply of housing. Looking ahead, we are well positioned to continue delivering strong results.”
+
+The Company will broadcast live its earnings conference call today at 10:30 A.M. Eastern Time. To listen to the call live, log on to the M/I Homes’ website at mihomes.com, click on the “Investors” section of the site, and select “Listen to the Conference Call.” A replay of the call will continue to be available on our website through July 2024.
+
+M/I Homes, Inc. is one of the nation’s leading homebuilders of single-family homes. The Company has homebuilding operations in Columbus and Cincinnati, Ohio; Indianapolis, Indiana; Chicago, Illinois; Minneapolis/St. Paul, Minnesota; Detroit, Michigan; Tampa, Sarasota, Fort Myers/Naples and Orlando, Florida; Austin, Dallas/Fort Worth, Houston and San Antonio, Texas; Charlotte and Raleigh, North Carolina and Nashville, Tennessee.
+
+Certain statements in this press release are forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. Words such as “expects,” “anticipates,” “targets,” “envisions,” “goals,” “projects,” “intends,” “plans,” “believes,” “seeks,” “estimates,” variations of such words and similar expressions are intended to identify such forward-looking statements. These statements involve a number of risks and uncertainties. Any forward-looking statements that we make herein and in any future reports and statements are not guarantees of future performance, and actual results may differ materially from those in such forward-looking statements as a result of various factors, including, without limitation, factors relating to the economic environment, interest rates, availability of resources, competition, market concentration, land development activities, construction defects, product liability and warranty claims and various governmental rules and regulations, as more fully discussed in the “Risk Factors” section of the Company’s Annual Report on Form 10-K for the year ended December 31, 2022, as the same may be updated from time to time in our subsequent filings with the Securities and Exchange Commission. All forward-looking statements made in this press release are made as of the date hereof, and the risk that actual results will differ materially from expectations expressed herein will increase with the passage of time. We undertake no duty to publicly update any forward-looking statements, whether as a result of new information, future events or otherwise. However, any further disclosures made on related subjects in our subsequent filings, releases or presentations should be consulted.
+
+Contact M/I Homes, Inc.
+Ann Marie W. Hunker, Vice President, Chief Accounting Officer and Controller, (614) 418-8225
+Mark Kirkendall, Vice President, Treasurer, (614) 418-8021
+
+M/I Homes, Inc. and Subsidiaries
+Summary Statement of Income (unaudited)
+(Dollars and shares in thousands, except per share amounts)
+
+Three Months Ended | Six Months Ended
+June 30, | June 30,
+2023 | 2022 | 2023 | 2022
+New contracts | 2,197 | 1,820 | 4,368 | 4,334
+Average community count | 198 | 172 | 197 | 173
+Cancellation rate | 10 | 11 | 12 | 9
+Backlog units | 3,508 | 5,213 | 3,508 | 5,213
+Backlog sales value | 1,777,657 | 2,706,586 | 1,777,657 | 2,706,586
+Homes delivered | 1,990 | 2,133 | 3,997 | 3,956
+Average home closing price | 493 | 477 | 489 | 468
+Homebuilding revenue:
+Housing revenue | 980,198 | 1,017,906 | 1,955,144 | 1,851,069
+Land revenue | 8,549 | 3,374 | 8,852 | 6,911
+Total homebuilding revenue | 988,747 | 1,021,280 | 1,963,996 | 1,857,980
+Financial services revenue | 25,266 | 19,374 | 50,547 | 43,485
+Total revenue | 1,014,013 | 1,040,654 | 2,014,543 | 1,901,465
+Cost of sales - operations | 755,829 | 756,367 | 1,521,733 | 1,404,069
+Gross margin | 258,184 | 284,287 | 492,810 | 497,396
+General and administrative expense | 55,654 | 55,216 | 106,614 | 103,999
+Selling expense | 51,871 | 46,206 | 100,951 | 87,627
+Operating income | 150,659 | 182,865 | 285,245 | 305,770
+Other income | (28) | (1) | (35) | (17)
+Interest (income) expense - net | (4,670) | 693 | (6,059) | 1,364
+Income before income taxes | 155,357 | 182,173 | 291,339 | 304,423
+Provision for income taxes | 37,356 | 45,335 | 70,272 | 75,746
+Net income | 118,001 | 136,838 | 221,067 | 228,677
+Earnings per share:
+Basic | 4.25 | 4.88 | 7.98 | 8.10
+Diluted | 4.12 | 4.79 | 7.77 | 7.93
+Weighted average shares outstanding:
+Basic | 27,792 | 28,041 | 27,698 | 28,231
+Diluted | 28,624 | 28,590 | 28,469 | 28,826
+
+M/I Homes, Inc. and Subsidiaries
+Summary Balance Sheet and Other Information (unaudited)
+(Dollars in thousands, except per share amounts)
+
+As of
+June 30,
+2023 | 2022
+Assets:
+Total cash, cash equivalents and restricted cash (1) | 668,287 | 188,755
+Mortgage loans held for sale | 190,845 | 194,450
+Inventory:
+Lots, land and land development | 1,296,486 | 1,136,380
+Land held for sale | 15,183 | 10,524
+Homes under construction | 1,207,759 | 1,514,965
+Other inventory | 167,586 | 154,396
+Total Inventory | 2,687,014 | 2,816,265
+Property and equipment - net | 35,495 | 36,150
+Investments in joint venture arrangements | 41,988 | 55,625
+Operating lease right-of-use assets | 58,404 | 52,328
+Goodwill | 16,400 | 16,400
+Deferred income tax asset | 18,019 | 10,251
+Other assets | 145,297 | 123,100
+Total Assets | 3,861,749 | 3,493,324
+Liabilities:
+Debt - Homebuilding Operations:
+Senior notes due 2028 - net | 396,492 | 395,718
+Senior notes due 2030 - net | 296,613 | 296,109
+Notes payable - other | — | 1,001
+Total Debt - Homebuilding Operations | 693,105 | 692,828
+Notes payable bank - financial services operations | 186,396 | 194,602
+Total Debt | 879,501 | 887,430
+Accounts payable | 264,656 | 329,384
+Operating lease liabilities | 59,461 | 53,058
+Other liabilities | 359,672 | 405,185
+Total Liabilities | 1,563,290 | 1,675,057
+Shareholders’ Equity | 2,298,459 | 1,818,267
+Total Liabilities and Shareholders’ Equity | 3,861,749 | 3,493,324
+Book value per common share | 82.73 | 65.50
+Homebuilding debt to capital ratio (2) | 23 | 28
+
+(1) Includes $0.9 million and $1.2 million of restricted cash and cash held in escrow for the quarters ended June 30, 2023 and 2022, respectively.
+(2) The ratio of homebuilding debt to capital is calculated as the carrying value of our homebuilding debt outstanding divided by the sum of the carrying value of our homebuilding debt outstanding plus shareholders’ equity.
+
+M/I Homes, Inc. and Subsidiaries
+Selected Supplemental Financial and Operating Data (unaudited)
+(Dollars in thousands)
+
+Three Months Ended | Six Months Ended
+June 30, | June 30,
+2023 | 2022 | 2023 | 2022
+Cash provided by operating activities | 166,190 | 9,214 | 417,689 | 78,540
+Cash provided by (used in) investing activities | 1,991 | (4,829) | (2,802) | (11,463)
+Cash used in financing activities | (42,458) | (34,236) | (58,142) | (114,690)
+Land/lot purchases | 96,068 | 120,667 | 141,714 | 214,615
+Land development spending | 108,914 | 106,543 | 201,333 | 207,240
+Land sale revenue | 8,549 | 3,374 | 8,852 | 6,911
+Land sale gross profit | 892 | 591 | 889 | 1,558
+Financial services pre-tax income | 11,159 | 8,667 | 23,800 | 21,722
+
+M/I Homes, Inc. and Subsidiaries
+Non-GAAP Financial Results (1)
+(Dollars in thousands)
+
+Three Months Ended | Six Months Ended
+June 30, | June 30,
+2023 | 2022 | 2023 | 2022
+Net income | 118,001 | 136,838 | 221,067 | 228,677
+Add:
+Provision for income taxes | 37,356 | 45,335 | 70,272 | 75,746
+Interest (income) expense - net | (6,980) | (750) | (10,653) | (1,307)
+Interest amortized to cost of sales | 8,734 | 7,536 | 16,824 | 14,863
+Depreciation and amortization | 4,266 | 4,286 | 8,663 | 8,474
+Non-cash charges | 2,301 | 2,018 | 4,324 | 3,849
+Adjusted EBITDA | 163,678 | 195,263 | 310,497 | 330,302
+
+(1) We believe these non-GAAP financial measures are relevant and useful to investors in understanding our operations and may be helpful in comparing us with other companies in the homebuilding industry to the extent they provide similar information. These non-GAAP financial measures should be used to supplement our GAAP results in order to provide a greater understanding of the factors and trends affecting our operations.
+
+M/I Homes, Inc. and Subsidiaries
+Selected Supplemental Financial and Operating Data
+
+NEW CONTRACTS
+Three Months Ended | Six Months Ended
+June 30, | June 30,
+Region | 2023 | 2022 | Change | 2023 | 2022 | Change
+Northern | 949 | 722 | 31 | 1,777 | 1,912 | (7)
+Southern | 1,248 | 1,098 | 14 | 2,591 | 2,422 | 7
+Total | 2,197 | 1,820 | 21 | 4,368 | 4,334 | 1
+
+HOMES DELIVERED
+Three Months Ended | Six Months Ended
+June 30, | June 30,
+Region | 2023 | 2022 | Change | 2023 | 2022 | Change
+Northern | 783 | 1,000 | (22) | 1,580 | 1,760 | (10)
+Southern | 1,207 | 1,133 | 7 | 2,417 | 2,196 | 10
+Total | 1,990 | 2,133 | (7) | 3,997 | 3,956 | 1
+
+BACKLOG
+June 30, 2023 | June 30, 2022
+Dollars | Average | Dollars | Average
+Region | Units | (millions) | Sales Price | Units | (millions) | Sales Price
+Northern | 1,253 | 631 | 504,000 | 2,042 | 1,036 | 507,000
+Southern | 2,255 | 1,147 | 509,000 | 3,171 | 1,670 | 527,000
+Total | 3,508 | 1,778 | 507,000 | 5,213 | 2,706 | 519,000
+
+LAND POSITION SUMMARY
+June 30, 2023 | June 30, 2022
+Lots | Lots Under | Lots | Lots Under
+Region | Owned | Contract | Total | Owned | Contract | Total
+Northern | 7,545 | 7,199 | 14,744 | 7,601 | 7,764 | 15,365
+Southern | 15,893 | 10,695 | 26,588 | 17,196 | 15,285 | 32,481
+Total | 23,438 | 17,894 | 41,332 | 24,797 | 23,049 | 47,846</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

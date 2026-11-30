@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Finders Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending September 2021 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=e512f87-1796036183"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .fx .side { top: calc(var(--hdr, 43px) + 52px); height: calc(100vh - var(--hdr, 43px) - 76px); }
+  @media (max-width: 760px) { .fx .side { height: auto; min-height: 0; } .fx .flist { flex: none; max-height: 180px; } }
+  .fx .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .side .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .side .grp a:hover { color: var(--accent); }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<a class="run" href="../index.html">Made-up world</a><a class="run" href="../real-2025/index.html">Fitted as of 2025-09-30</a><span class="run">us-2026-11c · from data files</span></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Dream Finders Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending September 2021</h1><div class="wkv"><div class="k">Source</div><div>Dream Finders Homes, Inc.: A homebuilder&#x27;s quarterly earnings release, period ending September 2021</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_dfh/c_dfh-2021q3-2021-11-10.txt</div><div class="k">Retrieved</div><div>2026-11-29</div><div class="k">Fingerprint</div><div><code>096cd7f229dfed15283b9a3ac0644e005fdc87892fc6e0ec412aaaa8a1cba57b</code></div><div class="k">Size</div><div>15,954 bytes</div><div class="k">The file</div><div><a href="sources/c_dfh-2021q3-2021-11-10.txt" target="_blank" rel="noopener">c_dfh-2021q3-2021-11-10.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_dfh-2021q3-2021-11-10/backlog">Backlog at quarter end, dollar value (in thousands of dollars): 1,819,300</a> <span class="key">→ backlog of Dream Finders Homes, Inc., end of 2021-09</span></li><li><a href="#c_dfh-2021q3-2021-11-10/production">Homes closed in the quarter (number of homes): 916</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+brhc10030492_ex99-1.htm
+EXHIBIT 99.1
+
+Exhibit 99.1
+
+Dream Finders Homes Reports Third Quarter 2021 Financial Results
+
+Backlog of Sold Homes Increased 146.2% to 4,520 Homes Valued at Over $1.8 Billion During Quarter
+
+Jacksonville, Fla. – (November 10, 2021) — Dream Finders Homes, Inc. (the “Company” or “DFH”) (NASDAQ: DFH), one of the nation’s fastest growing homebuilders, today
+announced financial results for the third quarter ended September 30, 2021.
+
+Third Quarter 2021 Highlights (As Compared to Third Quarter 2020)
+
+● | Backlog of sold homes increased 146.2% to 4,520 homes valued at $1.8 billion, both company records, compared to 1,836 homes valued at $684 million. On October 1, 2021, DFH completed the acquisition of McGuyer Homebuilders, Inc. (MHI), which increased its backlog of sold homes to 6,364 homes valued at over $2.8 billion. The remaining highlights below do not include financial results for the MHI acquisition
+
+● | Home building revenues increased 27.9% to $361 million from $283 million
+
+● | Gross margin as a percentage of home sales revenues increased 120 basis points to 16.0% from 14.8%
+
+● | Pre-tax income increased 15.0% to $28 million, compared to $24 million
+
+● | Average sales price of homes closed increased 3.9% to $375,693 from $361,442
+
+● | Home closings increased 17.4% to 916 from 780 homes
+
+● | Net new orders increased 12.3% to 1,301 from 1,159
+
+● | Controlled lot pipeline increased 59.7% to 30,766 as of September 30, 2021, from 19,276 at December 31, 2020. As of September 30, 2021, the Company owned 4,118 lots, of which 3,619 were homes under construction
+
+● | Active community count increased 35.4% to 107 from 79
+
+● | Return on equity was 42.4% for the trailing twelve months ended September 30, 2021, compared to 43.9% for the trailing twelve months ended September 30, 2020
+
+Management Commentary
+
+“We have successfully delivered our third sequential quarter of year-over-year revenue, gross margin and pre-tax income growth, despite supply chain constraints,” said
+Patrick Zalupski, Chairman and CEO of DFH. “We’ve continued to see elevated consumer housing demand and price appreciation; however, industry-wide labor, material and supply chain challenges have impacted sequential gross
+margins and temporarily drawn out cycle times by a month longer than our historical averages. Despite the challenges in the industry, inclusive of MHI, we have a record backlog of
+6,364 sold homes with a value of over $2.8 billion, and collectively, our owned and controlled land position is over 40,000 lots. Our high-performing culture has been tested daily over the past year and remains committed to delivering long-term value
+to our customers and shareholders, alike. As we look ahead, I am confident in our team’s ability to deliver record fourth quarter revenues and substantial revenue growth in fiscal 2022 , when we convert the largest backlog in the Company’s history .”
+
+Third Quarter 2021 Results for the Quarter Ended September 30, 2021
+
+Home building revenues for the third quarter 2021 increased 27.9% to $361 million, compared to $283 million in the same year-ago quarter. Home closings increased 17% to
+916, compared to 780 in the same year-ago quarter. Average sales price (ASP) of homes closed for the third quarter 2021 was $375,693, compared to $361,442 in the same year-ago quarter, primarily due to home price appreciation.
+
+1
+
+Home building gross margin in the third quarter 2021 improved 120 basis points to 16.0%, compared to 14.8% in the same year-ago quarter, primarily due to lower cost of
+capital. SG&amp;A as a percent of home sales revenues was 8.9% in the third quarter 2021, compared to 7.0% in the same year-ago quarter, primarily as a result of extended cycle times due to supply challenges and as Management has built the Company’s headcount to support the record backlog.
+
+Net new orders in the third quarter 2021 increased 12.3% to 1,301, compared to 1,159 in the same year-ago quarter, primarily due to increased community count. As
+expected, sales pace slowed in the third quarter when compared to the robust first half of 2021, as the Company manages sales pace to maximize margins. The cancellation rate
+remains within industry averages at 11. 8 % for the nine months ended September 30, 2021, compared to 12.9 % in
+the same year-ago nine-month period . At the end of the third quarter 2021, the Company had a record backlog 4,520 homes, valued at $1.8 billion, which represents record increases
+of 146% and 166%, respectively, when compared to the same year-ago quarter. The average sales price in backlog as of September 30, 2021, was $402,500. The Company believes the backlog of homes sold is the best indicator for future growth and expects
+a moderate increase in the average sales price of homes closed in future quarters.
+
+Net income attributable to DFH in the third quarter of 2021 was $19.1 million, or $0.20 per diluted share, compared to net income of $22.5 million in the third quarter
+of 2020*. Excluding the $4.0 million income tax expense in the third quarter of 2021, which was not applicable to DFH in the third quarter of 2020 prior to its corporate reorganization, net income attributable to DFH would have increased 3% in the
+third quarter of 2021.
+
+The Company recorded an increase in contingent consideration of $0.6 million in the third quarter
+primarily in relation to the H&amp;H Homes acquisition. At the time of the H&amp;H Homes acquisition, the Company recorded a contingent consideration liability based on the expected value of future earn out payments of the acquiree. This liability is
+remeasured to fair value quarterly and the adjustment is recorded in other expense.
+
+*DFH completed their initial public offering on January 21, 2021 and does not have a comparable earnings per diluted share for the third quarter ended September 30,
+2020.
+
+Subsequent Events
+
+On October 1, 2021, DFH completed the acquisition of the homebuilding, mortgage banking and title insurance assets of privately held Texas homebuilder McGuyer
+Homebuilders, Inc. and related affiliates (collectively “MHI”), for $471 million in cash at closing, subject to post-closing adjustments. As of October 1, 2021, MHI had approximately 104 active communities, a backlog of 1,844 homes with a value in
+excess of $1 billion and 5,500 lots under control.
+
+Full Year 2021 Outlook
+
+The Company is updating its outlook and now expects 4,900 to 5,300 home closings for DFH, inclusive of MHI, compared to a previous outlook for 5,000 to 6,000 home
+closings due to longer cycle times as a result of industry wide supply chain challenges. Any further COVID-19 governmental restrictions on land development, home construction or home sales or additional supply chain challenges could negatively impact
+the Company’s ability to achieve this number of home closings in 2021.
+
+2
+
+About Dream Finders Homes, Inc.
+
+Dream Finders Homes (NASDAQ: DFH) is based in Jacksonville, FL, and is one of the nation’s fastest growing homebuilding companies, with industry leading returns on
+shareholder’s equity. Dream Finders Homes builds homes in Florida, Texas, North Carolina, South Carolina, Georgia, Colorado, Virginia and Maryland. Dream Finders Homes achieves its industry leading growth and returns by maintaining an asset light
+homebuilding model. For more information, please visit www.dreamfindershomes.com .
+
+Forward-Looking Statements
+
+This press release includes forward-looking statements regarding future events, including projected 2021 home closings; market conditions and possible or assumed future
+results of operations, including statements regarding the Company’s strategies and expectations as they relate to market opportunities and growth. All forward-looking statements are based on Dream Finders Homes’ beliefs as well as assumptions made by
+and information currently available to Dream Finders Homes. These statements reflect Dream Finders Homes’ current views with respect to future events and are subject to various risks, uncertainties and assumptions. These risks, uncertainties and
+assumptions are discussed in Dream Finders Homes’ Annual Report on Form 10-K for the year ended December 31, 2020, and other filings with the U.S. Securities and Exchange Commission. Dream Finders Homes undertakes no obligation to update or revise
+any forward-looking statement except as may be required by applicable law.
+
+3
+
+Dream Finders Homes, Inc.
+
+Consolidated Statements of Comprehensive Income and Operating Activity
+
+(Unaudited)
+
+For the Three Months Ended September 30, | For the Nine Months Ended September 30,
+2021 | 2020 | 2021 . | 2020 .
+Revenues | 362,983,638 | 284,166,827 | 1,071,820,104 | 672,706,388
+Cost of sales | 303,386,434 | 240,701,064 | 898,012,615 | 575,683,384
+Selling, general and administrative expense | 32,434,505 | 19,856,843 | 88,086,880 | 55,071,469
+Income from equity in earnings of unconsolidated entities | (1,372,690 | (1,557,559 | (4,230,084 | (4,843,649
+Loss/(Gain) on sale of assets | (55,347 | (18,711 | (72,830 | (53,006
+Loss on extinguishment of debt | - | - | 697,423 | -
+Other Income
+Other | (4,849,766 | (252,461 | (7,000,248 | (1,171,675
+Paycheck Protection Program forgiveness | - | - | (7,219,794 | -
+Other Expense
+Other | 5,145,106 | 1,113,211 | 10,482,934 | 3,669,048
+Contingent consideration revaluation | 602,090 | 204,251 | 5,761,815 | (112,521
+Interest expense | 14,496 | 42,373 | 672,153 | 124,026
+Income before taxes | 27,678,810 | 24,077,816 | 86,629,240 | 44,339,312
+Income tax expense | (4,110,795 | - | (13,405,594 | -
+Net and comprehensive income | 23,568,015 | 24,077,816 | 73,223,646 | 44,339,312
+Net and comprehensive income attributable to non-controlling interests | (4,432,516 | (1,516,755 | (9,393,623 | (3,474,116
+Net and comprehensive income attributable to Dream Finders Homes, Inc. | 19,135,499 | 22,561,061 | 63,830,023 | 40,865,196
+Earnings per share (4)
+Basic | 0.20 | - | 0.69 | -
+Diluted | 0.20 | - | 0.69 | -
+Weighted-average number of shares
+Basic | 92,521,482 | - | 92,521,482 | -
+Diluted | 92,695,197 | - | 92,658,878 | -
+Other Financial and Operating Data
+Active communities at end of period (1) | 107 | 79 | 107 | 79
+Home closings | 916 | 780 | 2,914 | 1,817
+Average sales price of homes closed | 375,693 | 361,442 | 354,222 | 363,279
+Net new orders | 1,301 | 1,159 | 4,830 | 2,799
+Cancellation rate | 13.9 | 9.9 | 11.8 | 12.9
+Backlog (at period end) - homes | 4,520 | 1,836 | 4,520 | 1,836
+Backlog (at period end, in thousands) - value | 1,819,300 | 683,743 | 1,819,300 | 683,743
+Gross margin (in thousands) (2) | 57,936 | 41,881 | 169,219 | 93,293
+Gross margin % (3) | 16.0 | 14.8 | 15.9 | 13.9
+Net profit margin | 5.3 | 7.9 | 6.0 | 6.1
+
+1) | A community becomes active once the model is completed or the community has its fifth sale. A community becomes inactive when it has fewer than five units remaining to sell.
+
+2) | Gross margin is home sales revenue less cost of sales. Gross margin includes commission expense.
+
+3) | Calculated as a percentage of home sales revenues.
+
+4) | The Company calculated earnings per share (“EPS”) based on net income attributable to common stockholders for the period January 21, 2021 through September 30, 2021 over the weighted average diluted shares outstanding for the same period. EPS was calculated prospectively for the period subsequent to the Company’s initial public offering and corporate reorganization as described in Note 1 – Nature of Business and Significant Accounting Policies , resulting in 92,521,482 shares of common stock outstanding as of the closing of the initial public offering. The total outstanding shares of common stock are made up of Class A common stock and Class B common stock, which participate equally in their ratable ownership share of the Company. For the three and the nine months ended September 30, 2021, the diluted shares of common stock outstanding were 92,695,197 and 92,658,878 respectively. Diluted shares were calculated by using the treasury stock method for stock grants and the if-converted method for the conversion option to common stock related to preferred stock that is available in the event the company has redeemed the stock in October of 2026.
+
+4
+
+Three Months Ended September 30, | Nine Months Ended September 30,
+2021 (unaudited) | 2020 (unaudited) | 2021 (unaudited) | 2020 (unaudited)
+Units | Average Sales Price | Units 2 | Average Sales Price 2 | Units 3 | Average Sales Price 3 | Units 4 | Average Sales Price 4
+Home Closings:
+Jacksonville | 305 | 369,461 | 371 | 323,691 | 865 | 349,143 | 895 | 306,017
+Colorado | 60 | 478,536 | 86 | 453,955 | 141 | 475,863 | 183 | 452,918
+Orlando | 123 | 415,645 | 108 | 334,953 | 431 | 407,677 | 206 | 347,897
+DC Metro | 32 | 696,356 | 60 | 539,041 | 91 | 659,942 | 148 | 541,686
+The Carolinas (H&amp;H Homes) | 249 | 309,276 | N/A | N/A | 907 | 298,054 | N/A | N/A
+Other (1) | 147 | 355,914 | 155 | 360,410 | 479 | 327,762 | 385 | 403,124
+Total | 916 | 375,693 | 780 | 361,442 | 2,914 | 354,222 | 1,817 | 363,279
+
+(1) | Austin, Savannah, Village Park Homes, Active Adult and Custom Homes.
+
+5
+
+Dream Finders Homes, Inc.
+
+Consolidated Balance Sheets
+
+September 30, 2021 (Unaudited) | December 31, 2020
+Assets
+Cash and cash equivalents | 85,539,220 | 35,495,595
+Restricted cash (VIE amounts of $2,854,685 and $8,793,201) | 181,851,145 | 49,715,553
+Accounts receivable (VIE amounts of $1,872,199 and $1,288,359) | 31,845,905 | 24,927,903
+Inventories:
+Construction in process and finished homes | 595,643,030 | 396,630,945
+VIE owned land and lots | 20,708,390 | 40,900,552
+Company owned land and lots | 50,140,666 | 46,839,616
+Lot deposits | 156,605,165 | 66,272,347
+Equity method investments | 7,343,797 | 4,545,349
+Property and equipment, net | 3,825,299 | 4,309,071
+Operating lease right-of-use assets | 12,665,167 | 14,219,248
+Finance lease right-of-use assets | 232,917 | 335,791
+Intangible assets, net of amortization | 1,995,000 | 2,660,003
+Goodwill | 30,360,997 | 28,566,232
+Deferred tax asset | 3,941,011 | -
+Other assets (VIE amounts of $2,460,576 and $0) | 49,884,074 | 18,262,036
+Total assets | 1,232,581,783 | 733,680,241
+Liabilities
+Accounts payable (VIE amounts of $655,511 and $1,315,582) | 72,306,819 | 37,418,693
+Accrued expenses (VIE amounts of $7,284,286 and $9,977,268) | 65,740,570 | 67,401,055
+Customer deposits | 109,780,976 | 59,392,135
+Construction lines of credit | 440,000,000 | 289,878,716
+Notes payable (VIE amounts of $2,697,031 and $8,821,282) | 3,913,031 | 29,653,282
+Operating lease liabilities | 12,981,615 | 14,410,560
+Finance lease liabilities | 242,623 | 345,062
+Contingent consideration | 27,712,570 | 23,157,524
+Total liabilities | 732,678,204 | 521,657,027
+Commitments and contingencies (Note 6)
+Mezzanine Equity
+Preferred mezzanine equity | 154,892,565 | 55,638,450
+Common mezzanine equity | - | 20,593,001
+Total mezzanine equity | 154,892,565 | 76,231,451
+Members&#x27; Equity
+Common members&#x27; equity | - | 103,852,646
+Total members&#x27; equity | - | 103,852,646
+Stockholders&#x27; Equity - Dream Finders Homes, Inc.
+Class A common stock, $0.01 per share, 289,000,000 authorized, 32,295,329 outstanding | 322,953 | -
+Class B common stock, $0.01 per share, 61,000,000 authorized, 60,226,153 outstanding | 602,262 | -
+Additional paid-in capital | 256,761,849 | -
+Retained earnings | 64,552,332 | -
+Non-controlling interests | 22,771,618 | 31,939,117
+Total stockholders&#x27; and members&#x27; equity | 499,903,579 | 212,023,214
+Total liabilities, mezzanine equity, members&#x27; equity and stockholders&#x27; equity | 1,232,581,783 | 733,680,241
+
+6
+
+SOURCE: Dream Finders Homes, Inc .
+
+Investor and Analyst Contact – investors@dreamfindershomes.com
+
+Anabel Fernandez – Interim CFO &amp; Treasurer
+
+Jake Williamson – Director of Treasury
+
+Media Contact – mediainquiries@dreamfindershomes.com
+
+Anabel Fernandez – Interim CFO &amp; Treasurer
+
+Robert Riva – General Counsel
+
+7</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>
