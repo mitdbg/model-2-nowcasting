@@ -38,6 +38,8 @@ header.top details.world .menu { position: absolute; right: 0; top: calc(100% + 
 header.top details.world .menu p { margin: 0; padding: 4px 12px 6px; }
 header.top details.world .menu a { display: block; padding: 6px 12px; color: var(--fg); font-size: 13px; }
 header.top details.world .menu a:hover { background: var(--chip); text-decoration: none; }
+header.top details.world .menu .here { display: block; padding: 6px 12px; color: var(--fg); font-size: 13px; background: var(--chip); }
+header.top details.world .menu .here .key { margin-left: 6px; }
 /* the world-and-forecast picker, top right */
 .setpick { margin-left: auto; position: relative; }
 .setpick button.run { background: none; border: 1px solid transparent; border-radius: 4px; padding: 2px 6px; cursor: pointer; }
