@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allegiant Travel Co: An airline&#x27;s quarterly earnings release, period ending March 2024 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=02e8ce4-1796361218"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .findbar .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .flist .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .flist .grp a:hover { color: var(--accent); }
+  .hero { margin: 4px 0 22px; padding: 18px 0 16px; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+  .hero .findbar { margin: 0 auto; max-width: 860px; justify-content: center; }
+  .hero .findbar .find { flex: 1 1 420px; max-width: 640px; }
+  .hero .findbar .find input[type=search] { font-size: 18px; padding: 10px 14px; }
+  .hero .lead { text-align: center; max-width: 80ch; margin: 12px auto 0; font-size: 15px; color: var(--muted); }
+  .featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px 22px;
+              margin: 6px 0 26px; }
+  .featured article { border-top: 2px solid var(--fg); padding: 8px 0 4px; min-width: 0; }
+  .featured .why { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+  .featured h3 { font-size: 16px; margin: 0 0 2px; line-height: 1.25; } .featured h3 a { color: inherit; }
+  .featured .sec { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+  .featured .num { font-size: 22px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .featured .what { font-size: 13px; margin: 3px 0 0; }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Economic Entities</a><a href="overview.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<details class="world"><summary class="run" title="This world; the menu lists the latest real world and the latest made-up world">Real world · us-2026-11h <span aria-hidden="true">▾</span></summary><div class="menu"><span class="here">Real world · us-2026-11h <span class="key">viewing</span></span><a href='../index.html'>Made-up world · World 2026112801</a></div></details></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Allegiant Travel Co: An airline&#x27;s quarterly earnings release, period ending March 2024</h1><div class="wkv"><div class="k">Source</div><div>Allegiant Travel Co: An airline&#x27;s quarterly earnings release, period ending March 2024</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_algt/c_algt-2024q1-2024-05-07.txt</div><div class="k">Fetched from</div><div><a href="https://www.sec.gov/Archives/edgar/data/1362468/000136246824000017/a2024q18-kex991.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1362468/000136246824000017/a2024q18-kex991.htm</a></div><div class="k">Retrieved</div><div>2026-11-30 03:37:22 UTC</div><div class="k">Fingerprint</div><div><code>c6271437d9b5834fe9dc9a44e352bf3ba084b46ebdb50a8c85d6142177da53dc</code></div><div class="k">Size</div><div>36,556 bytes</div><div class="k">The file</div><div><a href="sources/c_algt-2024q1-2024-05-07.txt" target="_blank" rel="noopener">c_algt-2024q1-2024-05-07.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_algt-2024q1-2024-05-07/load_factor">Passenger load factor for the quarter (percent): 83.8</a> <span class="key">→ load factor of Allegiant Travel Co, 2024-01 to 2024-03</span></li><li><a href="#c_algt-2024q1-2024-05-07/capacity_offered">Available seat miles for the quarter (thousands): 4,771,971</a> <span class="key">→ capacity offered of Allegiant Travel Co, 2024-01 to 2024-03</span></li><li><a href="#c_algt-2024q1-2024-05-07/traffic">Revenue passenger miles for the quarter (thousands): 3,883,810</a> <span class="key">→ traffic of Allegiant Travel Co, 2024-01 to 2024-03</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+a2024q18-kex991.htm
+EXHIBIT 99.1
+
+Document
+
+Exhibit 99.1
+
+ALLEGIANT TRAVEL COMPANY
+FIRST QUARTER 2024 FINANCIAL RESULTS
+First quarter 2024 GAAP diluted loss per share of $(0.07)
+First quarter 2024 diluted earnings per share, excluding special charges of $0.57 (1)(4)(5)
+First quarter 2024 airline only diluted earnings per share, excluding special charges of $1.08 (1)(4)(6)
+
+LAS VEGAS. May 7, 2024 — Allegiant Travel Company (NASDAQ: ALGT) today reported the following financial results for the first quarter 2024, as well as comparisons to the prior year:
+
+Consolidated | Three Months Ended March 31, | Percent Change
+(unaudited) (in millions, except per share amounts) | 2024 | 2023 | YoY
+Total operating revenue | 656.4 | 649.7 | 1.0
+Total operating expense | 641.0 | 554.9 | 15.5
+Operating income | 15.4 | 94.8 | (83.8)
+Income (loss) before income taxes | (1.3) | 74.4 | NM
+Net income (loss) | (0.9) | 56.1 | NM
+Diluted earnings (loss) per share | (0.07) | 3.09 | NM
+Sunseeker special charges, net of recoveries (4) | (1.8) | (1.6) | NM
+Airline special charges (4) | 14.9 | — | NM
+Net income, excluding special charges net of recoveries (1)(3)(5) | 10.4 | 55.3 | (81.2)
+Diluted earnings per share excluding special charges net of recoveries (1)(3)(5) | 0.57 | 3.04 | (81.3)
+
+Airline only | Three Months Ended March 31, | Percent Change (2)
+(unaudited) (in millions, except per share amounts) | 2024 | 2023 | YoY
+Airline operating revenue | 632.5 | 649.7 | (2.6)
+Airline operating expense | 608.3 | 552.1 | 10.2
+Airline operating income | 24.2 | 97.6 | (75.2)
+Airline income before income taxes | 12.5 | 78.9 | (84.2)
+Airline net income (1)(3) | 11.4 | 59.9 | (81.0)
+Airline special charges (4) | 14.9 | — | NM
+Airline net income, excluding special charges (1)(3)(6) | 19.8 | 59.9 | (66.9)
+Airline operating margin, excluding special charges (1)(6) | 6.2 | 15.0 | (8.8)
+Airline diluted earnings per share, excluding special charges (1)(3)(6) | 1.08 | 3.30 | (67.3)
+
+(1) Denotes a non-GAAP financial measure. Refer to the Non-GAAP Presentation section within this document for further information and for calculation of per share figures.
+(2) Except Airline operating margin, excluding special charges, which is percentage point change.
+(3) Refer to the Non-GAAP Presentation section within this document for the income tax effect of non-GAAP adjustments.
+1
+
+(4) In 2024 and 2023, we recognized as special charges the full amount of estimated property damage to Sunseeker Resort due to weather and other insured events less the amount of recognized insurance recoveries through the end of the applicable period. In first quarter 2024, we also recognized aircraft accelerated depreciation as special charges related to our revised fleet plan. We sometimes refer to these amounts as “specials” in this earnings release.
+(5) Adjusted to exclude the impacts of property damage to Sunseeker Resort, net of recoveries, and aircraft accelerated depreciation charges resulting from our revised fleet plan.
+(6) Adjusted to exclude aircraft accelerated depreciation charges recognized as special charges related to our revised fleet plan.
+NM Not meaningful
+* Note that amounts may not recalculate due to rounding
+2
+
+“We finished the quarter with diluted earnings per share, excluding special charges, of 57 cents ,” stated Maurice J. Gallagher, Jr., chairman and CEO of Allegiant Travel Company. “The peak demand environment remained strong throughout the quarter, with TRASM representing the second best first quarter TRASM in company history. Demand trends are holding into the second quarter, and although we expect TRASM to be down from the highs of 2023, we anticipate second quarter TRASM will again be among the best second quarters in company history – particularly impressive given expected growth during the peak month of June of roughly six percent, year-over-year.
+
+“The first quarter marked the first full quarter of operations at Sunseeker Resort. Hats off to the team led by Micah Richins and Jason Shkorupa. The final product is truly amazing and unique to that part of Florida. It will take time to build to financial maturity. We are still in the early stages, but our marketing efforts are now in full swing. Encouragingly, food and beverage surpassed our initial expectations and accounted for nearly half of total Sunseeker revenue during the first quarter. I am excited to see the potential of this property unfold in the coming years.”
+
+“I am happy to report another quarter of near industry-leading operational results,” stated Gregory Anderson, president of Allegiant Travel Company. “The team’s efforts yielded a controllable completion of 99.7 percent. Over the past 18 months we have prioritized operational integrity, and I could not be prouder of Team Allegiant as we continue to achieve record high net promoter scores from our customers.
+
+&quot;While I am pleased with our operational and customer service performance, our first quarter adjusted airline-only operating margin of roughly six percent is disappointing. These lower margins were largely driven by temporary headwinds such as Boeing’s inability to meet its delivery schedule, delayed pricing functionality due to the integration of Navitaire, our new reservations and revenue system, and lower aircraft utilization in our peak demand periods – we are fixing all three of these items. Excluding these headwinds and on a more normalized basis, our adjusted airline operating margin for the first quarter would have been approximately 13 percent.
+
+“On the labor front, I am pleased to announce our flight attendants overwhelmingly voted to ratify their tentative agreement. This new contract will not only provide well-deserved pay increases, but also comes with several quality-of-life improvements. Our pilot contract remains in federal mediation. The Teamsters that represent our pilots appointed a new negotiating team, and I am encouraged by the improved collaboration and progress now being made at the table – getting a deal complete remains a top priority.
+
+“2024 is a transitional year for the company. We expect to have all of our labor agreements finalized. We have a clear path to increasing utilization and improving productivity amongst our work groups. We expect to integrate the MAX aircraft into our fleet in the coming months. We are well on our way to unlocking the full power of our Navitaire reservation system and providing strong opportunities to further increase our ancillary revenues. Achieving these items will return us to our industry leading margins as our airline is one of the best proven models in the business.”
+3
+
+First Quarter 2024 Results and Highlights
+
+• Total operating revenue of $656.4M, up 1.0 percent over the prior year
+• Total fixed fee contracts revenue of $18.9M, up 33.6 percent year-over-year
+
+• Operating income, excluding specials, (1)(2)(3) of $28.5M, yielding an adjusted operating margin of 4.3 percent
+• Airline-only operating income, excluding specials, (1)(5) of $39.1M, yielding an airline-only adjusted operating margin of 6.2 percent
+
+• Income before income tax, excluding specials, (1)(2)(3) of $11.8M, yielding an adjusted pre-tax margin of 1.8 percent
+• Airline-only income before income tax, excluding specials, (1)(5) of $27.5M, yielding an adjusted pre-tax margin of 4.3 percent
+
+• Consolidated EBITDA, excluding specials, (1)(2)(3) of $92.3M, yielding an adjusted EBITDA margin of 14.1 percent
+• Airline-only EBITDA, excluding specials, (1) of $97.0M, an adjusted 15.3 percent margin
+
+• Airline-only operating CASM, excluding fuel and special charges, (4) of 8.87 ¢, up 14.5 percent year-over-year
+• Includes $20.4M in incremental cost related to accrual of pilot retention bonuses
+
+• $34.7M in total cobrand credit card remuneration received from Bank of America, up 23.7 percent from the prior year
+
+• Enrolled 540K new Allways Rewards members during the first quarter bringing total members to 17.9M
+
+• In April, ratified a new five-year agreement with the Transport Workers Union of America, AFL-CIO Local 577 , representing Allegiant&#x27;s flight attendants
+• Agreement includes immediate wage increases as well as certain quality-of-life improvements
+
+• Ranked third on the American Customer Satisfaction Index for Airlines , moving up from spot seven in 2023
+
+(1) Denotes a non-GAAP financial measure. Refer to the Non-GAAP Presentation section within this document for further information and for calculation of per share figures.
+(2) In 2024 and 2023, we recognized as special charges the full amount of estimated property damage to Sunseeker Resort due to weather and other insured events less the amount of recognized insurance recoveries through the end of the applicable period. In first quarter 2024, we also recognized aircraft accelerated depreciation as special charges related to our revised fleet plan.
+(3) Adjusted to exclude the impacts of property damage to Sunseeker Resort, net of recoveries, and aircraft accelerated depreciation charges resulting from our revised fleet plan.
+(4) Adjusted to exclude aircraft accelerated depreciation recognized as special charges related to our revised fleet plan.
+4
+
+Balance Sheet, Cash and Liquidity
+
+• Total available liquidity at March 31, 2024 was $1.1B, which included $853.7M in cash and investments, and $275.0M in undrawn revolving credit facilities
+• $167.8M in cash from operations during the first quarter 2024
+• Total debt at March 31, 2024 was $2.2B
+• Net debt at March 31, 2024 was $1.4B
+• Debt principal payments of $31.5M during the quarter
+• Returned $11.0M in dividends during the quarter
+• Scheduled payment of quarterly dividend in the amount of $0.60 per share on June 3, 2024 to shareholders of record on May 15, 2024
+• Air traffic liability at March 31, 2024 was $432.6M
+
+Airline Capital Expenditures
+
+• First quarter capital expenditures of $122.2M, which included $82.6M for aircraft purchases and inductions, pre-delivery deposits, and other related costs, and $39.6M in other airline capital expenditures
+• First quarter deferred heavy maintenance expenditures were $18.1M
+
+Sunseeker Resort Charlotte Harbor
+
+• Reported total operating revenues of $23.9M during its first quarter of operation
+• First quarter occupancy was roughly 40 percent with an average daily rate of $330 per night
+
+5
+
+Guidance, subject to revision
+Second quarter 2024 airline-only guidance
+System ASMs - year over year change | ~(1.0%)
+Scheduled service ASMs - year over year change | ~(1.0%)
+Fuel cost per gallon | 2.90
+Operating margin | 7.0% to 9.0%
+Airline-only earnings per share, excluding special charges | $1.25 - $1.75
+Second quarter 2024 consolidated guidance
+Consolidated earnings per share, excluding special charges | $0.50 - $1.00
+Full-year 2024 airline-only guidance
+System ASMs - year over year change | 2.0% to 4.0%
+Scheduled service ASMs - year over year change | 2.0% to 4.0%
+Interest expense (millions) | $135 to $145
+Capitalized interest (1) (millions) | ($40) to ($50)
+Interest income (millions) | $35 to $45
+Airline full-year CAPEX
+Aircraft, engines, induction costs, and pre-delivery deposits (2) (millions) | $230 to $250
+Capitalized deferred heavy maintenance (millions) | $80 to $90
+Other airline capital expenditures (millions) | $160 to $170
+Recurring principal payments (millions) | $135 to $145
+
+(1) Includes capitalized interest related to pre-delivery deposits on new aircraft.
+(2) Excludes capitalized interest related to pre-delivery deposits on new aircraft. Estimated capital expenditures are based on management&#x27;s best estimate around aircraft deliveries, which differs from contractual obligations.
+
+6
+
+Full-year 2024 Sunseeker guidance
+EBITDA (millions) | ~(15)
+Depreciation expense (millions) | ~$25
+Interest expense (millions) | ~$20
+Occupancy rate | ~45%
+Average daily rate | ~$320
+
+7
+
+Aircraft Fleet Plan by End of Period
+
+Aircraft - (seats per AC) | 2Q24 | YE24
+737-8200 (190 seats) | — | 6
+A320 (177 seats) | 17 | 11
+A320 (180-186 seats) | 75 | 75
+A319 (156 seats) | 34 | 34
+Total | 126 | 126
+
+The table above is provided based on the company’s current plans and is subject to change. The numbers exclude aircraft expected to be delivered during 2024 but will not be placed into revenue service until 2025.
+
+The above plan is management&#x27;s best estimate and differs from our contractual obligations.
+8
+
+Allegiant Travel Company will host a conference call with analysts at 12:30 p.m. ET Tuesday, May 7, 2024 to discuss its first quarter 2024 financial results. A live broadcast of the conference call will be available via the Company’s Investor Relations website homepage at http://ir.allegiantair.com . The webcast will also be archived in the “Events &amp; Presentations” section of the website.
+
+Allegiant Travel Company
+Las Vegas-based Allegiant (NASDAQ: ALGT) is an integrated travel company with an airline at its heart, focused on connecting customers with the people, places and experiences that matter most. Since 1999, Allegiant Air has linked travelers in underserved cities to world-class vacation destinations with all-nonstop flights and industry-low average fares. Today, Allegiant serves communities across the nation, with base airfares less than half the cost of the average domestic round trip ticket. For more information, visit us at Allegiant.com. Media information, including photos, is available at http://gofly.us/iiFa303wrtF.
+
+Media Inquiries: mediarelations@allegiantair.com
+
+Investor Inquiries: ir@allegiantair.com
+
+Under the safe harbor provisions of the Private Securities Litigation Reform Act of 1995, statements in this press release that are not historical facts are forward-looking statements. These forward-looking statements are only estimates or predictions based on our management&#x27;s beliefs and assumptions and on information currently available to our management. Forward-looking statements include our statements regarding future airline and Sunseeker Resort operations, revenue, expenses and earnings, available seat mile growth, expected capital expenditures, the cost of fuel, the timing of aircraft acquisitions and retirements, the number of contracted aircraft to be placed in service in the future, our ability to consummate announced aircraft transactions, as well as other information concerning future results of operations, business strategies, financing plans, industry environment and potential growth opportunities. Forward-looking statements include all statements that are not historical facts and can be identified by the use of forward-looking terminology such as the words &quot;believe,&quot; &quot;expect,&quot; “guidance,” &quot;anticipate,&quot; &quot;intend,&quot; &quot;plan,&quot; &quot;estimate&quot;, “project”, “hope” or similar expressions.
+
+Forward-looking statements involve risks, uncertainties and assumptions. Actual results may differ materially from those expressed in the forward-looking statements. Important risk factors that could cause our results to differ materially from those expressed in the forward-looking statements generally may be found in our periodic reports filed with the Securities and Exchange Commission at www.sec.gov. These risk factors include, without limitation, the impact of regulatory reviews of Boeing on its aircraft delivery schedule, an accident involving, or problems with, our aircraft, public perception of our safety, our reliance on our automated systems, our reliance on Boeing and other third parties to deliver aircraft under contract to us on a timely basis, risk of breach of security of personal data, volatility of fuel costs, labor issues and costs, the ability to obtain regulatory approvals as needed , the effect of economic conditions on leisure travel, debt covenants and balances, the impact of government regulations on the airline industry, the ability to finance aircraft to be acquired, the ability to obtain necessary government approvals to implement the announced alliance with Viva Aerobus and to otherwise prepare to offer international service, terrorist attacks, risks inherent to airlines, our competitive environment, our reliance on third parties who provide facilities or services to us, the impact of the possible loss of key personnel, economic and other conditions in markets in which we operate, the ability to successfully operate Sunseeker Resort, increases in maintenance costs and availability of outside maintenance contractors to perform needed work on our aircraft on a timely basis and at acceptable rates, cyclical and seasonal fluctuations in our operating results, and the perceived acceptability of our environmental, social and governance efforts.
+
+Any forward-looking statements are based on information available to us today and we undertake no obligation to update publicly any forward-looking statements, whether as a result of future events, new information or otherwise.
+
+Detailed financial information follows:
+9
+
+Allegiant Travel Company
+Consolidated Statements of Income
+(in thousands, except per share amounts)
+(Unaudited)
+
+Three Months Ended March 31, | Percent Change
+2024 | 2023 | YoY
+OPERATING REVENUES:
+Passenger | 579,936 | 609,277 | (4.8)
+Third party products | 33,399 | 26,037 | 28.3
+Fixed fee contracts | 18,861 | 14,117 | 33.6
+Resort and other | 24,210 | 256 | NM
+Total operating revenues | 656,406 | 649,687 | 1.0
+OPERATING EXPENSES:
+Salaries and benefits | 213,327 | 159,623 | 33.6
+Aircraft fuel | 170,087 | 189,546 | (10.3)
+Station operations | 66,468 | 61,520 | 8.0
+Depreciation and amortization | 63,844 | 54,680 | 16.8
+Sales and marketing | 30,419 | 26,928 | 13.0
+Maintenance and repairs | 30,278 | 26,442 | 14.5
+Aircraft lease rentals | 5,985 | 7,092 | (15.6)
+Other | 47,451 | 30,643 | 54.9
+Special charges, net of recoveries | 13,099 | (1,612) | NM
+Total operating expenses | 640,958 | 554,862 | 15.5
+OPERATING INCOME | 15,448 | 94,825 | (83.7)
+OTHER (INCOME) EXPENSES:
+Interest expense | 40,160 | 35,708 | 12.5
+Capitalized interest | (11,185) | (5,180) | 115.9
+Interest income | (12,241) | (10,128) | 20.9
+Other, net | 51 | 7 | NM
+Total other expenses | 16,785 | 20,407 | (17.7)
+INCOME (LOSS) BEFORE INCOME TAXES | (1,337) | 74,418 | NM
+INCOME TAX PROVISION (BENEFIT) | (418) | 18,269 | NM
+NET INCOME (LOSS) | (919) | 56,149 | NM
+Earnings (loss) per share to common shareholders:
+Basic | ($0.07) | $3.09 | NM
+Diluted | ($0.07) | $3.09 | NM
+Weighted average shares outstanding used in computing earnings per share attributable to common shareholders (1) :
+Basic | 17,664 | 17,766 | (0.6)
+Diluted | 17,664 | 17,769 | (0.6)
+
+(1) The Company&#x27;s unvested restricted stock awards are considered participating securities as they receive non-forfeitable rights to cash dividends at the same rate as common stock. The basic and diluted earnings per share calculations for the periods presented reflect the two-class method mandated by ASC Topic 260, &quot;Earnings Per Share.&quot; The two-class method adjusts both the net income and the shares used in the calculation. Application of the two-class method did not have a significant impact on the basic and diluted earnings per share for the periods presented.
+NM Not meaningful
+
+10
+
+Allegiant Travel Company
+Operating Revenues and Expenses by Segment
+(in thousands)
+(Unaudited)
+
+Three Months Ended March 31, 2024 | Three Months Ended March 31, 2023
+Airline | Sunseeker | Consolidated | Airline | Sunseeker | Consolidated
+OPERATING REVENUES:
+Passenger | 579,936 | — | 579,936 | 609,277 | — | 609,277
+Third party products | 33,399 | — | 33,399 | 26,037 | — | 26,037
+Fixed fee contracts | 18,861 | — | 18,861 | 14,117 | — | 14,117
+Resort and other | 323 | 23,887 | 24,210 | 251 | 5 | 256
+Total operating revenues | 632,519 | 23,887 | 656,406 | 649,682 | 5 | 649,687
+OPERATING EXPENSES:
+Salaries and benefits | 199,508 | 13,819 | 213,327 | 157,521 | 2,102 | 159,623
+Aircraft fuel | 170,087 | — | 170,087 | 189,546 | — | 189,546
+Station operations | 66,468 | — | 66,468 | 61,520 | — | 61,520
+Depreciation and amortization | 57,868 | 5,976 | 63,844 | 54,622 | 58 | 54,680
+Sales and marketing | 28,878 | 1,541 | 30,419 | 26,640 | 288 | 26,928
+Maintenance and repairs | 30,278 | — | 30,278 | 26,442 | — | 26,442
+Aircraft lease rentals | 5,985 | — | 5,985 | 7,092 | — | 7,092
+Other | 34,315 | 13,136 | 47,451 | 28,711 | 1,932 | 30,643
+Special charges, net of recoveries | 14,915 | (1,816) | 13,099 | 14 | (1,626) | (1,612)
+Total operating expenses | 608,302 | 32,656 | 640,958 | 552,108 | 2,754 | 554,862
+OPERATING INCOME (LOSS) | 24,217 | (8,769) | 15,448 | 97,574 | (2,749) | 94,825
+
+11
+
+Allegiant Travel Company
+Airline Operating Statistics
+(Unaudited)
+
+Three Months Ended March 31, | Percent Change (1)
+2024 | 2023 | YoY
+AIRLINE OPERATING STATISTICS
+Total system statistics:
+Passengers | 4,104,860 | 4,148,453 | (1.1)
+Available seat miles (ASMs) (thousands) | <mark id="c_algt-2024q1-2024-05-07/capacity_offered">4,771,971</mark> | 4,677,622 | 2.0
+Airline operating expense per ASM (CASM) (cents) | 12.75 | ¢ | 11.80 | ¢ | 8.1
+Fuel expense per ASM (cents) | 3.56 | ¢ | 4.05 | ¢ | (12.1)
+Airline operating CASM, excluding fuel (cents) | 9.18 | ¢ | 7.75 | ¢ | 18.5
+Departures | 29,225 | 29,145 | 0.3
+Block hours | 72,632 | 71,790 | 1.2
+Average stage length (miles) | 919 | 908 | 1.2
+Average number of operating aircraft during period | 125.8 | 122.7 | 2.5
+Average block hours per aircraft per day | 6.3 | 6.5 | (3.1)
+Full-time equivalent employees at end of period | 5,951 | 5,318 | 11.9
+Fuel gallons consumed (thousands) | 56,224 | 55,434 | 1.4
+ASMs per gallon of fuel | 84.9 | 84.4 | 0.6
+Average fuel cost per gallon | 3.03 | 3.42 | (11.4)
+Scheduled service statistics:
+Passengers | 4,069,519 | 4,122,196 | (1.3)
+Revenue passenger miles (RPMs) (thousands) | <mark id="c_algt-2024q1-2024-05-07/traffic">3,883,810</mark> | 3,925,362 | (1.1)
+Available seat miles (ASMs) (thousands) | 4,636,922 | 4,573,766 | 1.4
+Load factor | 83.8 | 85.8 | (2.0)
+Departures | 28,177 | 28,273 | (0.3)
+Block hours | 70,365 | 70,009 | 0.5
+Average seats per departure | 177.5 | 176.0 | 0.9
+Yield (cents) (2) | 7.86 | ¢ | 8.29 | ¢ | (5.2)
+Total passenger revenue per ASM (TRASM) (cents) (3) | 13.23 | ¢ | 13.89 | ¢ | (4.8)
+Average fare - scheduled service (4) | 74.98 | 78.93 | (5.0)
+Average fare - air-related charges (4) | 67.52 | 68.87 | (2.0)
+Average fare - third party products | 8.21 | 6.32 | 29.9
+Average fare - total | 150.71 | 154.12 | (2.2)
+Average stage length (miles) | 926 | 915 | 1.2
+Fuel gallons consumed (thousands) | 54,566 | 54,145 | 0.8
+Average fuel cost per gallon | 3.01 | 3.42 | (12.0)
+Percent of sales through website during period | 96.5 | 95.6 | 0.9
+Other data:
+Rental car days sold | 357,944 | 354,426 | 1.0
+Hotel room nights sold | 61,294 | 68,939 | (11.1)
+
+(1) Except load factor and percent of sales through website, which is percentage point change.
+(2) Defined as scheduled service revenue divided by revenue passenger miles.
+(3) Various components of this measurement do not have a direct correlation to ASMs. These figures are provided on a per ASM basis to facilitate comparison with airlines reporting revenues on a per ASM basis.
+(4) Reflects division of passenger revenue between scheduled service and air-related charges in Company&#x27;s booking path.
+12
+
+Summary Balance Sheet
+
+Unaudited (millions) | March 31, 2024 (unaudited) | December 31, 2023 | Percent Change
+Unrestricted cash and investments
+Cash and cash equivalents | 193.4 | 143.3 | 35.0
+Short-term investments | 616.5 | 671.4 | (8.2)
+Long-term investments | 43.8 | 56.0 | (21.8)
+Total unrestricted cash and investments | 853.7 | 870.7 | (2.0)
+Debt
+Current maturities of long-term debt and finance lease obligations, net of related costs | 459.2 | 439.9 | 4.4
+Long-term debt and finance lease obligations, net of current maturities and related costs | 1,789.6 | 1,819.7 | (1.7)
+Total debt | 2,248.8 | 2,259.6 | (0.5)
+Debt, net of unrestricted cash and investments | 1,395.1 | 1,388.9 | 0.4
+Total Allegiant Travel Company shareholders’ equity | 1,322.2 | 1,328.6 | (0.5)
+
+EPS Calculation
+
+The following table sets forth the computation of net income per share, on a basic and diluted basis, for the periods indicated (share count and dollar amounts other than per-share amounts in table are in thousands):
+
+Three Months Ended March 31,
+2024 | 2023
+Basic:
+Net income (loss) | (919) | 56,149
+Less income allocated to participating securities | (354) | (1,254)
+Net income (loss) attributable to common stock | (1,273) | 54,895
+Earnings (loss) per share, basic | (0.07) | 3.09
+Weighted-average shares outstanding | 17,664 | 17,766
+Diluted:
+Net income (loss) | (919) | 56,149
+Less income allocated to participating securities | (354) | (1,254)
+Net income (loss) attributable to common stock | (1,273) | 54,895
+Earnings (loss) per share, diluted | (0.07) | 3.09
+Weighted-average shares outstanding (1) | 17,664 | 17,766
+Dilutive effect of restricted stock | — | 104
+Adjusted weighted-average shares outstanding under treasury stock method | 17,664 | 17,870
+Participating securities excluded under two-class method | — | (101)
+Adjusted weighted-average shares outstanding under two-class method | 17,664 | 17,769
+
+(1) Dilutive effect of common stock equivalents excluded from the diluted per share calculation is not material.
+13
+
+Appendix A
+Non-GAAP Presentation
+Three Months Ended March 31, 2024
+(Unaudited)
+
+Airline operating expense, airline income before income taxes, airline net income, and airline diluted earnings per share all eliminate the effects of non-airline activity as such activity is not reflective of airline operating performance. We also present these airline-only metrics excluding special charges related to aircraft accelerated depreciation on early retirement of certain airframes. Management believes the exclusion of these special charges enhances comparability of financial information between periods. Airline earnings before interest, taxes, depreciation and amortization (&quot;Airline EBITDA&quot;) eliminates the effects of non-airline operating activity and other items. As such, all of these are non-GAAP financial measures. We believe the presentation of these measures is relevant and useful for investors because it allows them to better gauge the performance of the airline and to compare our results to other airlines.
+
+We also present both operating expense and CASM excluding aircraft fuel expense as fuel price volatility impacts the comparability of year over year financial performance. We believe the adjustment for fuel expense allows investors to better understand our non-fuel costs and related performance.
+
+We present consolidated operating income (loss), EBITDA, and diluted earnings (loss) per share excluding Sunseeker special charges, net of recoveries, and airline special charges, to exclude the impact of losses and insurance recoveries incurred primarily as the result of hurricanes and other insured events at Sunseeker and to exclude aircraft accelerated depreciation on early retirements of certain airframes. Management believes these measures enhance comparability of financial information between periods.
+
+Consolidated EBITDA, Consolidated EBITDA excluding special charges, and Airline EBITDA excluding special charges, as presented in this press release, are supplemental measures of our performance that are not required by, or presented in accordance with, accounting principles generally accepted in the United States (“GAAP”). These are not measurements of our financial performance under GAAP and should not be considered in isolation or as an alternative to net income or any other performance measures derived in accordance with GAAP or as an alternative to cash flows from operating activities as a measure of our liquidity.
+
+We define “EBITDA” as earnings before interest, taxes, depreciation and amortization. We also adjust EBITDA within this release to exclude non-airline activity and special charges. We caution investors that amounts presented in accordance with this definition may not be comparable to similar measures disclosed by other issuers, because not all issuers and analysts calculate EBITDA in the same manner.
+
+We use EBITDA and Airline EBITDA to evaluate our operating performance and liquidity, and these are among the primary measures used by management for planning and forecasting of future periods. We believe these presentations of EBITDA are relevant and useful for investors because they allow investors to view results in a manner similar to the method used by management and make it easier to compare our results with other companies that have different financing and capital structures. EBITDA has important limitations as an analytical tool. These limitations include the following:
+
+• EBITDA does not reflect our capital expenditures, future requirements for capital expenditures or contractual commitments to purchase capital equipment;
+• EBITDA does not reflect interest expense or the cash requirements necessary to service principal or interest payments on our debt;
+• although depreciation and amortization are non-cash charges, the assets that we currently depreciate and amortize will likely have to be replaced in the future, and EBITDA does not reflect the cash required to fund such replacements; and
+• other companies in our industry may calculate EBITDA differently than we do, limiting its usefulness as a comparative measure.
+
+Presented below is a quantitative reconciliation of these adjusted numbers to the most directly comparable GAAP financial performance measure.
+
+The SEC has adopted rules (Regulation G) regulating the use of non-GAAP financial measures. Because of our use of non-GAAP financial measures in this press release to supplement our consolidated financial statements presented on a GAAP basis, Regulation G requires us to include in this press release a presentation of the most directly comparable GAAP measure, which is operating revenue, operating expenses, operating income, income (loss) before income taxes, net income (loss), and net income (loss) per share and a reconciliation of the non-GAAP measures to the most comparable GAAP measure. Our utilization of non-GAAP measurements is not meant to be considered in isolation or as a substitute for operating expenses, income (loss) before income taxes, net income (loss), earnings (loss) per share, or other measures of financial performance prepared in accordance with GAAP. Our use of these non-GAAP measures may not be comparable to similarly titled measures employed by other companies in the airline and travel industry. The reconciliation of each of these measures to the most comparable GAAP measure for the periods is indicated below.
+
+14
+
+Reconciliation of Non-GAAP Financial Measures
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of net income and earnings per share excluding special charges net of recoveries (millions except share and per share amounts)
+Net income (loss) as reported (GAAP) | (0.9) | 56.1
+Special charges (2) | 13.1 | (1.6)
+Income tax effect of adjustments | (1.8) | 0.8
+Net income excluding special charges net of recoveries (1)(3) | 10.4 | 55.3
+Net income allocated to participating securities | (0.4) | (1.2)
+Net income attributable to common stock excluding special charges net of recoveries (1)(3) | 10.0 | 54.1
+Diluted shares used for computation (GAAP) (thousands) | 17,664 | 17,769
+Diluted shares used for computation - excluding special charges net of recoveries (thousands) | 17,669 | 17,769
+Diluted earnings (loss) per share as reported (GAAP) | (0.07) | 3.09
+Diluted earnings per share excluding special charges net of recoveries (1)(3) | 0.57 | 3.04
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of airline net income excluding special charges and airline earnings per share excluding special charges (millions except share and per share amounts)
+Net income (loss) as reported (GAAP) | (0.9) | 56.1
+Non-airline loss before taxes | 13.9 | 4.4
+Airline special charges (2) | 14.9 | —
+Income tax effect of adjustments | (8.1) | (0.6)
+Airline net income, excluding special charges (1)(4) | 19.8 | 59.9
+Airline net (income) allocated to participating securities excluding special charges | (0.7) | (1.3)
+Airline net income attributable to common stock excluding special charges (1)(4) | 19.1 | 58.6
+Diluted shares used for computation (GAAP) (thousands) | 17,664 | 17,769
+Diluted shares used for computation - airline only excluding special charges (thousands) | 17,669 | 17,769
+Diluted earnings (loss) per share as reported (GAAP) | (0.07) | 3.09
+Diluted airline earnings per share excluding special charges (1)(4) | 1.08 | 3.30
+
+15
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of airline operating expense, operating income, and income before income taxes excluding special charges (millions)
+Operating expense as reported (GAAP) | 641.0 | 554.9
+Non-airline operating expense | 32.7 | 2.8
+Airline operating expense | 608.3 | 552.1
+Airline special charges (2) | 14.9 | —
+Airline operating expense, excluding special charges (1)(4) | 593.4 | 552.1
+Operating income as reported (GAAP) | 15.4 | 94.8
+Non-airline operating loss | 8.8 | 2.8
+Airline special charges (2) | 14.9 | —
+Airline operating income, excluding special charges (1)(4) | 39.1 | 97.6
+Airline operating margin, excluding special charges (4) | 6.2 | 15.0
+Income (loss) before income taxes as reported (GAAP) | (1.3) | 74.4
+Non-airline loss before income taxes | 13.9 | 4.4
+Airline special charges (2) | 14.9 | —
+Airline income before income taxes, excluding special charges (1)(4) | 27.5 | 78.8
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of Airline net income (millions)
+Net income (loss) as reported (GAAP) | (0.9) | 56.1
+Non-airline loss before taxes | 13.9 | 4.4
+Income tax effect of adjustments | (1.6) | (0.6)
+Airline net income (1) | 11.4 | 59.9
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of operating income excluding special charges (millions)
+Operating income as reported (GAAP) | 15.4 | 94.8
+Sunseeker special charges, net of recoveries (2) | (1.8) | (1.6)
+Airline special charges (2) | 14.9 | —
+Operating income, excluding special charges (1)(3) | 28.5 | 93.2
+
+16
+
+Three Months Ended March 31,
+2024 | 2023
+Reconciliation of airline operating CASM excluding fuel and special charges (millions)
+Consolidated operating expense (GAAP) | 641.0 | 554.9
+Less fuel expense | 170.1 | 189.5
+Less non-airline operating expense | 32.7 | 2.8
+Less airline special charges (2) | 14.9 | —
+Total airline operating expense less fuel and airline special charges (1)(4) | 423.3 | 362.6
+System available seat miles (millions) | 4,772.0 | 4,677.6
+Cost per available seat mile (cents) | 13.43 | 11.86
+Airline-only cost per available seat mile (cents) | 12.75 | 11.80
+Airline-only cost per available seat mile excluding fuel and airline special charges (cents) (4) | 8.87 | 7.75
+
+Three Months Ended March 31,
+2024 | 2023
+Consolidated EBITDA and Consolidated EBITDA, excluding special charges(millions)
+Net income (loss) as reported (GAAP) | (0.9) | 56.1
+Interest expense, net | 16.7 | 20.4
+Income tax expense (benefit) | (0.4) | 18.3
+Depreciation and amortization | 63.8 | 54.7
+Consolidated EBITDA (1) | 79.2 | 149.5
+Special charges, net of recoveries (2) | 13.1 | (1.6)
+Consolidated EBITDA, excluding special charges (1)(3) | 92.3 | 147.9
+Airline EBITDA, excluding special charges (millions)
+Income (loss) before taxes as reported (GAAP) | (1.3) | 74.4
+Non-airline loss before taxes | 13.9 | 4.4
+Airline special charges (2) | 14.9 | —
+Airline income before taxes, excluding special charges (1)(4) | 27.5 | 78.8
+Airline interest expense, net | 11.6 | 18.8
+Airline depreciation and amortization | 57.9 | 54.6
+Airline EBITDA, excluding special charges (1)(4) | 97.0 | 152.2
+
+(1) Denotes non-GAAP figure.
+(2) In 2024 and 2023, we recognized as special charges the full amount of estimated property damage to Sunseeker Resort due to weather and other insured events less the amount of recognized insurance recoveries through the end of the applicable period. Beginning in third quarter 2023, we also recognized aircraft accelerated depreciation as special charges related to our revised fleet plan.
+(3) Adjusted to exclude the impacts of property damage to Sunseeker Resort, net of recoveries, and aircraft accelerated depreciation charges resulting from our revised fleet plan.
+(4) Adjusted to exclude aircraft accelerated depreciation recognized as special charges related to our revised fleet plan.
+* Note that amounts may not recalculate due to rounding
+
+17</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

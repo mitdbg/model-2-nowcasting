@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Digital Corp.: A data-center owner&#x27;s quarterly earnings release, period ending December 2022 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=02e8ce4-1796361218"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .findbar .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .flist .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .flist .grp a:hover { color: var(--accent); }
+  .hero { margin: 4px 0 22px; padding: 18px 0 16px; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+  .hero .findbar { margin: 0 auto; max-width: 860px; justify-content: center; }
+  .hero .findbar .find { flex: 1 1 420px; max-width: 640px; }
+  .hero .findbar .find input[type=search] { font-size: 18px; padding: 10px 14px; }
+  .hero .lead { text-align: center; max-width: 80ch; margin: 12px auto 0; font-size: 15px; color: var(--muted); }
+  .featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px 22px;
+              margin: 6px 0 26px; }
+  .featured article { border-top: 2px solid var(--fg); padding: 8px 0 4px; min-width: 0; }
+  .featured .why { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+  .featured h3 { font-size: 16px; margin: 0 0 2px; line-height: 1.25; } .featured h3 a { color: inherit; }
+  .featured .sec { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+  .featured .num { font-size: 22px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .featured .what { font-size: 13px; margin: 3px 0 0; }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Economic Entities</a><a href="overview.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<details class="world"><summary class="run" title="This world; the menu lists the latest real world and the latest made-up world">Real world · us-2026-11h <span aria-hidden="true">▾</span></summary><div class="menu"><span class="here">Real world · us-2026-11h <span class="key">viewing</span></span><a href='../index.html'>Made-up world · World 2026112801</a></div></details></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Applied Digital Corp.: A data-center owner&#x27;s quarterly earnings release, period ending December 2022</h1><div class="wkv"><div class="k">Source</div><div>Applied Digital Corp.: A data-center owner&#x27;s quarterly earnings release, period ending December 2022</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_apld/c_apld-2022q4-2023-01-09.txt</div><div class="k">Fetched from</div><div><a href="https://www.sec.gov/Archives/edgar/data/1144879/000114487923000022/apldq22023earningsreleaseu.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1144879/000114487923000022/apldq22023earningsreleaseu.htm</a></div><div class="k">Retrieved</div><div>2026-12-04 04:07:06 UTC</div><div class="k">Fingerprint</div><div><code>9b70ab9d99b207819feac0640ac197566eded4211c5d5d3a85ded0af103234a4</code></div><div class="k">Size</div><div>25,579 bytes</div><div class="k">The file</div><div><a href="sources/c_apld-2022q4-2023-01-09.txt" target="_blank" rel="noopener">c_apld-2022q4-2023-01-09.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_apld-2022q4-2023-01-09/stated_capacity">Data-center capacity in operation at the quarter&#x27;s end (megawatts): 100MW</a> <span class="key">→ stated capacity of Applied Digital Corp., end of 2022-11</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+apldq22023earningsreleaseu.htm
+EX-99.1
+
+Document
+
+Applied Digital Reports Fiscal Second Quarter 2023 Financial Results and Provides an Operational Update
+• Generated Sequential Revenue Growth of 78%
+
+DALLAS, TX – January 9, 2023 -- Applied Digital Corporation (Nasdaq: APLD) (&quot;Applied Digital&quot; or the &quot;Company&quot;) , a designer, builder and operator of next-generation digital infrastructure that is designed for High Performance Computing (“HPC”) applications, today reported financial results for the fiscal second quarter of 2023 ended November 30, 2022. The Company also provided an operational update and outlook.
+
+Recent Operational and Financial Highlights
+• Fiscal second quarter 2023 revenue of $12.3 million
+• Fiscal second quarter 2023 adjusted EBITDA of $(2.1) million
+• 100-Megawatt (“MW”) facility in Jamestown, North Dakota operated at full capacity during the quarter
+• Changed name to “Applied Digital Corporation” through successful shareholder vote on November 10, 2022, reflecting the Company’s broad services and offerings for HPC applications
+• Signed first two non-cryptocurrency customers for HPC applications at Jamestown, North Dakota, for machine learning and Web3 applications
+• Launched an independent fund of up to $100 million targeting distressed cryptocurrency asset acquisitions in a 50/50 joint venture with GMR Limited to be managed by a newly formed entity, “Highland Digital”
+• Continued buildout of second and third co-hosting facilities in Ellendale, North Dakota and Garden City, Texas with Ellendale expected to be energized by end of fiscal third quarter and Garden City expected to be energized pending final regulatory approval
+
+Management Commentary
+“Our fiscal second quarter was characterized by growth and adaptability, as we operated our Jamestown facility at full capacity for the entirety of the quarter while simultaneously growing our non-cryptocurrency opportunity set,” said Applied Digital Chairman and CEO Wes Cummins. “Following our corporate name change, we secured our first two non-cryptocurrency customers, one of which will be hosted in a new 5MW specialized processing center.
+
+“In parallel with our newer strategic objectives, we continued to progress our next two datacenters, Garden City and Ellendale, both of which we anticipate to begin energizing by the end of February. Once fully online, we will have nearly 500MW of hosting capacity that we expect will put us at an annualized adjusted EBITDA run rate of approximately $100 million. The fact that we are accomplishing this in one of the most challenging cryptocurrency market cycles is a testament to our differentiated business model and operational execution.
+
+“We look forward to continuing to deliver for our existing cryptocurrency customers and further buildout of our broader HPC hosting capabilities where we are in active discussions with additional customers. Demand for our services from both customer sets remains robust, which validates our position as a financially strong and leading digital infrastructure provider.”
+
+Jamestown, North Dakota Facility Update (100MW)
+Applied Digital’s first facility is in Jamestown, North Dakota with capacity of 100MW. The entire 100MW of capacity has been fully contracted on multi-year contracts, providing revenue visibility for the Company. Additionally, the facility is powered through a five-year Energy Services Agreement (ESA) with a local utility, providing visibility into the cost structure as a stable pricing mechanism for energy costs has been negotiated. Jamestown operated at full capacity throughout the quarter.
+
+Garden City, Texas Facility Update (200MW)
+Applied Digital’s second facility is in Garden City, Texas, planned for capacity of 200MW and is co-located with a wind farm. Construction of the facility is complete and miners are actively being installed. The Company has received regulatory approval for this site and is finalizing technical details with the utility provider and energy partner. The site is currently expected to energize before the end of February.
+
+Ellendale, North Dakota Facility Update (180MW)
+Applied Digital’s third co-hosting facility is in Ellendale, North Dakota with planned capacity of 180MW. The site is close to significant wind power capacity and is at a different location than the Company&#x27;s Jamestown facility. The Company entered into a five-year ESA with a utility partner and broke ground on the site on September 8, 2022. Concrete has been successfully poured, ahead of the prohibitively cold winter weather, and the Company is actively constructing buildings with energization expected before the end of February.
+
+HPC Customer Update
+On December 14, 2022, Applied Digital announced groundbreaking of a 5MW specialized processing center in Jamestown, North Dakota, adjacent to its existing 100MW facility. The new building, planned for energization in the first calendar quarter of 2023, will host a new HPC customer for a machine learning application. Additionally, the Company recently retrofitted a small portion of its existing 100MW facility to host a Web3 application for a second HPC customer.
+
+The Company’s next-generation datacenters are ideal hosting sites for HPC applications that can offer lower cost, high compute power solutions compared to traditional datacenters that are typically higher cost with ultra-low latency. Applied Digital is in active discussions with additional non-cryptocurrency customers as it continues to build out its broader HPC capabilities.
+
+Financial Results for Fiscal Second Quarter 2023 Ended November 30, 2022
+Note: Applied Digital did not have operations in the prior year comparable period and thus no comparative analysis is included.
+
+Revenues in the fiscal second quarter 2023 were $12.3 million. Hosting revenues were generated entirely from the Company’s first hosting facility in Jamestown, North Dakota. The Jamestown facility operated at full capacity during the quarter.
+
+Cost of revenues in the fiscal second quarter 2023 was $11.8 million, consisting of approximately $10.3 million of energy costs, $900,000 of depreciation and amortization expense, and $700,000 of personnel expenses for employees directly working at the Jamestown hosting facility.
+
+Adjusted Gross Profit, a non-GAAP measure, for the fiscal second quarter of 2023 was $1.5 million, or 12% of revenue. Gross profit was negatively impacted in the quarter by billing adjustments related to the Jamestown site being partially offline in the prior quarter.
+
+Operating expenses for the fiscal second quarter of 2023 were $27.2 million, which included $21.8 million in stock-based compensation, $4.7 million in other selling, general and administrative costs and $700,000 of depreciation and amortization expenses not attributable to cost of sales. Stock-based compensation during the quarter was elevated as the Company had a registration statement declared effective during the quarter related to the potential resale of previously awarded restricted stock and restricted stock units (RSUs), which required a catch-up of recording these expenses. In addition to multiple quarters of expense being recognized in a single quarter, the value of the RSUs in many cases were significantly higher compared to the recent share price.
+
+Adjusted net loss from continuing operations for the fiscal second quarter of 2023 was $3.8 million, or $(0.04) per basic share, based on a weighted average share count during the quarter of 93.4 million.
+
+Net loss attributable to Applied Digital for the fiscal second quarter of 2023 was $26.6 million, or $(0.29) per basic and diluted share, based on a weighted average share count during the quarter of 93.4 million
+
+Adjusted EBITDA, a non-GAAP measure, for the fiscal second quarter of 2023 was a loss of $(2.1) million.
+
+Applied Digital ended the fiscal second quarter 2023 with cash and cash equivalents of $18.1 million and $20.5 million in debt outstanding.
+
+Conference Call
+Applied Digital will host a conference call today, January 9, 2023 at 5:00 p.m. Eastern Time (2:00 p.m. Pacific Time) to discuss these results. A question-and-answer session will follow management’s presentation.
+
+To participate, please dial the appropriate number at least ten minutes prior to the start time and ask for the Applied Digital conference call.
+
+U.S. dial-in number: 1-877-407-0792
+International number: 1-201-689-8263
+Conference ID: 13735048
+
+The conference call will broadcast live and be available for replay here .
+
+A replay of the call will be available after 8:00 p.m. Eastern time today through January 23, 2023.
+
+Toll-free replay number: 1-844-512-2921
+International replay number: 1-412-317-6671
+Conference ID: 13735048
+
+About Applied Digital
+Applied Digital Corporation (Nasdaq: APLD) designs, develops and operates next-generation datacenters across North America to provide digital infrastructure solutions to the rapidly growing high performance
+
+computing (HPC) industry. Find more information at www.applieddigital.com. Follow us on Twitter at @APLDdigital. 
+
+Forward-Looking Statements
+This release contains &quot;forward-looking statements&quot; as defined in the Private Securities Litigation Reform Act of 1995 regarding, among other things, future operating and financial performance, product development, market position, business strategy and objectives. These statements use words, and variations of words, such as &quot;continue,&quot; &quot;build,&quot; &quot;future,&quot; &quot;increase,&quot; &quot;drive,&quot; &quot;believe,&quot; &quot;look,&quot; &quot;ahead,&quot; &quot;confident,&quot; &quot;deliver,&quot; &quot;outlook,&quot; &quot;expect,&quot; and &quot;predict.&quot; Other examples of forward-looking statements may include, but are not limited to, (i) statements of Company plans and objectives, including our evolving business model, or estimates or predictions of actions by suppliers, (ii) statements of future economic performance, and (iii) statements of assumptions underlying other statements and statements about the Company or its business. You are cautioned not to rely on these forward-looking statements. These statements are based on current expectations of future events and thus are inherently subject to uncertainty. If underlying assumptions prove inaccurate or known or unknown risks or uncertainties materialize, actual results could vary materially from the Company&#x27;s expectations and projections. These risks, uncertainties, and other factors include: decline in demand for our products and services; the volatility of the crypto asset industry; the inability to comply with developments and changes in regulation; cash flow and access to capital; and maintenance of third party relationships. Information in this release is as of the dates and time periods indicated herein, and the Company does not undertake to update any of the information contained in these materials, except as required by law.
+
+APPLIED DIGITAL CORPORATION AND SUBSIDIARIES
+Condensed Consolidated Balance Sheets (Unaudited)
+(In thousands, except number of shares and par value data)
+
+November 30, 2022 | May 31, 2022
+ASSETS
+Current Assets:
+Cash and cash equivalents | 18,074 | 46,299
+Accounts receivable | 276 | 227
+Prepaid expenses and other current assets | 2,397 | 1,336
+Total current assets | 20,747 | 47,862
+Property and equipment, net | 132,893 | 64,260
+Right of use asset, net | 12,353 | 6,408
+Utility deposits | 1,450 | 1,450
+TOTAL ASSETS | 167,443 | 119,980
+LIABILITIES, MEZZANINE EQUITY AND STOCKHOLDERS&#x27; EQUITY
+Current Liabilities:
+Accounts payable and accrued liabilities | 7,472 | 13,260
+Current portion of lease liability | 3,664 | 1,004
+Current portion of term loan | 4,122 | 1,333
+Customer deposits | 24,689 | 9,524
+Current deferred revenue | 29,394 | 3,877
+Sales and use tax payable | 865 | —
+Total current liabilities | 70,206 | 28,998
+Deferred tax liability | 260 | 540
+Long-term portion of lease liability | 8,631 | 5,310
+Long-term term loan | 16,376 | 5,897
+Total liabilities | 95,473 | 40,745
+Commitments and contingencies
+Stockholders&#x27; equity (deficit):
+Common stock, $0.001 par value, 166,666,667 shares authorized, 93,982,650 shares issued and 93,946,353 shares outstanding at November 30, 2022, and 97,837,703 shares issued and 97,801,406 shares outstanding at May 31, 2022 | 94 | 98
+Additional paid in capital | 150,695 | 128,293
+Treasury stock, 36,300 shares at November 30, 2022 and May 31, 2022, at cost | (62) | (62)
+Accumulated deficit | (87,218) | (56,070)
+Total stockholders’ equity attributable to Applied Digital Corporation | 63,509 | 72,259
+Noncontrolling interest | 8,461 | 6,976
+Total Stockholders&#x27; equity (deficit) including noncontrolling interest | 71,970 | 79,235
+TOTAL LIABILITIES AND SHAREHOLDERS&#x27; DEFICIT | 167,443 | 119,980
+
+APPLIED DIGITAL CORPORATION AND SUBSIDIARIES
+Condensed Consolidated Statements of Operations (Unaudited)
+(In thousands, except per share data)
+
+Three Months Ended | Six Months Ended
+November 30, 2022 | November 30, 2021 | November 30, 2022 | November 30, 2021
+Revenues:
+Hosting revenue | 12,340 | — | 19,264 | —
+Cost of revenues | 11,812 | — | 17,905 | —
+Gross profit | 528 | — | 1,359 | —
+Costs and expenses:
+Selling, general and administrative | 26,502 | 1,181 | 31,212 | 14,216
+Depreciation and amortization | 703 | 174 | 1,001 | 177
+Total costs and expenses | 27,205 | 1,355 | 32,213 | 14,393
+Operating loss | (26,677) | (1,355) | (30,854) | (14,393)
+Other income (expense):
+Interest Expense | (385) | — | (741) | —
+Loss on extinguishment of debt | — | — | (94) | (1,342)
+Total other expense, net | (385) | — | (835) | (1,342)
+Net loss from continuing operations before income tax expenses | (27,062) | (1,355) | (31,689) | (15,735)
+Income tax benefit (expense) | 312 | (214) | 280 | (214)
+Net loss from continuing operations | (26,750) | (1,569) | (31,409) | (15,949)
+Net gain from discontinued operations, net of income taxes | — | 1,398 | — | 1,681
+Net loss including noncontrolling interests | (26,750) | (171) | (31,409) | (14,268)
+Net loss attributable to noncontrolling interest | (133) | — | (261) | —
+Net loss attributable to Applied Digital Corporation | (26,617) | (171) | (31,148) | (14,268)
+Basic and diluted net (loss) gain per share:
+Continuing Operations | (0.29) | (0.03) | (0.34) | (0.32)
+Discontinued Operations | — | 0.03 | — | 0.03
+Basic and diluted net loss per share | (0.29) | — | (0.34) | (0.29)
+Basic and diluted weighted average number of shares outstanding | 93,422,427 | 53,396,920 | 93,263,266 | 49,143,981
+
+APPLIED DIGITAL CORPORATION AND SUBSIDIARIES
+Condensed Consolidated Statements of Cash Flows (Unaudited)
+
+Six Months Ended
+November 30, 2022 | November 30, 2021
+CASH FLOW FROM OPERATING ACTIVITIES
+Net loss attributable to Applied Digital Corporation | (31,148) | (14,268)
+Net loss from discontinued operations, net of income taxes | — | 1,681
+Net Loss attributable to noncontrolling interest | (261) | —
+Net Income (loss) from continuing operations | (31,409) | (15,949)
+Adjustments to reconcile net loss to net cash provided by (used in) operating activities:
+Depreciation and Amortization | 2,704 | 177
+Loss on extinguishment of debt | 94 | 1,342
+Stock-Based Compensation | 22,398 | 12,337
+Lease Expense | 97 | 28
+Deferred Tax | (280) | 214
+Changes in assets and liabilities:
+Accounts receivable | (49) | —
+Prepaid expenses and other current assets | (1,061) | (1,644)
+Customer deposits | 15,165 | —
+Deferred revenue | 25,517 | —
+Accounts payable and accrued liabilities | (5,745) | 5,254
+Sales and use tax payable | 865 | —
+Lease Assets and Liabilities | (317) | (25)
+Net cash provided by operating activities of continuing operations | 27,979 | 1,734
+Net cash provided by operating activities of discontinued operations | — | 600
+NET CASH PROVIDED BY OPERATING ACTIVITIES | 27,979 | 2,334
+CASH FLOW FROM INVESTING ACTIVITIES
+Purchases of property and equipment | (70,305) | (10,314)
+Deposit on equipment | — | (23,230)
+Net cash used in investing activities of continuing operations | (70,305) | (33,544)
+Net cash provided by investing activities of discontinued operations | — | 1,931
+NET CASH USED IN INVESTING ACTIVITIES | (70,305) | (31,613)
+CASH FLOW FROM FINANCING ACTIVITIES
+Issuance of preferred stock | — | 34,500
+Repayment of finance leases | (778) | —
+Preferred issuance costs | — | (2,926)
+Term loan payoff | (7,056) | —
+Proceeds from issuance of term loan | 21,711 | —
+Term Loan Issuance Costs | (378) | —
+Loan Payments | (1,102) | —
+Payments of employee restricted stock tax withholdings | (43) | —
+Equity contributions to subsidiaries | 1,747 | —
+Net cash provided by financing activities of continuing operations | 14,101 | 31,574
+Net cash provided by financing activities of discontinued operations | — | —
+CASH FLOW PROVIDED BY FINANCING ACTIVITIES | 14,101 | 31,574
+NET (DECREASE ) INCREASE IN CASH AND CASH EQUIVALENTS | (28,225) | 2,295
+CASH AND CASH EQUIVALENTS, BEGINNING OF PERIOD | 46,299 | 11,750
+CASH AND CASH EQUIVALENTS, END OF PERIOD | 18,074 | 14,045
+Less: cash and cash equivalents of discontinued operations | — | —
+Cash and cash equivalents of continuing operations | 18,074 | 14,045
+SUPPLEMENTAL DISCLOSURE OF CASH FLOW INFORMATION
+Interest Paid | 707 | —
+SUPPLEMENTAL DISCLOSURE OF NON-CASH ACTIVITIES
+Right-of-use asset obtained by lease obligation | 6,925 | 1,291
+Fixed assets in accounts payable | 3,466 | 513
+
+Use and Reconciliation of Non-GAAP Financial Measures
+This press release and our related earnings call contain certain non-GAAP financial measures. See below for discussion on each non-GAAP metric.
+
+Adjusted Operating Loss and Adjusted Net Loss
+Adjusted operating loss and adjusted net loss are non-GAAP measures that represent operating loss and net loss from continuing operations excluding stock-based compensation and nonrecurring expenses. We believe these are useful metrics as they provide additional information regarding factors and trends affecting our business and provide perspective on results absent one-time or significant non-cash items. However, Applied Digital’s presentation of these measures should not be construed as an inference that its future results will be unaffected by unusual or non-recurring items. Applied Digital’s computation of Adjusted Operating Loss and Adjusted Net Loss may not be comparable to other similarly titled measures computed by other companies, because all companies may not calculate Adjusted Operating Loss and Adjusted Net Loss in the same fashion.
+
+Because of these limitations, Adjusted Operating Loss and Adjusted Net Loss should not be considered in isolation or as a substitute for performance measures calculated in accordance with GAAP. Applied Digital compensates for these limitations by relying primarily on its GAAP results and using Adjusted Operating Loss and Adjusted Net Loss on a supplemental basis. You should review the reconciliation of operating loss to Adjusted Operating Loss and net loss to Adjusted Net Loss above and not rely on any single financial measure to evaluate Applied Digital’s business.
+
+EBITDA and Adjusted EBITDA
+“EBITDA” is defined as earnings before interest, taxes, and depreciation and amortization. “Adjusted EBITDA” is defined as EBITDA adjusted for stock-based compensation, gain on extinguishment of accounts payable, loss on extinguishment of debt, and one-time professional service costs not directly related to the company’s offering and therefore not deferred under the guidance in ASC 340 and SAB Topic 5A. These costs have been adjusted as they are not indicative of business operations. Adjusted EBITDA is intended as a supplemental measure of Applied Digital’s performance that is neither required by, nor presented in accordance with, GAAP. Applied Digital believes that the use of EBITDA and Adjusted EBITDA provides an additional tool for investors to use in evaluating ongoing operating results and trends and in comparing its financial measures with those of comparable companies, which may present similar non-GAAP financial measures to investors. We also believe EBITDA and Adjusted EBITDA are useful metrics to investors because they provide additional information regarding factors and trends affecting our business, which are used in the business planning process to understand expected operating performance, to evaluate results against those expectations, and because of their importance as measures of underlying operating performance, as the primary compensation performance measure under certain programs and plans. However, you should be aware that when evaluating EBITDA and Adjusted EBITDA, Applied Digital may incur future expenses similar to those excluded when calculating these measures. In addition, Applied Digital’s presentation of these measures should not be construed as an inference that its future results will be unaffected by unusual or non-recurring items. Applied Digital’s computation of Adjusted EBITDA may not be comparable to other similarly titled measures computed by other companies, because all companies may not calculate Adjusted EBITDA in the same fashion.
+
+Because of these limitations, EBITDA and Adjusted EBITDA should not be considered in isolation or as a substitute for performance measures calculated in accordance with GAAP. Applied Digital compensates for these limitations by relying primarily on its GAAP results and using EBITDA and Adjusted EBITDA
+
+on a supplemental basis. You should review the reconciliation of net loss to EBITDA and Adjusted EBITDA above and not rely on any single financial measure to evaluate Applied Digital’s business.
+
+Adjusted Gross Profit
+“Adjusted Gross Profit” is a non-GAAP measure that represents gross profit adjusted for depreciation expense within cost of revenues. We believe this is a useful metric as it provide additional information regarding gross profit aside from significant non-cash expense in depreciation. However, Applied Digital’s presentation of this measure should not be construed as an inference that its future results will be unaffected by other factors within cost of revenues. Applied Digital’s computation of Adjusted Gross Profit may not be comparable to other similarly titled measures computed by other companies, because all companies may not calculate Adjusted Gross Profit in the same fashion.
+
+Because of these limitations, Adjusted Gross Profit should not be considered in isolation or as a substitute for performance measures calculated in accordance with GAAP. Applied Digital compensates for these limitations by relying primarily on its GAAP results and using Adjusted Gross Profit on a supplemental basis. You should review the reconciliation of gross profit to Adjusted Gross Profit above and not rely on any single financial measure to evaluate Applied Digital’s business.
+
+Reconciliation of GAAP to Non-GAAP Measures
+Three Months Ended | Six Months Ended
+$ in thousands | November 30, 2022 | November 30, 2021 | November 30, 2022 | November 30, 2021
+Adjusted operating loss
+Operating Loss from Continuing Operations (GAAP) | (26,677) | (1,355) | (30,854) | (14,393)
+Add: Stock-based compensation | 21,819 | — | 22,398 | 12,337
+Add: Gain on Extinguishment of Accounts Payable | — | (285) | — | (325)
+Add: Loss on Extinguishment of Debt | — | — | 94 | 1,342
+Add: Non-recurring professional service costs | 664 | 636 | 1,072 | 636
+Add: One-time electricity charges | 114 | — | 114 | —
+Add: Other non-recurring expenses | 380 | — | 580 | —
+Adjusted Operating Loss from Continuing Operations (Non-GAAP) | (3,700) | (1,004) | (6,596) | (403)
+Adjusted operating margin from Continuing Operations | (30.0) | — | (34.2) | —
+Adjusted net income (loss)
+Net Loss from Continuing Operations (GAAP) | (26,750) | (1,569) | (31,409) | (15,949)
+Add: Stock-based compensation | 21,819 | — | 22,398 | 12,337
+Add: Gain on Extinguishment of Accounts Payable | — | (285) | — | (325)
+Add: Loss on Extinguishment of Debt | — | — | 94 | 1,342
+Add: Non-recurring professional service costs | 664 | 636 | 1,072 | 636
+Add: One-time electricity charges | 114 | — | 114 | —
+Add: Other non-recurring expenses | 380 | — | 580 | —
+Adjusted net loss from Continuing Operations (Non-GAAP) | (3,773) | (1,218) | (7,151) | (1,959)
+EBITDA and Adjusted EBITDA
+Net Loss from Continuing Operations (GAAP) | (26,750) | (1,569) | (31,409) | (15,949)
+Add: Interest Expense | 385 | — | 741 | —
+Add: Income Tax Benefit (Expense) | (312) | 214 | (280) | 214
+Add: Depreciation and Amortization | 1,568 | 174 | 2,704 | 177
+EBITDA (Non-GAAP) | (25,109) | (1,181) | (28,244) | (15,558)
+Add: Stock-based compensation | 21,819 | — | 22,398 | 12,337
+Add: Gain on Extinguishment of Accounts Payable | — | (285) | — | (325)
+Add: Loss on Extinguishment of Debt | — | — | 94 | 1,342
+Add: Non-recurring professional service costs | 664 | 636 | 1,072 | 636
+Add: One-time electricity charges | 114 | — | 114 | —
+Add: Other non-recurring expenses | 380 | — | 580 | —
+Adjusted EBITDA (Non-GAAP) | (2,132) | (830) | (3,986) | (1,568)
+Adjusted Gross Profit
+Gross profit (GAAP) | 528 | — | 1,359 | —
+Add: Depreciation and amortization in cost of revenues | 867 | — | 1,703 | —
+Add: One-time electricity charges | 114 | — | 114 | —
+Adjusted Gross Profit (Non-GAAP) | 1,509 | — | 3,176 | —
+
+Investor Relations Contacts
+Matt Glover or Jeff Grampp, CFA
+Gateway Group, Inc.
+(949) 574-3860
+APLD@gatewayir.com
+
+Media Contact
+Brenlyn Motlagh
+Gateway Group, Inc.
+(949) 899-3135
+APLD@gatewayir.com</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>

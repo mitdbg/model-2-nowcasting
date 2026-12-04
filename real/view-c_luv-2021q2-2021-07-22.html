@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southwest Airlines Co: An airline&#x27;s quarterly earnings release, period ending June 2021 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=02e8ce4-1796361218"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+  .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
+  @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
+  .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+  main p, main li { max-width: 90ch; }
+  pre.m2 { font-family: var(--mono); font-size: 13px; line-height: 1.5; background: var(--panel); border-top: 1px solid var(--fg);
+           border-bottom: 1px solid var(--fg); padding: 10px 12px; overflow-x: auto; margin: 8px 0 18px; }
+  pre.m2 .c { color: var(--muted); font-style: italic; } pre.m2 .s { color: #6b5420; } pre.m2 .k { color: var(--accent); font-weight: 600; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 8px 28px; }
+  .charts > figure { min-width: 0; }
+  figure { margin: 6px 0 18px; } figcaption { font-size: 13px; color: var(--muted); }
+  svg.chart { width: 100%; height: auto; } svg.chart text { font-size: 11px; fill: var(--muted); }
+  .tablewrap { overflow-x: auto; } table { border-collapse: collapse; margin: 6px 0 18px; }
+  th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; } td.n, th.n { text-align: right; }
+  .miss { color: var(--bad); font-weight: 600; } .key { font-size: 13px; color: var(--muted); }
+  .sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin: 0 4px 0 12px; }
+  .findbar .filters select option:disabled { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .flist .grp a { display: inline; padding: 0; font-size: inherit; color: inherit; text-decoration: underline dotted; }
+  .flist .grp a:hover { color: var(--accent); }
+  .hero { margin: 4px 0 22px; padding: 18px 0 16px; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line); }
+  .hero .findbar { margin: 0 auto; max-width: 860px; justify-content: center; }
+  .hero .findbar .find { flex: 1 1 420px; max-width: 640px; }
+  .hero .findbar .find input[type=search] { font-size: 18px; padding: 10px 14px; }
+  .hero .lead { text-align: center; max-width: 80ch; margin: 12px auto 0; font-size: 15px; color: var(--muted); }
+  .featured { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px 22px;
+              margin: 6px 0 26px; }
+  .featured article { border-top: 2px solid var(--fg); padding: 8px 0 4px; min-width: 0; }
+  .featured .why { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+  .featured h3 { font-size: 16px; margin: 0 0 2px; line-height: 1.25; } .featured h3 a { color: inherit; }
+  .featured .sec { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+  .featured .num { font-size: 22px; font-weight: 600; margin: 0; line-height: 1.1; }
+  .featured .what { font-size: 13px; margin: 3px 0 0; }
+  .eintro { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 32px; align-items: start; margin: 4px 0 8px; }
+  .eintro .lead { font-size: 16px; line-height: 1.5; max-width: 72ch; margin: 0 0 10px; }
+  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
+             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
+  .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
+  .entity figure h4 a { color: inherit; }
+  .entity figure figcaption { margin-top: 2px; }
+  aside.infobox { padding: 10px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--fg);
+                  background: var(--panel); font-size: 13.5px; }
+  aside.infobox .wkv { grid-template-columns: 92px minmax(0, 1fr); gap: 6px 10px; max-width: none; }
+  aside.infobox .wkv .k { padding-top: 2px; font-size: 11px; }
+  aside.infobox .note { margin: 10px 0 0; }
+  .entity h3 { font-size: 15px; margin: 22px 0 4px; }
+  @media (max-width: 860px) { .eintro { grid-template-columns: minmax(0, 1fr); } }
+  .vchip { font: inherit; font-size: 13px; padding: 1px 9px; border: 1px solid var(--line); background: var(--panel);
+           color: var(--fg); cursor: pointer; }
+  .vchip:hover { border-color: var(--accent); }
+  g.pt { cursor: pointer; } g.pt:hover circle, g.pt:focus circle { stroke-width: 3; } g.pt:focus { outline: none; }
+  #provbox { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100%); z-index: 30; overflow-y: auto;
+             box-sizing: border-box;
+             background: var(--panel); border-left: 1px solid var(--fg); box-shadow: -4px 0 18px rgba(0, 0, 0, 0.12);
+             padding: max(14px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 18px 16px; }
+  #provbox h3 { margin: 2px 0 6px; font-size: 17px; } #provbox p { margin: 4px 0 10px; }
+  #provbox .pk { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 14px; }
+  #provbox .x { float: right; font: inherit; font-size: 20px; line-height: 1; border: none; background: none;
+                color: var(--muted); cursor: pointer; padding: 2px 6px; }
+  pre.doc { position: relative; font-family: var(--mono); font-size: 12px; line-height: 1.5; background: var(--bg);
+            border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); padding: 8px 10px; margin: 6px 0;
+            overflow: auto; max-height: 55vh; white-space: pre; }
+  pre.doc mark { background: var(--band); color: var(--fg); outline: 1px solid var(--accent); }
+  pre.hex { font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin: 4px 0; }
+  details.src { border-top: 1px solid var(--line); padding: 6px 0; } details.src summary { cursor: pointer; }
+  [hidden] { display: none !important; }
+  :root { --c-out: #1d2326; --c-lrn: #1d4ed8; --c-bnd: #15803d; --c-oth: #7e22ce; --c-fix: #92651a; --c-shk: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-out: #f1f3f4; --c-lrn: #7aa7ff;
+    --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866; --c-shk: #ff7b72; } }
+  :root[data-theme="dark"] { --c-out: #f1f3f4; --c-lrn: #7aa7ff; --c-bnd: #4ade80; --c-oth: #c99bff; --c-fix: #e0b866;
+    --c-shk: #ff7b72; }
+  .c-out { color: var(--c-out); font-weight: 700; } .c-lrn { color: var(--c-lrn); } .c-bnd { color: var(--c-bnd); }
+  .c-oth { color: var(--c-oth); } .c-fix { color: var(--c-fix); } .c-shk { color: var(--c-shk); }
+  .eq { font-family: "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-size: 16px; line-height: 1.8;
+        padding: 4px 10px; margin: 6px 0; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+  .eq [class^="c-"] { font-style: italic; font-weight: 600; padding: 0 2px; border-radius: 2px;
+                      background: color-mix(in srgb, currentColor 13%, transparent); }
+  .src { display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; font-size: 12.5px; margin: 6px 0 4px;
+         padding-top: 6px; border-top: 1px dashed var(--line); }
+  .src .k, .legend .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px;
+         border: 1px solid currentColor; border-radius: 9px; white-space: nowrap; align-self: start; justify-self: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 14px; }
+  .fl { max-width: none; height: auto; } .fl text { font-size: 12px; fill: var(--fg); } .fl text.t { font-weight: 600; }
+  .fl text.lbl { fill: var(--muted); font-size: 10.5px; }
+  .fl .box { fill: var(--panel); stroke: var(--line); } .fl .drv { fill: var(--band2); stroke: var(--accent); }
+  .fl path { stroke: var(--muted); fill: none; stroke-width: 1.2; }
+  .fl path.lagd { stroke-dasharray: 4 3; stroke-opacity: 0.45; }
+  .fl .head { fill: var(--muted); stroke: none; }
+  .fl .node { cursor: pointer; outline: none; } .fl .node:hover rect, .fl .node:focus rect { stroke: var(--accent); stroke-width: 2; }
+  .diagram { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); padding: 8px; margin: 8px 0 6px; }
+
+  #eqtip { position: absolute; z-index: 30; background: var(--panel); border: 1px solid var(--fg); padding: 8px 12px;
+           max-width: min(720px, 92vw); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); pointer-events: none; }
+  #eqtip h4 { margin: 2px 0 4px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+  #eqtip h4 span { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+  #eqtip h4 em { font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  #eqtip p { margin: 0 0 6px; font-size: 13px; }
+  details.cls { border-top: 1px solid var(--line); padding: 6px 0; } details.cls summary { cursor: pointer; }
+  details.tpl { border: 1px solid var(--line); padding: 6px 12px; margin: 8px 0; background: var(--panel); }
+  details.tpl summary { cursor: pointer; font-weight: 600; }
+  pre.view { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: 12px; }
+  pre.doc mark { scroll-margin: 40vh; } pre.doc mark.now, .pagebox.now { outline: 3px solid var(--bad); background: rgba(180, 35, 24, 0.18); }
+  .page { position: relative; max-width: 760px; border: 1px solid var(--line); margin: 8px 0 18px; background: #fff; }
+  .page img { display: block; width: 100%; height: auto; }
+  .pagebox { position: absolute; display: block; outline: 2px solid var(--accent); background: rgba(31, 111, 120, 0.12);
+             scroll-margin: 40vh; }
+  .figlist li { margin: 2px 0; } .figlist a.cur { font-weight: 700; }
+  #provbox .page { margin: 6px 0; }
+  #provbox pre.doc { white-space: pre-wrap; word-break: break-all; max-height: 42vh; }
+  .info { display: inline-block; width: 13px; height: 13px; line-height: 12px; margin-left: 4px; vertical-align: 1px;
+          border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font: italic 600 10px Georgia, serif;
+          text-align: center; text-transform: none; letter-spacing: 0; cursor: help; }
+  .info:hover, .info:focus { border-color: var(--accent); color: var(--accent); outline: none; }
+  .colnote { white-space: normal; line-height: 1.4; font-size: 12.5px; color: var(--fg); border-color: var(--fg); }
+  table.dm td, table.dm th { font-size: 13px; white-space: nowrap; }
+  svg.spark { display: block; overflow: visible; }
+  section.subj { border-top: 1px solid var(--line); padding: 6px 0 4px; }
+  .family { margin: 22px 0 0; border-top: 2px solid var(--fg); }
+  .family > section.subj:first-child { border-top: none; padding-top: 8px; }
+  .family > section.subj:first-child .shead b { font-size: 16px; }
+  .dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr)); gap: 18px 22px; }
+  figure.dcard { margin: 0; min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--fg);
+                 background: var(--panel); padding: 10px 14px 8px; }
+  .dcard .dhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .dcard .dname { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--c-bnd); }
+  .dcard .dwhat { font-size: 16px; font-weight: 600; }
+  .dcard figcaption { margin-top: 2px; }
+  .shead { margin: 2px 0 2px; }
+  details.srow > summary { display: grid; grid-template-columns: 14px minmax(110px, 1.1fr) minmax(130px, 1.3fr) 150px
+                           minmax(110px, 1fr); gap: 2px 12px; align-items: center; cursor: pointer; padding: 3px 4px;
+                           list-style: none; font-size: 14px; }
+  details.srow > summary::-webkit-details-marker { display: none; }
+  details.srow > summary:hover { background: var(--band2); }
+  details.srow .tw { color: var(--muted); font-size: 11px; transition: transform 0.15s; }
+  details.srow[open] .tw { transform: rotate(90deg); }
+  details.srow > figure { margin: 4px 0 14px 26px; max-width: 640px; }
+  .srow.none { padding: 3px 4px 3px 30px; }
+  @media (max-width: 560px) { details.srow > summary { grid-template-columns: 14px minmax(0, 1fr) 150px; }
+                              details.srow .se, details.srow .sv { display: none; } }
+</style></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">Model 2</a><nav><a href="index.html" class="">Economic Entities</a><a href="overview.html" class="">Overview</a><a href="inputs.html" class="on">Inputs</a><a href="fit.html" class="">Model and Fit</a><a href="scorecard.html" class="">Evaluation</a></nav>
+<details class="world"><summary class="run" title="This world; the menu lists the latest real world and the latest made-up world">Real world · us-2026-11h <span aria-hidden="true">▾</span></summary><div class="menu"><span class="here">Real world · us-2026-11h <span class="key">viewing</span></span><a href='../index.html'>Made-up world · World 2026112801</a></div></details></div></header>
+<main><nav class="tabs subtabs"><a href="inputs.html" class="">Introduction</a><a href="entities.html" class="">Entities and Observations</a><a href="drivers.html" class="">Drivers</a><a href="sources.html" class="on">Sources</a></nav><h1>Southwest Airlines Co: An airline&#x27;s quarterly earnings release, period ending June 2021</h1><div class="wkv"><div class="k">Source</div><div>Southwest Airlines Co: An airline&#x27;s quarterly earnings release, period ending June 2021</div><div class="k">Kind</div><div>text</div><div class="k">Where it was found</div><div>../external/edgar/raw/press/c_luv/c_luv-2021q2-2021-07-22.txt</div><div class="k">Fetched from</div><div><a href="https://www.sec.gov/Archives/edgar/data/92380/000009238021000140/er-6302021xerdoc.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/92380/000009238021000140/er-6302021xerdoc.htm</a></div><div class="k">Retrieved</div><div>2026-11-30 03:34:54 UTC</div><div class="k">Fingerprint</div><div><code>460d55700c5450b1adbdcdd2f666ded0867b9bb9f016eda7f61f1131d7747e1c</code></div><div class="k">Size</div><div>69,127 bytes</div><div class="k">The file</div><div><a href="sources/c_luv-2021q2-2021-07-22.txt" target="_blank" rel="noopener">c_luv-2021q2-2021-07-22.txt</a></div></div><h2>Read from it</h2><ol class="figlist"><li><a href="#c_luv-2021q2-2021-07-22/capacity_offered">Available seat miles for the quarter (millions): 33,414</a> <span class="key">(outside the window)</span></li><li><a href="#c_luv-2021q2-2021-07-22/load_factor">Passenger load factor for the quarter (percent): 82.9</a> <span class="key">(outside the window)</span></li><li><a href="#c_luv-2021q2-2021-07-22/traffic">Revenue passenger miles for the quarter (millions): 27,689</a> <span class="key">(outside the window)</span></li></ol><h2>The document</h2><pre class="doc view">EX-99.1
+2
+er-6302021xerdoc.htm
+EXHIBIT 99.1 2ND QUARTER 2021 FINANCIAL RESULTS
+
+Document
+
+SOUTHWEST REPORTS SECOND QUARTER 2021 RESULTS
+
+DALLAS, TEXAS - July 22, 2021 - Southwest Airlines Co. (NYSE: LUV) (the &quot;Company&quot;) today reported its second quarter 2021 financial results:
+
+• Second quarter net income of $ 348 million , or $.57 per diluted share, driven by a $724 million offset of salaries, wages, and benefits expenses related to the receipt of Payroll Support Program (PSP) proceeds under the Consolidated Appropriations Act, 2021 and American Rescue Plan Act of 2021
+• Excluding special items 1 , second quarter net loss of $206 million, or $.35 loss per diluted share
+• Second quarter operating revenues of $4.0 billion, down 32.2 percent compared with second quarter 2019
+• Generated second quarter operating cash flow of $2.0 billion and free cash flow 1 of $1.9 billion; achieved positive average daily core cash flow 2 in June
+• Ended second quarter with liquidity 3 of $17.9 billion , well in excess of debt outstanding of $11.4 billion
+
+Gary C. Kelly, Chairman of the Board and Chief Executive Officer, stated, &quot;Second quarter 2021 marked an important milestone in the pandemic recovery as leisure travel demand surged. We generated net income in June 2021, representing our first monthly profit without taking into account the benefit of temporary salaries and wages cost relief provided by PSP proceeds, since the negative effects of the pandemic began in March 2020. While the rapid ramp up in June travel demand provided stability to our financial position, it has impacted our operations following a prolonged period of depressed demand due to the pandemic. Therefore, we are intensely focused on improving our operations as we restore our network to meet demand. I am beyond thankful for our People, who are heroes, and whose resiliency, hard work, and unwavering resolve is on display every day. I am pleased for them that we were able to accrue $85 million of profitsharing for our Employees in second quarter 2021, for a total of $109 million in first half 2021.
+
+&quot;Compared to the last four quarters, second quarter 2021 operating revenues significantly improved, decreasing 32.2 percent compared with second quarter 2019. June 2021 operating revenues decreased 20.7 percent, compared with June 2019. Monthly operating revenue trends improved sequentially throughout the quarter. Leisure passenger traffic in June 2021 rebounded above June 2019 levels, while passenger fares were comparable with June 2019. Based on current bookings, leisure passenger traffic and fares in July are expected to trend higher than July 2019 levels. Business revenues continue to lag leisure revenue trends; however, we are encouraged by the improvement in
+
+business revenues in second quarter 2021, and we continue to experience steady weekly improvements in business bookings, thus far, in July 2021.
+
+&quot;Second quarter 2021 jet fuel prices increased significantly compared with first quarter 2021 and second quarter 2020. Despite cost penalties of technology and weather disruptions, our second quarter 2021 non-fuel cost performance was in line with guidance. We currently expect higher fuel prices and capacity-driven cost increases in third quarter 2021, year-over-year. To support the return of flight activity, we expect to recall the vast majority of our Employees early from voluntary time-off by the end of third quarter 2021, which is expected to reduce our prior forecasted savings from voluntary leave programs beyond second quarter 2021. Absent the costs associated with fewer Employees on leave, along with ramp up costs and premium pay offered for Operations Employees, third quarter 2021 non-fuel unit costs, excluding special items and profitsharing, are forecast to trend in line with, or below, 2019 levels 4 .
+
+&quot;Our balance sheet strength remains unmatched in the U.S. airline industry and a competitive differentiator. As of June 30, 2021, our total liquidity was $17.9 billion. Average core cash burn 2 was approximately $1 million per day in second quarter 2021; however, as anticipated, we achieved positive average core cash flow in June 2021, which was approximately $4 million per day. Based on our current booking trends and cost outlook, we are hopeful to be profitable, both on a GAAP and non-GAAP basis, again in third and fourth quarter 2021. Should the pandemic negatively affect our current trends, we are prepared to manage through it.
+
+&quot;We have tremendous flexibility and opportunity with our Boeing 737 MAX (MAX) order book. In addition to committing 55 aircraft to 18 new cities and approximately 37 aircraft to Hawaii by the end of this year, we intend to utilize new aircraft next year and beyond to restore most of our pre-pandemic routes and frequencies, and pursue new market opportunities. We can choose to accelerate fleet modernization efforts if these growth opportunities do not materialize. We believe 2022 will be another transition year in the pandemic recovery, and our primary goals will be to deliver operational reliability with optimized resources; generate solid profits and margins; restore and grow the route network; and reduce carbon emissions intensity.
+
+&quot;We recently announced I will transition to Executive Chairman in February 2022, at which time Bob Jordan, Executive Vice President, will become Chief Executive Officer. Bob is well-prepared to take on this important role as a gifted and experienced executive with 33 years of broad experience at Southwest. A smooth transition is underway, and we remain focused on managing through the pandemic, as well as sharpening up our strategic plan with a crystal clear set of initiatives for the next
+
+five years. In addition to restoring our route network and core operational efficiency, these initiatives include the continued rollout of Global Distribution System (GDS) access for corporate travelers; the acceleration of fleet modernization efforts to replace our 737-700 aircraft with the MAX; and the development of tangible steps to minimize our carbon footprint and support our goal to be carbon neutral by 2050. I have the utmost confidence in Bob, our Southwest Leadership Team, and the People of Southwest Airlines to successfully implement these initiatives and lead the Company forward. And I&#x27;m proud to continue to be a part of the Team for years to come.&quot;
+
+Revenue Results and Outlook
+The Company&#x27;s second quarter 2021 operating revenues increased 297.6 percent, year-over-year, to $4.0 billion, but decreased 32.2 percent compared with second quarter 2019 due to the pandemic. Second quarter 2021 operating revenue per available seat mile (RASM, or unit revenues) was 11.99 cents, a decrease of 18.9 percent, compared with second quarter 2019, primarily driven by a passenger revenue yield decrease of 18.9 percent and a load factor decrease of 3.5 points.
+
+The Company performed significantly better than expected at the outset of the quarter. The Company experienced sequential monthly improvements in operating revenues during second quarter 2021, driven primarily by improvements in leisure passenger traffic and fares. While business travel demand continued to lag leisure trends, June 2021 managed business revenues were down approximately 69 percent, which represented another sequential improvement compared with a decrease of 77 percent in May 2021, and a decrease of 80 percent in April 2021, all compared with respective 2019 levels.
+
+The following table presents selected revenue and load factor results for second quarter 2021:
+
+April 2021 | May 2021 | June 2021 | 2Q 2021
+Operating revenue compared with 2019 (a) | Down 42.2% | Down 34.7% | Down 20.7% | Down 32.2%
+Previous estimation | Down ~42% | Down ~35% | Down ~20% | (b)
+Load factor | 79.0% | 83.5% | 85.5% | 82.9%
+Previous estimation | (c) | ~84% | ~85% | (b)
+
+(a) The Company believes that operating revenues compared with 2019 is a more relevant measure of performance than a year-over-year comparison due to the significant impacts in 2020 due to the pandemic.
+(b) No previous estimation provided.
+(c) Remains unchanged from previously provided estimation.
+
+Thus far, the Company continues to experience typical leisure booking patterns for summer and fall 2021 travel. The Company&#x27;s revenue outlook for August 2021 is impacted by less holiday travel, an estimated one to two point headwind, compared with August 2019, as the Labor Day holiday weekend falls in September 2021, whereas it was split between August and September in 2019. Despite steady weekly improvements in business bookings, thus far, in July, the lag in business travel recovery is
+
+expected to continue to have a negative impact on close-in demand and average passenger fares in third quarter 2021.
+
+The following monthly table presents selected preliminary estimates of revenue and load factor for July and August 2021:
+
+Estimated July 2021 | Estimated August 2021
+Operating revenue compared with 2019 (a) | Down 10% to 15% | Down 12% to 17%
+Previous estimation | Down 15% to 20% | (b)
+Load factor | ~85% | ~80%
+Previous estimation | (c) | (b)
+
+(a) The Company believes that operating revenues compared with 2019 is a more relevant measure of performance than a year-over-year comparison due to the significant impacts in 2020 due to the pandemic.
+(b) No previous estimation provided.
+(c) Remains unchanged from previously provided estimation.
+
+The Company achieved its goal of enabling industry-standard corporate bookings through Amadeus&#x27;s GDS platform and Travelport&#x27;s multiple GDS platforms (Apollo, Worldspan, and Galileo) in 2020. The Company plans to go live with Sabre on July 26, 2021. The Company also uses Airlines Reporting Corporation (ARC) to handle the industry-standard settlement of tickets booked through Travelport and Amadeus channels. Sabre tickets are also expected to settle via ARC. The Company&#x27;s enhancement of its GDS channel strategy is part of its larger &quot;channel of choice&quot; offering and complements its direct strategy through the expanding Airline Tariff Publishing Company&#x27;s (ATPCO) New Distribution Capability (NDC) Exchange, as well as its existing SWABIZ® direct travel management tool. The goal is to distribute Southwest&#x27;s everyday low fares to more business travelers through their preferred channel.
+
+Cost Performance and Outlook
+Second quarter 2021 operating expenses increased 59.9 percent, year-over-year, to $3.4 billion, but decreased 30.9 percent compared with second quarter 2019 due to the pandemic. Excluding special items, second quarter 2021 operating expenses increased 31.9 percent, year-over-year, to $4.2 billion. Second quarter 2021 operating expenses per available seat mile (CASM, or unit costs) decreased 17.3 percent, compared with second quarter 2019. Excluding special items, second quarter 2021 CASM increased 1.0 percent, compared with second quarter 2019.
+
+The following table presents economic fuel costs per gallon 1 , including the impact of fuel hedging premium expense and fuel derivative contracts, for second quarter 2021 and the prior year period:
+
+Second Quarter
+2021 | 2020
+Economic fuel costs per gallon | $1.92 | $1.33
+Fuel hedging premium expense | $24 million | $24 million
+Fuel hedging premium expense per gallon | $0.06 | $0.12
+Fuel hedging cash settlement gains per gallon | $0.02 | —
+
+The Company&#x27;s second quarter 2021 available seat miles (ASMs, or capacity) per gallon (fuel efficiency) declined 8.7 percent, year-over-year, due to the return to service of more of its least fuel-efficient aircraft, the Boeing 737-700. When compared with second quarter 2019, fuel efficiency improved 4.5 percent in second quarter 2021 due to the March 2021 return to service of its most fuel-efficient aircraft, the MAX. The MAX is critical to the Company&#x27;s efforts to modernize its fleet, reduce carbon emissions intensity, and achieve carbon neutrality by 2050. The Company expects third quarter 2021 fuel efficiency to be in line with second quarter 2021, on a nominal basis.
+
+Based on the Company&#x27;s existing fuel derivative contracts and market prices as of July 15, 2021, the following table presents estimates of economic fuel costs per gallon 5 , including the estimated impact of fuel hedging premium expense and fuel derivative contracts, for third and fourth quarter 2021 and prior year periods:
+
+Third Quarter | Fourth Quarter
+2021 | 2020 | 2021 | 2020
+Economic fuel costs per gallon | $2.05 to $2.15 | $1.23 | $2.05 to $2.15 | $1.25
+Fuel hedging premium expense | $25 million | $24 million | $25 million | $24 million
+Fuel hedging premium expense per gallon | $0.05 | $0.08 | $0.05 | $0.08
+Fuel hedging cash settlement gains per gallon | $0.04 | — | $0.02 | —
+
+As of July 15, 2021, the fair market value of the Company&#x27;s fuel derivative contracts for the remainder of 2021 was an asset of approximately $67 million, and the fair market value settling in 2022 and beyond was an asset of approximately $422 million. Additional information regarding the Company&#x27;s fuel derivative contracts is included in the accompanying tables.
+
+Excluding fuel and oil expense, second quarter 2021 operating expenses increased 39.0 percent, year-over-year, and decreased 31.4 percent, compared with second quarter 2019. The Company accrued $85 million of profitsharing expense in second quarter 2021, compared with no profitsharing accrual in
+
+second quarter 2020. The Company&#x27;s second quarter 2021 net income included special items, the largest of which was a pre-tax benefit of approximately $724 m illion of PSP proceeds, which offset salaries, wages, and benefits expenses and was comprised of $177 million under the Consolidated Appropriations Act, 2021 and $547 million under the American Rescue Plan Act of 2021.
+
+Excluding fuel and oil expense, special items, and profitsharing, second quarter 2021 operating expenses increased 13.3 percent , year-over-year, which was in line with the Company&#x27;s expectation. The year-over-year increase was driven primarily by variable, flight-driven expenses as capacity increased 86.8 percent, year-over-year. As expected, the Company realized approximately $325 million of cost savings in second quarter 2021 from voluntary separation and extended leave programs. The Company now estimates annual 2021 cost savings from these programs to be approximately $1.0 billion, down from its previous guidance of $1.1 billion to $1.2 billion due to earlier than projected Employee recalls from voluntary leave programs. The Company expects third quarter 2021 cost savings from these programs to be approximately $150 million. Second quarter 2021 CASM, excluding fuel and oil expense, special items, and profitsharing expense, decreased 39.3 percent , year-over-year, driven primarily by the significant increase in capacity and increased 7.6 percent, compared with second quarter 2019.
+
+Based on current cost trends and capacity plans, third quarter 2021 operating expenses and unit costs, excluding fuel and oil expense, special items, and profitsharing, are expected to increase in the range o f one to five percent, compared with third quarter 2019 4 . The Company currently expects three to four points of the unit cost increase in third quarter 2021 to be attributable to ramp up costs and premium pay offered to Operations Employees. Another one point is expected to be attributable to lower estimated cost savings from voluntary leave programs due to higher than projected Employee recalls.
+
+Other expenses in second quarter 2021 decreased $20 million, year-over-year, primarily due to an improvement in other gains and losses driven by adjustments for fuel derivative contracts not designated as fuel hedges for accounting purposes, which are excluded from the Company&#x27;s non-GAAP results as a special item.
+
+The Company&#x27;s second quarter 2021 effective tax rate was 31 percent. The Company currently estimates its annual 2021 effective tax rate to be approximately 26 percent, compared with its previous guidance of approximately 23 percent. The higher tax rate in second quarter and annual 2021 is primarily due to higher state taxes than previously estimated.
+
+Fleet and Capacity
+The Company ended second quarter 2021 with 736 Boeing 737 aircraft, including 68 MAX 8 aircraft. During second quarter 2021, the Company took delivery of seven MAX 8 aircraft from The Boeing Company (Boeing). The Company expects delivery of one more leased MAX 8 aircraft in 2021. Also during second quarter 2021, the Company returned one leased 737-700 aircraft to its lessor and expects to return one more leased 737-700 aircraft in 2021, for a total of 10 reti rements in 2021. As of June 30, 2021, 39 737-700 aircraft remained in temporary storage due to the prolonged period of depressed demand levels. These aircraft are expected to have required maintenance checks completed and be returned to service by the end of this year.
+
+In March, the Company amended its aircraft order book with Boeing through 2031 driven by growth opportunities and ongoing fleet modernization plans for less carbon-intensive aircraft. During second quarter 2021, the Company further amended its aircraft purchase agreement with Boeing, including a Supplemental Agreement in June 2021 to accelerate 10 MAX options from 2023 to 2022. On July 1, 2021, the Company exercised three options for delivery in 2022. And, the Company intends to exercise another three options this month for 2022 delivery. Upon the intended exercise of these three additional options, the Company&#x27;s 2022 firm orders will be 70 with 44 remaining options, and bring its order book with Boeing to 389 MAX firm orders (240 MAX 7 and 149 MAX 8) and 262 MAX options (MAX 7 or MAX 8) for years 2021 through 2031. The Company continues to expect that more than half of the MAX aircraft in its firm order book will replace a significant amount of its 461 737-700 aircraft over the next 10 to 15 years to support the modernization of its fleet, a key component of its environmental sustainability efforts. Additional information regarding the Company&#x27;s aircraft delivery schedule is included in the accompanying tables.
+
+The Company&#x27;s second quarter 2021 capacity increased 86.8 percent , year-over-year, due to increased flight activity driven primarily by increased leisure passenger traffic. The following table presents capacity results for second quarter 2021:
+
+April 2021 | May 2021 | June 2021 | 2Q 2021
+ASMs year-over-year | Up 82.9% | Up 125.8% | Up 64.3% | Up 86.8%
+Previous estimation | Up ~83% | Up ~126% | Up ~65% | Up ~87%
+ASMs compared with 2019 | Down 23.8% | Down 18.2% | Down 7.4% | Down 16.4%
+Previous estimation | Down ~24% | Down ~18% | Down ~7% | Down ~16%
+
+The Company expects its third quarter 2021 capacity to increase from second quarter 2021 levels, based on the expectation of further improvement in travel demand. The Company is in the process of adjusting its published flight schedules for September and October 2021. Including these adjustments, the following table presents capacity estimates for third quarter 2021:
+
+Estimated July 2021 | Estimated August 2021 | Estimated September 2021 | Estimated 3Q 2021
+ASMs year-over-year | Up ~41% | Up ~41% | Up ~68% | Up ~49%
+Previous estimation | (a) | Up ~39% | (b) | (b)
+ASMs compared with 2019 | Down ~3% | Up ~3% | Comparable | Comparable
+Previous estimation | (a) | Comparable | (b) | (b)
+
+(a) Remains unchanged from previously provided estimation.
+(b) No previous estimation provided.
+
+In addition, the Company currently expects its fourth quarter 2021 capacity to increase approximately 68 percent, year-over-year, and to be comparable with fourth quarter 2019. The Company will continue to monitor demand and booking trends and adjust capacity, as needed. As such, the Company’s actual flown capacity may differ materially from currently published flight schedules or current estimations.
+
+Liquidity and Capital Deployment
+As of June 30, 2021, the Company had approximately $16.9 billion in cash and short-term investments, and a fully available revolving secured credit facility of $1.0 billion. During second quarter 2021, the Company reached an agreement with the U.S. Department of Treasury and received approximately $1.9 billion in PSP proceeds under the American Rescue Plan Act of 2021. The Company also received its third and final disbursement of PSP proceeds in the amount of $259 million under the Consolidated Appropriations Act, 2021. The Company currently has unencumbered assets with an estimated value of more than $11 billion, including aircraft value estimated in the range of $9 billion to $10 billion, and approximately $2 billion in non-aircraft assets such as spare engines, ground equipment, and real estate. In addition, the Company has significant value from its Rapid Rewards ® loyalty program. As of July 21, 2021, the Company had cash and short-term investments of approximately $16.8 b illi on.
+
+Net cash provided by operations during second quarter 2021 was $2.0 billion, driven primarily by PSP proceeds of $1.5 billion. Second quarter 2021 capital expenditures were $95 million. The Company now estimates its 2021 capital expenditures to be in the range of $500 million to $600 million, compared with its previous guidance of approximately $500 million, primarily due to an increase in aircraft pre-delivery payments associated with the 2022 option exercises for MAX deliveries next year, in addition to other aircraft related capital expenditures shifting into 2021. Based on 70 firm orders planned for 2022, the Company&#x27;s contractual aircraft capital expenditures for 2022 6 are now estimated to be approximately $1.6 billion, compared with its previous guidance of approximately $1.5 billion. Further, the Company&#x27;s
+
+total contractual aircraft capital expenditures for all years 2021 through 2026, which represent 209 MAX firm orders (175 MAX 7 and 34 MAX 8 aircraft), are estimated to be approximately $5.7 billion. Fleet and other capital investment plans are expected to continue to evolve as the Company manages through this pandemic recovery period, and the Company intends to evaluate the exercise of its remaining 44 MAX options for 2022 as decision deadlines occur throughout the remainder of this year.
+
+As of June 30, 2021, the Company had current and non-current debt obligations that totaled $11.4 b illion. The Company repaid approximately $43 million in debt and finance lease obligations during second quarter 2021 and is scheduled to repay approximately $111 million in debt and finance lease obligations in second half 2021. Based on current debt outstanding and current market interest rates, the Company expects third quarter 2021 interest expense to be approximatel y $115 mi llion. As of June 30, 2021, the Company was in a net cash position 7 of $5.5 b ill ion, and its adjusted debt 8 to invested capital (leverage) was 57 perc ent. The Company remains the only U.S. airline with an investment-grade credit rating by all three rating agencies.
+
+Awards and Recognitions
+• Named a Top 100 Company by BetterInvesting Magazine
+• Named among the highest ranking carriers for customer satisfaction in the J.D. Power 2021 North American Satisfaction Study SM ; ranked #2
+• Named one of America&#x27;s Most Trusted Travel &amp; Hospitality Brands by Morning Consult; ranked #3
+• Ranked #1 for Most Reliable Airline and #4 for Best Airline by WalletHub
+• Received the &quot;3+&quot; designation from 50/50 Women on Boards for having three or more women on the Company&#x27;s Board of Directors
+
+Conference Call
+The Company will discuss its second quarter 2021 results on a conference call at 12:30 p.m. Eastern Time today. To listen to a live broadcast of the conference call, please go to
+http://www.southwestairlinesinvestorrelations.com .
+
+1 See Note Regarding Use of Non-GAAP Financial Measures for additional information on special items and free cash flow. In addition, information regarding special items and economic results is included in the accompanying table Reconciliation of Reported Amounts to Non-GAAP Items (excluding special items).
+2 Cash burn is a supplemental measure that most U.S. airlines began providing in 2020 to measure liquidity in light of the negative financial effects of the pandemic. Average daily core cash burn/flow is calculated as Loss/Income before income taxes, non-GAAP, adjusted for Depreciation and amortization expense; capital expenditures; and adjusted amortizing debt service payments; divided by the number of days in the period. Average daily core cash burn was approximately $1 million in second quarter 2021; however, the Company achieved positive average daily core cash flow in June 2021, of approximately $4 million. The Company utilizes average daily core cash burn/flow to monitor the performance of its core business as a proxy for its ability to achieve sustainable break-even or positive results on a cash basis. Given that the Company’s cash burn/flow calculation is derived from Loss/Income before income taxes, non-GAAP, the Company excludes the following items in its calculation of average core cash burn/flow: financing transactions; PSP proceeds; voluntary separation and extended emergency time off program payments; and other changes in working capital. Cash burn/flow methodology varies by airline, and the Company’s average daily core cash burn/flow may differ materially by utilizing cash burn/flow calculations that adjust for changes in working capital. Utilizing an alternative cash burn/flow approach, which adjusts for changes in working capital—including changes in Air traffic liability and cash payments for voluntary separation and extended emergency time off program payments, among other items—the Company generated average core cash flow of approximately $11 million per day in June 2021, and approximately $6 mill ion per day in second quarter 2021. Average core cash burn/flow projections do not reflect the potential impact of special items because the Company cannot reliably predict or estimate those items or expenses or their impact to its financial statements in future periods. Accordingly, the Company believes a reconciliation of non-GAAP financial measures to the equivalent GAAP financial measures for projected core cash burn/flow results is not meaningful or available without unreasonable effort. See Note Regarding Use of Non-GAAP Financial Measures.
+3 Includes approximately $16.9 billion in cash and short-term investments and a fully available secured revolving credit line of $1.0 billion.
+4 Projections do not reflect the potential impact of fuel and oil expense, special items, and profitsharing because the Company cannot reliably predict or estimate those items or expenses or their impact to its financial statements in future periods, especially considering the significant volatility of the fuel and oil expense line item. Accordingly, the Company believes a reconciliation of non-GAAP financial measures to the equivalent GAAP financial measures for these projected results is not meaningful or available without unreasonable effort.
+5 Based on the Company&#x27;s e xisting fuel derivative contracts and market prices as of July 15, 2021, both third quarter and fourth quarter 2021 economic fuel costs per gallon are estimated to be in the range of $2.05 to $2.15. Economic fuel cost projections do not reflect the potential impact of special items because the Company cannot reliably predict or estimate the hedge accounting impact associated with the volatility of the energy markets, the impact of COVID-19 cases on air travel demand, or the impact to its financial statements in future periods. Accordingly, the Company believes a reconciliation of non-GAAP financial measures to the equivalent GAAP financial measures for projected results is not meaningful or available without unreasonable effort. See Note Regarding Use of Non-GAAP Financial Measures.
+6 Net of progress payments made on undelivered MAX aircraft and previously agreed upon delivery credits provided by Boeing to the Company due to the settlement of 2020 estimated damages relating to the Federal Aviation Administration grounding of the 737 MAX aircraft.
+7 Net cash position is calculated as the sum of cash and cash equivalents and short-term investments, less the sum of short-term and long-term debt.
+8 Adjusted debt is calculated as short-term and long-term debt, including the net present value of aircraft rentals related to operating leases.
+
+Cautionary Statement Regarding Forward-Looking Statements
+This news release contains forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended. Specific forward-looking statements include, without limitation, statements related to (i) the Company&#x27;s financial outlook, expectations, and projected results of operations, including factors and assumptions underlying the Company&#x27;s expectations and projections; (ii) the Company&#x27;s expectations with respect to fuel costs and fuel efficiency and the Company&#x27;s related management of risks associated with changing jet fuel prices, including factors underlying the Company&#x27;s expectations; (iii) the Company’s expectations with respect to its voluntary separation and extended leave programs, as well as its recall of Employees from extended time-off; (iv) the Company’s plans, expectations, goals, and opportunities with respect to its route network and the associated utilization of its fleet; (v) the Company’s goals with respect to operational efficiency and reliability, reduction of carbon emissions intensity, and profitability; (vi) the Company’s goals and expectations with respect to its strategic initiatives; (vii) the Company’s expectations regarding passenger demand and fares, including underlying assumptions, in particular with respect to business travel; (viii) the Company’s expectations and goals related to its enhancement of corporate travel options; (ix) the Company&#x27;s plans and expectations regarding its fleet and fleet delivery schedule, including factors and assumptions underlying the Company&#x27;s plans and expectations; (x) the Company’s plans and expectations with respect to capacity and capacity adjustments; and (xi) the Company&#x27;s plans, estimates, and assumptions related to capital spending and repayment of debt and finance lease obligations. These forward-looking statements are based on the Company&#x27;s current estimates, intentions, beliefs, expectations, goals, strategies, and projections for the future and are not guarantees of future performance. Forward-looking statements involve risks, uncertainties, assumptions, and other factors that are difficult to predict and that could cause actual results to vary materially from those expressed in or indicated by them. Factors include, among others, (i) any negative developments related to the COVID-19 pandemic, including, for example, with respect to the duration, spread, severity, or any recurrence of the COVID-19 pandemic; any new variant strains of the underlying virus; the effectiveness, availability, and usage of vaccines; the duration and scope of governmental orders and restrictions related to the COVID-19 pandemic; the extent of the impact of the COVID-19 pandemic on overall demand for air travel and the Company&#x27;s related business plans and decisions; the impact of the COVID-19 pandemic on the Company&#x27;s ability to retain key Employees; and the impact of the COVID-19 pandemic on the Company&#x27;s access to capital; (ii) the impact of fears or actual outbreaks of other diseases, extreme or severe weather and natural disasters, actions of competitors (including, without limitation, pricing, scheduling, capacity, and network decisions, and consolidation and alliance activities), consumer perception, economic conditions, fears of terrorism or war, and other factors beyond the Company&#x27;s control, on consumer behavior and the Company&#x27;s results of operations and business decisions, plans, strategies, and results; (iii) the Company’s dependence on its workforce, including its ability to employ sufficient numbers of qualified Employees to effectively and efficiently maintain its operations; (iv) the impact of governmental actions and governmental regulations on the Company&#x27;s plans, strategies, financial results, and operations; (v) the impact of fuel price changes, fuel price volatility, volatility of commodities used by the Company for hedging jet fuel, and any changes to the Company&#x27;s fuel hedging strategies and positions, on the Company&#x27;s business plans and results of operations; (vi) the Company&#x27;s dependence on Boeing with respect to the Company&#x27;s fleet delivery schedule and related fleet modernization, as well as the Company’s capital expenditure plans and expectations; (vii) the Company&#x27;s and Boeing&#x27;s dependence on other third-party providers to perform in accordance with expectations in connection with the manufacture and delivery of aircraft; (viii) the Company&#x27;s dependence on other third parties, in particular with respect to its fuel supply and its corporate travel enhancements, and the impact on the Company&#x27;s operations and results of operations of any third party delays or non-performance; (ix) the Company&#x27;s ability to timely and effectively implement, transition, and maintain the necessary information technology systems and infrastructure to support its operations and initiatives; (x) the impact of labor matters on the Company&#x27;s results of operations, business decisions, plans, and strategies; and (xi) other factors, as described in the Company&#x27;s filings with the Securities and Exchange Commission, including the detailed factors discussed under the heading &quot;Risk Factors&quot; in the Company&#x27;s Annual Report on Form 10-K for the fiscal year ended December 31, 2020.
+
+Investor Contact:
+Southwest Airlines Investor Relations
+214-792-4415
+
+Media Contact:
+Southwest Airlines Media Relations
+214-792-4847
+swamedia@wnco.com
+
+SW-QFS
+
+Southwest Airlines Co.
+Condensed Consolidated Statement of Income (Loss)
+(in millions, except per share amounts)
+(unaudited)
+
+Three months ended | Six months ended
+June 30, | June 30,
+2021 | 2020 | Percent Change | 2021 | 2020 | Percent Change
+OPERATING REVENUES:
+Passenger | 3,569 | 704 | n.m. | 5,282 | 4,549 | 16.1
+Freight | 50 | 38 | 31.6 | 92 | 77 | 19.5
+Other | 389 | 266 | 46.2 | 686 | 616 | 11.4
+Total operating revenues | 4,008 | 1,008 | 297.6 | 6,060 | 5,242 | 15.6
+OPERATING EXPENSES, NET:
+Salaries, wages, and benefits | 1,825 | 1,714 | 6.5 | 3,395 | 3,568 | (4.8)
+Payroll support and voluntary Employee programs, net | (740) | (784) | (5.6) | (2,187) | (784) | 179.0
+Fuel and oil | 803 | 257 | 212.5 | 1,272 | 1,128 | 12.8
+Maintenance materials and repairs | 222 | 140 | 58.6 | 395 | 412 | (4.1)
+Landing fees and airport rentals | 403 | 275 | 46.5 | 716 | 614 | 16.6
+Depreciation and amortization | 315 | 313 | 0.6 | 627 | 624 | 0.5
+Other operating expenses | 586 | 220 | 166.4 | 1,049 | 917 | 14.4
+Total operating expenses, net | 3,414 | 2,135 | 59.9 | 5,267 | 6,479 | (18.7)
+OPERATING INCOME (LOSS) | 594 | (1,127) | n.m. | 793 | (1,237) | n.m.
+OTHER EXPENSES (INCOME):
+Interest expense | 116 | 96 | 20.8 | 229 | 124 | 84.7
+Capitalized interest | (8) | (7) | 14.3 | (19) | (12) | 58.3
+Interest income | (2) | (9) | (77.8) | (4) | (26) | (84.6)
+Other (gains) losses, net | (14) | 32 | n.m. | (61) | 60 | n.m.
+Total other expenses (income) | 92 | 112 | (17.9) | 145 | 146 | (0.7)
+INCOME (LOSS) BEFORE INCOME TAXES | 502 | (1,239) | n.m. | 648 | (1,383) | n.m.
+PROVISION (BENEFIT) FOR INCOME TAXES | 154 | (324) | n.m. | 185 | (374) | n.m.
+NET INCOME (LOSS) | 348 | (915) | n.m. | 463 | (1,009) | n.m.
+NET INCOME (LOSS) PER SHARE:
+Basic | 0.59 | (1.63) | n.m. | 0.78 | (1.87) | n.m.
+Diluted | 0.57 | (1.63) | n.m. | 0.76 | (1.87) | n.m.
+WEIGHTED AVERAGE SHARES OUTSTANDING:
+Basic | 591 | 563 | 5.0 | 591 | 539 | 9.6
+Diluted | 615 | 563 | 9.2 | 612 | 539 | 13.5
+
+Southwest Airlines Co.
+Reconciliation of Reported Amounts to Non-GAAP Items (excluding special items)
+(See Note Regarding Use of Non-GAAP Financial Measures)
+(in millions, except per share amounts)(unaudited)
+
+Three months ended | Six months ended
+June 30, | Percent | June 30, | Percent
+2021 | 2020 | Change | 2021 | 2020 | Change
+Fuel and oil expense, unhedged | 802 | 254 | 1,266 | 1,100
+Add: Premium cost of fuel contracts designated as hedges | 14 | 13 | 29 | 38
+Deduct: Fuel hedge gains included in Fuel and oil expense, net | (13) | (10) | (23) | (10)
+Fuel and oil expense, as reported | 803 | 257 | 1,272 | 1,128
+Add: Fuel hedge contracts settling in the current period, but for which losses were reclassified from AOCI | 5 | 10 | 14 | 10
+Add: Premium cost of fuel contracts not designated as hedges | 10 | 11 | 21 | 11
+Fuel and oil expense, excluding special items (economic) | 818 | 278 | 194.2 | 1,307 | 1,149 | 13.8
+Total operating expenses, net, as reported | 3,414 | 2,135 | 5,267 | 6,479
+Add: Payroll support and voluntary Employee programs, net | 740 | 784 | 2,187 | 784
+Add: Fuel hedge contracts settling in the current period, but for which losses were reclassified from AOCI | 5 | 10 | 14 | 10
+Add: Interest rate swap agreements terminated in a prior period, but for which losses were reclassified from AOCI | 1 | — | 2 | —
+Add: Premium cost of fuel contracts not designated as hedges | 10 | 11 | 21 | 11
+Add: Gain from aircraft sale-leaseback transactions | — | 222 | — | 222
+Total operating expenses, excluding special items | 4,170 | 3,162 | 31.9 | 7,491 | 7,506 | (0.2)
+Deduct: Fuel and oil expense, excluding special items (economic) | (818) | (278) | (1,307) | (1,149)
+Operating expenses, excluding Fuel and oil expense and special items | 3,352 | 2,884 | 16.2 | 6,184 | 6,357 | (2.7)
+Deduct: Profitsharing expense | (85) | — | (109) | —
+Operating expenses, excluding Fuel and oil expense, special items, and profitsharing | 3,267 | 2,884 | 13.3 | 6,075 | 6,357 | (4.4)
+Operating income (loss), as reported | 594 | (1,127) | 793 | (1,237)
+Deduct: Payroll support and voluntary Employee programs, net | (740) | (784) | (2,187) | (784)
+Deduct: Fuel hedge contracts settling in the current period, but for which losses were reclassified from AOCI | (5) | (10) | (14) | (10)
+Deduct: Interest rate swap agreements terminated in a prior period, but for which losses were reclassified from AOCI | (1) | — | (2) | —
+Deduct: Premium cost of fuel contracts not designated as hedges | (10) | (11) | (21) | (11)
+Deduct: Gain from aircraft sale-leaseback transactions | — | (222) | — | (222)
+Operating loss, excluding special items | (162) | (2,154) | (92.5) | (1,431) | (2,264) | (36.8)
+Other (gains) losses, net, as reported | (14) | 32 | (61) | 60
+Add (Deduct): Mark-to-market impact from fuel contracts settling in current and future periods | 11 | (15) | 9 | (17)
+Deduct: Premium cost of fuel contracts not designated as hedges | (10) | (11) | (21) | (11)
+Deduct: Mark-to-market impact from interest rate swap agreements | — | (5) | — | (29)
+Other (gains) losses, net, excluding special items | (13) | 1 | n.m. | (73) | 3 | n.m.
+
+Three months ended | Six months ended
+June 30, | Percent | June 30, | Percent
+2021 | 2020 | Change | 2021 | 2020 | Change
+Income (loss) before income taxes, as reported | 502 | (1,239) | 648 | (1,383)
+Deduct: Payroll support and voluntary Employee programs, net | (740) | (784) | (2,187) | (784)
+Deduct: Fuel hedge contracts settling in the current period, but for which losses were reclassified from AOCI | (5) | (10) | (14) | (10)
+Deduct: Interest rate swap agreements terminated in a prior period, but for which losses were reclassified from AOCI | (1) | — | (2) | —
+Deduct: Gain from aircraft sale-leaseback transactions | — | (222) | — | (222)
+Add (Deduct): Mark-to-market impact from fuel contracts settling in current and future periods | (11) | 15 | (9) | 17
+Add: Mark-to-market impact from interest rate swap agreements | — | 5 | — | 29
+Loss before income taxes, excluding special items | (255) | (2,235) | (88.6) | (1,564) | (2,353) | (33.5)
+Provision (benefit) for income taxes, as reported | 154 | (324) | 185 | (374)
+Deduct: Net income (loss) tax impact of fuel and special items (a) | (203) | (327) | (528) | (319)
+Deduct: GAAP to Non-GAAP tax rate difference (b) | — | (83) | — | (82)
+Benefit for income taxes, net, excluding special items | (49) | (734) | (93.3) | (343) | (775) | (55.7)
+Net income (loss), as reported | 348 | (915) | 463 | (1,009)
+Deduct: Payroll support and voluntary Employee programs, net | (740) | (784) | (2,187) | (784)
+Deduct: Fuel hedge contracts settling in the current period, but for which losses were reclassified from AOCI | (5) | (10) | (14) | (10)
+Deduct: Interest rate swap agreements terminated in a prior period, but for which losses were reclassified from AOCI | (1) | — | (2) | —
+Deduct: Gain from aircraft sale-leaseback transactions | — | (222) | — | (222)
+Add (Deduct): Mark-to-market impact from fuel contracts settling in current and future periods | (11) | 15 | (9) | 17
+Add: Mark-to-market impact from interest rate swap agreements | — | 5 | — | 29
+Add: Net income (loss) tax impact of special items (a) | 203 | 327 | 528 | 319
+Add: GAAP to Non-GAAP tax rate difference (b) | — | 83 | — | 82
+Net loss, excluding special items | (206) | (1,501) | (86.3) | (1,221) | (1,578) | (22.6)
+Net income (loss) per share, diluted, as reported | 0.57 | (1.63) | 0.76 | (1.87)
+Deduct: Impact of special items | (1.21) | (1.76) | (3.59) | (1.78)
+Deduct: Net impact of net income (loss) above from fuel contracts divided by dilutive shares | (0.03) | (0.02) | (0.04) | (0.02)
+Add: Net income (loss) tax impact of special items (a) | 0.33 | 0.59 | 0.87 | 0.59
+Add: GAAP to Non-GAAP tax rate difference (b) | — | 0.15 | — | 0.15
+Deduct: GAAP to Non-GAAP diluted weighted average shares difference (c) | (0.01) | — | (0.07) | —
+Net loss per share, diluted, excluding special items | (0.35) | (2.67) | (86.9) | (2.07) | (2.93) | (29.4)
+
+(a) Tax amounts for each individual special item are calculated at the Company&#x27;s effective rate for the applicable period and totaled in this line item.
+(b) Adjustment related to GAAP and Non-GAAP tax rate differences, primarily due to the PSP proceeds being excluded as a special item, and reflected the anticipated benefit of carrying back full year 2020 projected net losses to claim tax refunds against previous cash taxes paid relating to tax years 2015 through 2019, some of which were at higher rates than the current year.
+(c) Adjustment related to GAAP and Non-GAAP diluted weighted average shares difference, due to the Company being in a Net income position on a GAAP basis versus a Net loss position on a Non-GAAP basis.
+
+Southwest Airlines Co.
+Comparative Consolidated Operating Statistics
+(unaudited)
+Relevant comparative operating statistics for the three and six months ended June 30, 2021 and 2020 are included below. The Company provides these operating statistics because they are commonly used in the airline industry and, as such, allow readers to compare the Company’s performance against its results for the prior year period, as well as against the performance of the Company’s peers.
+
+Three months ended | Six months ended
+June 30, | Percent | June 30, | Percent
+2021 | 2020 | Change | 2021 | 2020 | Change
+Revenue passengers carried (000s) | 26,158 | 5,253 | n.m. | 40,383 | 30,001 | 34.6
+Enplaned passengers (000s) | 32,786 | 6,990 | n.m. | 50,713 | 36,768 | 37.9
+Revenue passenger miles (RPMs) (in millions) (a) | <mark id="c_luv-2021q2-2021-07-22/traffic">27,689</mark> | 5,614 | n.m. | 42,565 | 29,549 | 44.0
+Available seat miles (ASMs) (in millions) (b) | 33,414 | 17,887 | 86.8 | 56,561 | 53,237 | 6.2
+Load factor (c) | 82.9 | 31.4 | 51.5 pts. | 75.3 | 55.5 | 19.8 pts.
+Average length of passenger haul (miles) | 1,059 | 1,069 | (0.9) | 1,054 | 985 | 7.0
+Average aircraft stage length (miles) | 794 | 749 | 6.0 | 785 | 741 | 5.9
+Trips flown | 268,820 | 153,088 | 75.6 | 461,221 | 465,481 | (0.9)
+Seats flown (000s) (d) | 41,826 | 23,650 | 76.9 | 71,617 | 70,780 | 1.2
+Seats per trip (e) | 155.6 | 154.5 | 0.7 | 155.3 | 152.1 | 2.1
+Average passenger fare | 136.46 | 134.04 | 1.8 | 130.79 | 151.63 | (13.7)
+Passenger revenue yield per RPM (cents) (f) | 12.89 | 12.54 | 2.8 | 12.41 | 15.40 | (19.4)
+RASM (cents) (g) | 11.99 | 5.63 | 113.0 | 10.71 | 9.85 | 8.7
+PRASM (cents) (h) | 10.68 | 3.94 | 171.1 | 9.34 | 8.55 | 9.2
+CASM (cents) (i) | 10.22 | 11.94 | (14.4) | 9.31 | 12.17 | (23.5)
+CASM, excluding Fuel and oil expense (cents) | 7.81 | 10.50 | (25.6) | 7.06 | 10.05 | (29.8)
+CASM, excluding special items (cents) | 12.48 | 17.68 | (29.4) | 13.24 | 14.10 | (6.1)
+CASM, excluding Fuel and oil expense and special items (cents) | 10.03 | 16.12 | (37.8) | 10.93 | 11.94 | (8.5)
+CASM, excluding Fuel and oil expense, special items, and profitsharing expense (cents) | 9.78 | 16.12 | (39.3) | 10.74 | 11.94 | (10.1)
+Fuel costs per gallon, including fuel tax (unhedged) | 1.88 | 1.22 | 54.1 | 1.77 | 1.65 | 7.3
+Fuel costs per gallon, including fuel tax | 1.88 | 1.23 | 52.8 | 1.78 | 1.69 | 5.3
+Fuel costs per gallon, including fuel tax (economic) | 1.92 | 1.33 | 44.4 | 1.83 | 1.72 | 6.4
+Fuel consumed, in gallons (millions) | 426 | 208 | 104.8 | 712 | 664 | 7.2
+Active fulltime equivalent Employees (j) | 54,448 | 61,118 | (10.9) | 54,448 | 61,118 | (10.9)
+Aircraft at end of period (k) | 736 | 737 | (0.1) | 736 | 737 | (0.1)
+
+(a) A revenue passenger mile is one paying passenger flown one mile. Also referred to as &quot;traffic,&quot; which is a measure of demand for a given period.
+(b) An available seat mile is one seat (empty or full) flown one mile. Also referred to as &quot;capacity,&quot; which is a measure of the space available to carry passengers in a given period.
+(c) Revenue passenger miles divided by available seat miles.
+(d) Seats flown is calculated using total number of seats available by aircraft type multiplied by the total trips flown by the same aircraft type during a particular period.
+(e) Seats per trip is calculated by dividing seats flown by trips flown.
+(f) Calculated as passenger revenue divided by revenue passenger miles. Also referred to as &quot;yield,&quot; this is the average cost paid by a paying passenger to fly one mile, which is a measure of revenue production and fares.
+(g) RASM (unit revenue) - Operating revenue yield per ASM, calculated as operating revenue divided by available seat miles. Also referred to as &quot;operating unit revenues,&quot; this is a measure of operating revenue production based on the total available seat miles flown during a particular period.
+(h) PRASM (Passenger unit revenue) - Passenger revenue yield per ASM, calculated as passenger revenue divided by available seat miles. Also referred to as “passenger unit revenues,” this is a measure of passenger revenue production based on the total available seat miles flown during a particular period.
+(i) CASM (unit costs) - Operating expenses per ASM, calculated as operating expenses divided by available seat miles. Also referred to as &quot;unit costs&quot; or &quot;cost per available seat mile,&quot; this is the average cost to fly an aircraft seat (empty or full) one mile, which is a measure of cost efficiencies.
+(j) Included 1,466 Employees participating in the Extended Emergency Time Off program as of June 30, 2021.
+(k) Included 39 Boeing 737 Next Generation aircraft in temporary storage as of June 30, 2021. Also included 34 Boeing 737 MAX and 77 Boeing 737 Next Generation aircraft in long term storage as of June 30, 2020.
+
+Southwest Airlines Co.
+Supplemental Information Compared with 2019
+(unaudited)
+
+The Company believes certain comparisons with 2019 are more relevant measures of performance than year-over-year comparisons due to the significant impacts in 2020 due to the pandemic. Therefore, the below supplemental information is provided for reference.
+
+As reported
+Three months ended June 30, | Six months ended June 30,
+(in millions, except per share and unit costs) | 2021 | 2019 | Percent Change | 2021 | 2019 | Percent Change
+Net income | 348 | 741 | (53.0) | 463 | 1,128 | (59.0)
+Net income per share, diluted | 0.57 | 1.37 | (58.4) | 0.76 | 2.06 | (63.1)
+Operating revenues | 4,008 | 5,909 | (32.2) | 6,060 | 11,059 | (45.2)
+Operating expenses | 3,414 | 4,941 | (30.9) | 5,267 | 9,586 | (45.1)
+Operating expenses, excluding Fuel and oil expense | 2,611 | 3,805 | (31.4) | 3,995 | 7,434 | (46.3)
+Operating expenses, excluding Fuel and oil expense and profitsharing | 2,526 | 3,635 | (30.5) | 3,886 | 7,175 | (45.8)
+RASM (cents) | 11.99 | 14.78 | (18.9) | 10.71 | 14.20 | (24.6)
+Passenger revenue yield per RPM (cents) | 12.89 | 15.89 | (18.9) | 12.41 | 15.68 | (20.9)
+CASM (cents) | 10.22 | 12.36 | (17.3) | 9.31 | 12.31 | (24.4)
+CASM, excluding Fuel and oil expense and profitsharing (cents) | 7.56 | 9.09 | (16.8) | 6.87 | 9.21 | (25.4)
+Fuel costs per gallon, including fuel tax | 1.88 | 2.13 | (11.7) | 1.78 | 2.09 | (14.8)
+Available seat miles (ASMs) | 33,414 | 39,985 | (16.4) | 56,561 | 77,871 | (27.4)
+Load factor | 82.9 | 86.4 | (3.5) pts. | 75.3 | 83.8 | (8.5) pts.
+
+Adjusted for special items
+Three months ended June 30, | Six months ended June 30,
+(in millions, except per share and unit costs) | 2021 | 2019 | Percent Change | 2021 | 2019 | Percent Change
+Net income (loss) | (206) | 741 | n.m. | (1,221) | 1,128 | n.m.
+Net income (loss) per share, diluted | (0.35) | 1.37 | n.m. | (2.07) | 2.06 | n.m.
+Operating revenues | 4,008 | 5,909 | (32.2) | 6,060 | 11,059 | (45.2)
+Operating expenses | 4,170 | 4,941 | (15.6) | 7,491 | 9,586 | (21.9)
+Operating expenses, excluding Fuel and oil expense | 3,352 | 3,805 | (11.9) | 6,184 | 7,434 | (16.8)
+Operating expenses, excluding Fuel and oil expense and profitsharing | 3,267 | 3,635 | (10.1) | 6,075 | 7,175 | (15.3)
+RASM (cents) | 11.99 | 14.78 | (18.9) | 10.71 | 14.20 | (24.6)
+Passenger revenue yield per RPM (cents) | 12.89 | 15.89 | (18.9) | 12.41 | 15.68 | (20.9)
+CASM (cents) | 12.48 | 12.36 | 1.0 | 13.24 | 12.31 | 7.6
+CASM, excluding Fuel and oil expense and profitsharing (cents) | 9.78 | 9.09 | 7.6 | 10.74 | 9.21 | 16.6
+Fuel costs per gallon, including fuel tax (economic) | 1.92 | 2.13 | (9.9) | 1.83 | 2.09 | (12.4)
+Available seat miles (ASMs) | 33,414 | 39,985 | (16.4) | 56,561 | 77,871 | (27.4)
+Load factor | 82.9 | 86.4 | (3.5) pts. | 75.3 | 83.8 | (8.5) pts.
+
+Southwest Airlines Co.
+Condensed Consolidated Balance Sheet
+(in millions)
+(unaudited)
+
+June 30, 2021 | December 31, 2020
+ASSETS
+Current assets:
+Cash and cash equivalents | 14,124 | 11,063
+Short-term investments | 2,751 | 2,271
+Accounts and other receivables | 1,328 | 1,130
+Inventories of parts and supplies, at cost | 464 | 414
+Prepaid expenses and other current assets | 521 | 295
+Total current assets | 19,188 | 15,173
+Property and equipment, at cost:
+Flight equipment | 21,258 | 20,877
+Ground property and equipment | 6,183 | 6,083
+Deposits on flight equipment purchase contracts | — | 305
+Assets constructed for others | — | 309
+27,441 | 27,574
+Less allowance for depreciation and amortization | 12,199 | 11,743
+15,242 | 15,831
+Goodwill | 970 | 970
+Operating lease right-of-use assets | 1,969 | 1,892
+Other assets | 837 | 722
+38,206 | 34,588
+LIABILITIES AND STOCKHOLDERS&#x27; EQUITY
+Current liabilities:
+Accounts payable | 1,378 | 931
+Accrued liabilities | 2,353 | 2,259
+Current operating lease liabilities | 267 | 306
+Air traffic liability | 6,312 | 3,790
+Current maturities of long-term debt | 2,166 | 220
+Total current liabilities | 12,476 | 7,506
+Long-term debt less current maturities | 9,188 | 10,111
+Air traffic liability - noncurrent | 2,367 | 3,343
+Deferred income taxes | 1,688 | 1,634
+Construction obligation | — | 309
+Noncurrent operating lease liabilities | 1,679 | 1,562
+Other noncurrent liabilities | 1,120 | 1,247
+Stockholders&#x27; equity:
+Common stock | 888 | 888
+Capital in excess of par value | 4,269 | 4,191
+Retained earnings | 15,260 | 14,777
+Accumulated other comprehensive income (loss) | 136 | (105)
+Treasury stock, at cost | (10,865) | (10,875)
+Total stockholders&#x27; equity | 9,688 | 8,876
+38,206 | 34,588
+
+Southwest Airlines Co.
+Condensed Consolidated Statement of Cash Flows
+(in millions) (unaudited)
+
+Three months ended June 30, | Six months ended June 30,
+2021 | 2020 | 2021 | 2020
+CASH FLOWS FROM OPERATING ACTIVITIES:
+Net income (loss) | 348 | (915) | 463 | (1,009)
+Adjustments to reconcile net income (loss) to cash provided by operating activities:
+Depreciation and amortization | 315 | 313 | 627 | 624
+Unrealized/realized (gain) loss on fuel derivative instruments | (17) | 6 | (23) | 8
+Deferred income taxes | (30) | (181) | (26) | (230)
+Gain on sale-leaseback transactions | — | (222) | — | (222)
+Changes in certain assets and liabilities:
+Accounts and other receivables | (563) | (119) | (797) | 64
+Other assets | 16 | 224 | 5 | 282
+Accounts payable and accrued liabilities | 989 | 1,200 | 923 | (90)
+Air traffic liability | 946 | 667 | 1,546 | 1,368
+Other liabilities | (64) | (74) | (186) | (206)
+Cash collateral received from derivative counterparties | 48 | 12 | 86 | 7
+Other, net | 17 | (14) | 32 | (76)
+Net cash provided by operating activities | 2,005 | 897 | 2,650 | 520
+CASH FLOWS FROM INVESTING ACTIVITIES:
+Capital expenditures | (95) | (113) | (190) | (336)
+Supplier proceeds | — | 128 | — | 428
+Proceeds from sale-leaseback transactions | — | 815 | — | 815
+Purchases of short-term investments | (1,651) | (1,316) | (2,975) | (2,345)
+Proceeds from sales of short-term and other investments | 1,277 | 818 | 2,495 | 1,765
+Net cash provided by (used in) investing activities | (469) | 332 | (670) | 327
+CASH FLOWS FROM FINANCING ACTIVITIES:
+Issuance of common stock | — | 2,294 | — | 2,294
+Proceeds from issuance of long-term debt | — | 3,997 | — | 4,497
+Proceeds from term loan credit facility | — | 2,683 | — | 3,683
+Proceeds from revolving credit facility | — | — | — | 1,000
+Proceeds from convertible notes | — | 2,300 | — | 2,300
+Proceeds from Payroll Support Program loan and warrants | 625 | 885 | 1,136 | 885
+Proceeds from Employee stock plans | 13 | 13 | 26 | 24
+Repurchase of common stock | — | — | — | (451)
+Payments of long-term debt and finance lease obligations | (43) | (159) | (109) | (237)
+Payments of term loan credit facility | — | (3,683) | — | (3,683)
+Payments of revolving credit facility | — | (1,000) | — | (1,000)
+Payments of cash dividends | — | — | — | (188)
+Capitalized financing items | — | (171) | — | (176)
+Other, net | 22 | 23 | 28 | 8
+Net cash provided by financing activities | 617 | 7,182 | 1,081 | 8,956
+NET CHANGE IN CASH AND CASH EQUIVALENTS | 2,153 | 8,411 | 3,061 | 9,803
+CASH AND CASH EQUIVALENTS AT BEGINNING OF PERIOD | 11,971 | 3,940 | 11,063 | 2,548
+CASH AND CASH EQUIVALENTS AT END OF PERIOD | 14,124 | 12,351 | 14,124 | 12,351
+
+Southwest Airlines Co.
+Fuel Derivative Contracts
+As of July 15, 2021
+
+Estimated economic fuel price per gallon, including taxes and fuel hedging premiums (e)
+Average Brent Crude Oil price per barrel | Third Quarter 2021 (c) | Fourth Quarter 2021 (d)
+$50 | $1.40- $1.50 | $1.50- $1.60
+$60 | $1.70- $1.80 | $1.80- $1.90
+Current Market (a) | $2.05 - $2.15 | $2.05 - $2.15
+$80 | $2.15 - $2.25 | $2.25 - $2.35
+$90 | $2.30 - $2.40 | $2.40 - $2.50
+$100 | $2.45 - $2.55 | $2.55 - $2.65
+Estimated fuel hedging premium expense per gallon (b) | $0.05 | $0.05
+Estimated premium costs (b) | $25 million | $25 million
+Period | Maximum fuel hedged (gallons in millions) (f)
+Remainder of 2021 | 641
+2022 | 1,220
+2023 | 655
+Beyond 2023 | 106
+
+(a) Brent crude oil average market prices as of July 15, 2021, were approximately $73 and $71 per barrel for third quarter 2021 and fourth quarter 2021, respectively.
+(b) Fuel hedging premium expense per gallon is included in the Company&#x27;s estimated economic fuel price per gallon estimates above.
+(c) Based on the Company&#x27;s existing fuel derivative contracts and market prices as of July 15, 2021, third quarter 2021 economic fuel costs are estimated to be in the $2.05 to $2.15 per gallon range, including fuel hedging premium expense of approximately $25 million, or $.05 per gallon, and $.04 per gallon in favorable cash settlements from fuel derivative contracts. See Note Regarding Use of Non-GAAP Financial Measures.
+(d) Based on the Company&#x27;s existing fuel derivative contracts and market prices as of July 15, 2021, fourth quarter 2021 economic fuel costs are estimated to be in the $2.05 to $2.15 per gallon range, including fuel hedging premium expense of approximately $25 million, or $.05 per gallon, and $.02 per gallon in favorable cash settlements from fuel derivative contracts. See Note Regarding Use of Non-GAAP Financial Measures.
+(e) The Company&#x27;s current fuel derivative contracts contain a combination of instruments based in West Texas Intermediate (&quot;WTI&quot;) and Brent crude oil; however, the economic fuel price per gallon sensitivities provided assume the relationship between Brent crude oil and refined products based on market prices as of July 15, 2021. Economic fuel cost projections do not reflect the potential impact of special items because the Company cannot reliably predict or estimate the hedge accounting impact associated with the volatility of the energy markets, the impact of COVID-19 cases on air travel demand, or the impact to its financial statements in future periods. Accordingly, the Company believes a reconciliation of non-GAAP financial measures to the equivalent GAAP financial measures for projected results is not meaningful or available without unreasonable effort. See Note Regarding Use of Non-GAAP Financial Measures.
+
+(f) The Company&#x27;s gallons that are covered by derivative contracts represent the maximum number of gallons hedged for each respective period, which may be at different strike prices and at strike prices materially higher than the current market prices. The volume of gallons covered by derivative contracts that ultimately get exercised in any given period may vary significantly from the volumes provided, as market prices and the Company&#x27;s fuel consumption fluctuates. Based on the Company&#x27;s available seat mile plans for annual 2021, its maximum percent of estimated fuel consumption covered by fuel derivative contracts is 75 percent. The Company believes that providing the maximum percent of fuel consumption covered by derivative contracts in future years relative to 2019 fuel gallons consumed is a more relevant measure for future coverage, due to uncertainty regarding available seat mile plans in future years. Based on 2019 fuel gallons consumed, the Company&#x27;s maximum percent of fuel consumption covered by fuel derivative contracts is 59% in 2022, 32% in 2023, and 5% beyond 2023.
+
+Southwest Airlines Co.
+737 Delivery Schedule
+As of July 22, 2021
+
+The Boeing Company
+MAX 7 Firm Orders | MAX 8 Firm Orders | MAX 7 or 8 Options | Additional MAX 8s | Total
+2021 | — | 19 | — | 9 | 28 | (a)
+2022 | 67 | — | 47 | — | 114 | (b)
+2023 | 30 | — | 60 | — | 90
+2024 | 30 | — | 56 | — | 86
+2025 | 30 | — | 56 | — | 86
+2026 | 15 | 15 | 40 | — | 70
+2027 | 15 | 15 | 6 | — | 36
+2028 | 15 | 15 | — | — | 30
+2029 | 20 | 30 | — | — | 50
+2030 | 15 | 45 | — | — | 60
+2031 | — | 10 | — | — | 10
+237 | 149 | (c) | 265 | 9 | (d) | 660
+
+(a) Includes 27 737 MAX 8s delivered as of June 30, 2021, consisting of 19 owned and 8 leased aircraft.
+(b) The Company intends to exercise three of its 47 options for delivery in 2022 by the end of July 2021. Upon the planned exercise of these options, the Company&#x27;s 2022 order book will consist of 70 MAX 7 firm orders and 44 MAX options. At that point, the Company&#x27;s order book will consist of 389 MAX firm orders (240 MAX 7 and 149 MAX 8) and 262 MAX options.
+(c) The Company has flexibility to designate firm orders or options as MAX 7 or MAX 8, upon written advance notification as stated in the contract.
+(d) These 9 additional MAX 8 aircraft are leases acquired from various third parties, including 8 leased MAX 8 aircraft delivered as of June 30, 2021. The Company also received 7 leased MAX 8 aircraft in fourth quarter 2020, for a total of 16 MAX 8 operating leased aircraft from third parties in 2020 and 2021, combined.
+
+NOTE REGARDING USE OF NON-GAAP FINANCIAL MEASURES
+The Company&#x27;s unaudited Condensed Consolidated Financial Statements are prepared in accordance with accounting principles generally accepted in the United States (&quot;GAAP&quot;). These GAAP financial statements may include (i) unrealized noncash adjustments and reclassifications, which can be significant, as a result of accounting requirements and elections made under accounting pronouncements relating to derivative instruments and hedging and (ii) other charges and benefits the Company believes are unusual and/or infrequent in nature and thus may make comparisons to its prior or future performance difficult.
+As a result, the Company also provides financial information in this release that was not prepared in accordance with GAAP and should not be considered as an alternative to the information prepared in accordance with GAAP. The Company provides supplemental non-GAAP financial information (also referred to as &quot;excluding special items&quot;), including results that it refers to as &quot;economic,&quot; which the Company&#x27;s management utilizes to evaluate its ongoing financial performance and the Company believes provides additional insight to investors as supplemental information to its GAAP results. The non-GAAP measures provided that relate to the Company’s performance on an economic fuel cost basis include Fuel and oil expense, non-GAAP; Total operating expenses, non-GAAP; Operating expenses, non-GAAP excluding Fuel and oil expense; Operating expenses, non-GAAP excluding Fuel and oil expense and profitsharing; Operating loss, non-GAAP; Other (gains) losses, net, non-GAAP; Loss before income taxes, non-GAAP; Benefit for income taxes, net, non-GAAP; Net loss, non-GAAP; and Net loss per share, diluted, non-GAAP. The Company&#x27;s economic Fuel and oil expense results differ from GAAP results in that they only include the actual cash settlements from fuel hedge contracts - all reflected within Fuel and oil expense in the period of settlement. Thus, Fuel and oil expense on an economic basis has historically been utilized by the Company, as well as some of the other airlines that utilize fuel hedging, as it reflects the Company’s actual net cash outlays for fuel during the applicable period, inclusive of settled fuel derivative contracts. Any net premium costs paid related to option contracts that are designated as hedges are reflected as a component of Fuel and oil expense, for both GAAP and non-GAAP (including economic) purposes in the period of contract settlement. The Company believes these economic results provide further insight into the impact of the Company&#x27;s fuel hedges on its operating performance and liquidity since they exclude the unrealized, noncash adjustments and reclassifications that are recorded in GAAP results in accordance with accounting guidance relating to derivative instruments, and they reflect all cash settlements related to fuel derivative contracts within Fuel and oil expense. This enables the Company&#x27;s management, as well as investors and analysts, to consistently assess the Company&#x27;s operating performance on a year-over-year or quarter-over-quarter basis after considering all efforts in place to manage fuel expense. However, because these measures are not determined in accordance with GAAP, such measures are susceptible to varying calculations, and not all companies calculate the measures in the same manner. As a result, the aforementioned measures, as presented, may not be directly comparable to similarly titled measures presented by other companies.
+
+Further information on (i) the Company&#x27;s fuel hedging program, (ii) the requirements of accounting for derivative instruments, and (iii) the causes of hedge ineffectiveness and/or mark-to-market gains or losses from derivative instruments is included in the Company’s Annual Report on Form 10-K for the fiscal year ended December 31, 2020.
+
+The Company’s GAAP results in the applicable periods may include other charges or benefits that are also deemed &quot;special items,&quot; that the Company believes make its results difficult to compare to prior periods, anticipated future periods, or industry trends. Financial measures identified as non-GAAP (or as excluding special items) have been adjusted to exclude special items. For the periods presented, in addition to the items discussed above, special items include:
+
+1. PSP proceeds, which were used to pay a portion of Employee salaries, wages, and benefits;
+2. Charges and adjustments to previously accrued amounts related to the Company&#x27;s extended leave program;
+3. Adjustments for prior period losses reclassified from Accumulated other comprehensive income (loss) (&quot;AOCI&quot;) associated with forward-starting interest rate swap agreements that were terminated in prior periods related to eleven 737 MAX 8 aircraft leases;
+4. Gains associated with the sale-leaseback of ten Boeing 737-800 aircraft and ten Boeing 737 MAX 8 aircraft to third parties; and
+
+5. Unrealized losses related to twelve forward-starting interest rate swap agreements. During the first six months of 2020, the interest rate swap agreements, which were related to twelve 737 MAX 8 aircraft leases (with deliveries originally scheduled between June 2020 and September 2020), were de-designated as hedges due to the scheduled delivery range no longer being probable, resulting in the mark-to-market changes being recorded to earnings.
+
+Because management believes special items can distort the trends associated with the Company’s ongoing performance as an airline, the Company believes that evaluation of its financial performance can be enhanced by a supplemental presentation of results that exclude the impact of special items in order to enhance consistency and comparativeness with results in prior periods that do not include such items and as a basis for evaluating operating results in future periods. The following measures are often provided, excluding special items, and utilized by the Company’s management, analysts, and investors to enhance comparability of year-over-year results, as well as to industry trends: Fuel and oil expense, non-GAAP; Total operating expenses, non-GAAP; Operating expenses, non-GAAP excluding Fuel and oil expense; Operating expenses, non-GAAP excluding Fuel and oil expense and profitsharing; Operating loss, non-GAAP; Other (gains) losses, net, non-GAAP; Loss before income taxes, non-GAAP; Benefit for income taxes, net, non-GAAP; Net loss, non-GAAP; and Net loss per share, diluted, non-GAAP.
+
+The Company has also provided free cash flow, which is a non-GAAP financial measure. The Company believes free cash flow is a meaningful measure because it demonstrates the Company&#x27;s ability to service its debt and make investments to enhance Shareholder value. Although free cash flow is commonly used as a measure of liquidity, definitions of free cash flow may differ; therefore, the Company is providing an explanation of its calculation for free cash flow. For the three months ended June 30, 2021, the Company generated $1.9 billion in free cash flow, calculated as operating cash flows of $2.0 billion less capital expenditures of $95 million.
+
+The Company has also utilized and provided average cash burn/flow and average daily core cash burn/flow which are non-GAAP financial measures. Cash burn/flow is a supplemental measure that most U.S. airlines began providing in 2020 to measure liquidity in light of the negative financial effects of the pandemic. The Company utilizes average daily core cash burn/flow to monitor the performance of its core business as a proxy for its ability to achieve sustainable break-even or positive results on a cash basis. Cash burn/flow methodology may vary by airline, and the Company&#x27;s second quarter 2021 average daily core cash burn/flow may differ materially by utilizing cash burn/flow calculations that adjust for changes in working capital - including changes for Air traffic liability and cash payments for voluntary separation and extended emergency time off payments, among other items. See the Company&#x27;s calculation of cash burn/flow below:
+
+Three months ended
+(in millions, except for Days in the period) | June 30, 2021
+Loss before income taxes, non-GAAP | (255)
+Depreciation and amortization expense | 315
+Capital expenditures | (95)
+Debt service payments | (43)
+Core cash burn | (78)
+Days in the period | 91
+Average daily core cash burn | (1)
+Core cash burn, prior to changes in working capital | (78)
+Increase in Air traffic liability | 946
+Payments associated with Voluntary Employee Programs | (159)
+Cash payments for income taxes | (176)
+Other | (10)
+Core cash flow, adjusted for changes in working capital | 523
+Days in the period | 91
+Average daily core cash flow, adjusted for changes in working capital | 6</pre><script>(() => { const go = () => { document.querySelectorAll('.now').forEach((x) => x.classList.remove('now')); document.querySelectorAll('.figlist a').forEach((x) => x.classList.toggle('cur', x.hash === location.hash)); const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center' }); } }; addEventListener('hashchange', go); addEventListener('load', go); })();</script></main>
+</body></html>
