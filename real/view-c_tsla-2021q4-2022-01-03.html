@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tesla, Inc.: An automaker&#x27;s quarterly earnings release, period ending December 2021 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=f96dd8e-1796394197"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+<title>Tesla, Inc.: An automaker&#x27;s quarterly earnings release, period ending December 2021 · Model 2</title><link rel="stylesheet" href="assets/site.css?v=2b6cb37-1796407838"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
   .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
   @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
   .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
@@ -37,6 +37,22 @@
   .feat ul li { border-bottom: none; padding: 2px 0; } .feat .num { font-weight: 600; }
   .news li { padding: 5px 0; } .news .d { color: var(--muted); font-size: 12px; margin-right: 6px; white-space: nowrap; }
   .news .src { font-size: 11.5px; margin-left: 6px; color: var(--muted); }
+  .news li.pic { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 10px; align-items: start; }
+  .news li.pic img { display: block; width: 72px; height: 54px; object-fit: cover; box-sizing: border-box; margin-top: 3px;
+                     border: 1px solid var(--line); background: var(--panel); }
+  .pics { display: flex; gap: 10px; margin: 6px 0 8px; max-width: 980px; overflow: hidden; }
+  .pics figure, .feat figure.pic { display: grid; grid-template-rows: auto auto; margin: 0; min-width: 0; padding: 4px;
+                                   border: 1px solid var(--line); background: var(--panel); }
+  .pics figure { flex: 0 1 auto; }
+  .pics img { display: block; height: 160px; width: auto; max-width: 100%; object-fit: contain; }
+  .pics figcaption, .feat figure.pic figcaption { width: 0; min-width: 100%; font-size: 11.5px; line-height: 1.3; margin-top: 4px;
+                                                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pics figcaption a, .feat figure.pic figcaption a { color: var(--muted); }
+  @media (max-width: 560px) { .pics figure:not(:first-child) { display: none; } .pics figure { flex: 1 1 auto; }
+                              .pics img { height: auto; width: 100%; max-height: 240px; object-fit: cover; } }
+  .feat figure.pic { float: right; width: 180px; max-width: 42%; margin: 0 0 6px 16px; }
+  .feat figure.pic img { display: block; width: 100%; height: auto; }
+  .feat::after { content: ""; display: block; clear: both; }
   .ibar { display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; padding: 5px 0; margin: 6px 0 4px;
           border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); align-items: center; }
   .ibar .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 5px; }
