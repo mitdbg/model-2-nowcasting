@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview · Model 2</title><link rel="stylesheet" href="assets/site.css?v=c4e20b2-1796383300"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
+<title>Overview · Model 2</title><link rel="stylesheet" href="assets/site.css?v=c5a356b-1796385219"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap"><style>
   .wkv { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 16px; max-width: 980px; }
   @media (max-width: 560px) { .wkv { grid-template-columns: minmax(0, 1fr); gap: 0 16px; } .wkv .k { padding-top: 10px; } }
   .wkv .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
@@ -46,6 +46,16 @@
   .tools .ptog .sw { margin: 0 4px 0 0; width: 12px; height: 3px; }
   .vchip[aria-pressed="true"] { border-color: var(--accent); background: var(--band); }
   svg.chart g.dim { opacity: 0.3; }
+  figure[id], h2[id], h3[id], section[id] { scroll-margin-top: calc(var(--hdr, 43px) + 64px); }
+  .scalecap { color: var(--muted); }
+  body { overflow-x: clip; }
+  @media (max-width: 560px) {
+    header.top .in { gap: 4px 10px; }
+    header.top .findbar { flex: 1 1 100%; max-width: none; order: 3; }
+    header.top .findbar .find { flex: 1 1 120px; min-width: 0; }
+    header.top .findbar .find input[type=search] { min-width: 0; font-size: 14px; }
+    header.top details.world { margin-left: auto; }
+  }
   .findbar .gobtn { font: inherit; font-size: 13px; padding: 3px 14px; border: 1px solid var(--fg); border-radius: 4px;
                     background: var(--fg); color: var(--bg); cursor: pointer; margin-right: 14px; }
   .findbar .gobtn:hover { background: var(--accent); border-color: var(--accent); }
@@ -71,8 +81,11 @@
   .featured .what { font-size: 13px; margin: 3px 0 0; }
   .eintro { margin: 2px 0 6px; }
   .eintro .lead { font-size: 15px; line-height: 1.45; max-width: 100ch; margin: 0 0 4px; }
-  h1.stick { position: sticky; top: calc(var(--hdr, 43px) + var(--sub, 44px)); z-index: 3; background: var(--bg);
-             margin: 0 0 6px; padding: 2px 0 6px; border-bottom: 1px solid var(--line); }
+  h1.stick { position: sticky; top: var(--hdr, 43px); z-index: 3; background: var(--bg);
+             margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))) 6px; padding: 10px max(16px, env(safe-area-inset-left)) 8px;
+             border-bottom: 1px solid var(--line); transition: font-size 0.15s, padding 0.15s; }
+  h1.stick.stuck { font-size: 19px; padding-top: 7px; padding-bottom: 6px; box-shadow: 0 1px 0 var(--line); }
+  .stick-sentinel { height: 1px; margin-top: -1px; }
   .entity .charts { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 920px; }
   .entity figure h4 { font-size: 17px; margin: 0 0 14px; font-weight: 600; }
   .entity figure h4 a { color: inherit; }
@@ -190,7 +203,7 @@ observations. Inputs shows all of it.</li>
 the parameters; Evaluation sets the estimates against the observations.</li>
 </ul>
 <h2>At a glance</h2>
-<div class="wkv"><div class="k">Entities</div><div>297 (ContractedCapacity, Distribution, MakeToOrder, MakeToStock, PerishableService, PipelineProducer)</div><div class="k">Groupings</div><div>census cell: 1; company: 283; region: 1; sector: 14</div><div class="k">Months</div><div>2021-10 to 2026-09 (60)</div><div class="k">Observations</div><div>17,588 of 22 kinds; 2,912 more outside the window, kept but not drawn</div><div class="k">Where they come from</div><div>A miniature of the United States economy: 14 sectors, about 300 public companies&#x27; revenue as filed with the SEC, each sector&#x27;s official statistics and drivers from FRED, and data-center leasing from filings (version 3c0023f52a19, 1861 sources); see Sources</div><div class="k">Parameters estimated</div><div>7,352 values of 63 parameters</div><div class="k">Fit</div><div>2000 copies of the world, 7 passes; the copies' median misses the observations by 0.95 spreads (root mean square)</div><div class="k">Known truth</div><div>none: the world was filled from data</div></div></main><script>
+<div class="wkv"><div class="k">Entities</div><div>297 (ContractedCapacity, Distribution, MakeToOrder, MakeToStock, PerishableService, PipelineProducer)</div><div class="k">Groupings</div><div>census cell: 1; company: 283; region: 1; sector: 14</div><div class="k">Months</div><div>2021-10 to 2026-09 (60)</div><div class="k">Observations</div><div>17,588 of 22 kinds; 2,912 more outside the window, kept but not drawn</div><div class="k">Where they come from</div><div>A miniature of the United States economy: 14 sectors, about 300 public companies&#x27; revenue as filed with the SEC, each sector&#x27;s official statistics and drivers from FRED, and data-center leasing from filings (version 69e25348d91c, 1861 sources); see Sources</div><div class="k">Parameters estimated</div><div>7,352 values of 63 parameters</div><div class="k">Fit</div><div>2000 copies of the world, 7 passes; the copies' median misses the observations by 0.95 spreads (root mean square)</div><div class="k">Known truth</div><div>none: the world was filled from data</div></div></main><script>
 (() => {
   // the header's box over the entities: H = {facets: [[key, label, [[value, label]]]], items: [{id, name, f}], by}.
   // Typing lists the matches under the box; Enter or Search opens the results page with the same choices.
